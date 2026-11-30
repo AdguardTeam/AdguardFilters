@@ -1443,10 +1443,16 @@ ecropper.in#$#div[aria-labelledby="adblock-modal-title"] { display: none !import
 @@||securepubads.g.doubleclick.net/tag/js/gpt.js$xmlhttprequest,domain=ecropper.in
 !#endif
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245401
+@@||content.st^$generichide
+||a-ads.com^$redirect=nooptext,domain=content.st
+||mc.yandex.ru/metrika/tag.js$redirect=nooptext,domain=content.st
+||content.st/dist/adscript.js$redirect=nooptext,domain=content.st
+content.st#%#//scriptlet('set-constant', 'Fingerprint', 'emptyObj')
+content.st#%#//scriptlet('trusted-replace-argument', 'Promise.prototype.then', '0', 'throwFunc', 'hit.join')
 !+ NOT_PLATFORM(ext_chromium_mv3, ext_ff)
-content.st#%#Object.defineProperty(window,"BlockCheck",{get:()=>({check:()=>Promise.resolve("")}),set:e=>{}});
+content.st#%#Object.defineProperty(window,Symbol.for("sb.blockcheck"),{value:()=>Promise.resolve("")});
 !+ PLATFORM(ext_chromium_mv3, ext_ff)
-content.st#%#//scriptlet('trusted-create-element', 'head', 'script', '', 'Object.defineProperty(window,"BlockCheck",{get:()=>({check:()=>Promise.resolve("")}),set:e=>{}});')
+content.st#%#//scriptlet('trusted-create-element', 'head', 'script', '', 'Object.defineProperty(window,Symbol.for("sb.blockcheck"),{value:()=>Promise.resolve("")});')
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245449
 app.tobari.moe#%#//scriptlet('prevent-setTimeout', 'show')
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245182
