@@ -10,9 +10,9 @@ application: adguard-extension
 
 The run loads its filter guidance at start from these role documents:
 
-- [AdGuard filter syntax](https://github.com/AdguardTeam/KnowledgeBase/blob/master/docs/general/ad-filtering/create-own-filters.md)
-- [AdGuard filter policy](https://github.com/AdguardTeam/KnowledgeBase/blob/master/docs/general/ad-filtering/filter-policy.md)
-- [AdguardFilters contributing guide](https://github.com/AdguardTeam/AdguardFilters/blob/master/CONTRIBUTING.md)
+- [AdGuard filter syntax](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/create-own-filters.md)
+- [AdGuard filter policy](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/filter-policy.md)
+- [AdguardFilters contributing guide](../../CONTRIBUTING.md)
 
 Rule placement is deliberately not declared: this repository files rules per language and per
 rule kind across `<Filter>/sections/*.txt`, and one declaration would force every rule into a
