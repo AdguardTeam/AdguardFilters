@@ -711,8 +711,6 @@ dni.ru$$script[tag-content="var sc = document.createElement"][max-length="400"]
 ! https://github.com/AdguardTeam/AdguardFilters/issues/12158
 @@||suj.li/assets/xnew/js/fuckadblock.js
 @@||suj.li^$generichide
-@@||mctqu.com/static/player.js$domain=suj.li
-@@||mctqu.com/*?p=$domain=suj.li
 ! Авторизация Wi-Fi в московском метро
 !+ PLATFORM(ios)
 @@||auth.wi-fi.ru^$document
@@ -842,8 +840,6 @@ hideip.me#$#img[src^="/src/img/rekl/"] { opacity: 0 !important; pointer-events: 
 hideip.me#$#img[src^="https://rsocks.net/resources/banners/"] { opacity: 0 !important; pointer-events: none !important; }
 hideip.me#$#img[src^="https://proxy6.net/static/img/b/"] { opacity: 0 !important; pointer-events: none !important; }
 hideip.me#$#a[href="/advertising"] { pointer-events: none!important; }
-@@||num-link.ru/banner/$script,domain=hideip.me
-@@||num-link.ru/link/list/*.js$domain=hideip.me
 @@||hideip.me/src/img/add_br
 @@||hideip.me/src/advert.js
 ! d-mod.ru
@@ -921,6 +917,7 @@ $script,xmlhttprequest,domain=dzen.ru|dzeninfra.ru,jsonprune=\$..[direct\, "rtbA
 dzen.ru#%#//scriptlet('remove-cookie', '/blcrm|bltsr|zmFQeXtI|JPIqApiY|computer/')
 !
 ! Dzen main page
+dzen.ru##div[class^="news-"] > div[id*="_R-E-"]
 dzen.ru#%#//scriptlet('abort-on-property-read', 'yaads')
 dzen.ru##div[class^="dzen-desktop--desktop-skeleton__"]
 dzen.ru##div[class^="dzen-desktop--horizontal-article-skeleton__"]
@@ -934,6 +931,18 @@ dzen.ru##div[class^="dzen-desktop__widgetContainer-"] div[class*=" dzen-desktop_
 dzen.ru##div[id*="MicroRoot"] > div[style] div[id][class] > div[style*="position: relative; height:"]
 ! Banners in the feed
 !
+! dzen.ru + sportsdzen.ru
+dzen.ru,sportsdzen.ru#%#//scriptlet('trusted-set-constant', '__loaderType', 'retailMedia')
+dzen.ru,sportsdzen.ru#%#//scriptlet('set-constant', 'navigator.webdriver', 'true')
+dzen.ru,sportsdzen.ru#%#//scriptlet('abort-on-property-read', 'MRGtag')
+!
+! SportDzen
+||static.dzeninfra.ru/s3/zen-apps/$domain=sportsdzen.ru,jsonprune=\$.direct.ads
+||static.dzeninfra.ru/s3/zen-apps/$domain=sportsdzen.ru,jsonprune=\$.rtbAuctionInfo
+sportsdzen.ru##a[href*="winline.ru"]
+sportsdzen.ru##div[class^="news-"] > div[id*="_R-E-"]
+sportsdzen.ru##div[style*="static-onecloud.dzeninfra.ru/s3/zen-spec-ads/"]
+!
 ! Dzen News
 dzen.ru##div[class^="BrandingAdvert"]
 dzen.ru##.news-mt-advert
@@ -944,7 +953,7 @@ dzen.ru##.news-app__content div[class*="__column_myTarget mg-grid__item"] div[cl
 !
 ! Ad in Dzen articles
 dzen.ru##div[class^="content--article-item__advertDoc2Doc-"]
-dzen.ru##div[class^="content--mascot-banner__"]
+dzen.ru##div[class^="content--mascot-banner-"]
 dzen.ru##div[class^="content--dzen-pro-article-banner"]
 [$path]dzen.ru##.feed__item article[class*="_is"]:not([class*="__card"]):not(:has(> div.short-video-carousel-view))
 dzen.ru##body:not(.page_article-editor) div[class^="article"][class*="holder"]
@@ -986,7 +995,6 @@ mail.ru##div[data-logger="partnerNews"]
 mail.ru##.mailru-visibility-check
 mail.ru##div[class*="rb-slot_plug"]
 mail.ru,sportmail.ru##div[class*="m-fixed-panel__box"]
-mail.ru,sportmail.ru,~e.mail.ru,~my.mail.ru,~touch.mail.ru#%#//scriptlet('set-constant', 'Object.prototype.mimic', 'null')
 ! ad on main page
 @@||ad.mail.ru/adp/?_SITEZONE=$domain=mail.ru
 mail.ru#?#div[slot="main-column"] > *:matches-css(transition-property: box-shadow)
@@ -994,6 +1002,8 @@ mail.ru#?#div[slot="main-column"] > *:matches-css(transition-property: box-shado
 mail.ru##div[slot="main-column"] > article[class]:empty
 ||mail.ru/apic/$jsonprune=\$..json.result.body.direct
 mail.ru#$?#div[slot="main-column"] > *:has(*:matches-css(height:90px)) { remove: true; }
+||e.mail.ru^$replace=/"smokescreen":/"smokescreen_":/
+||e.mail.ru^$replace=/"adman-check-mradx-load":/"adman-check-mradx-load_":/
 !
 [$path]mail.ru#%#//scriptlet('json-prune', '[].slot')
 !
