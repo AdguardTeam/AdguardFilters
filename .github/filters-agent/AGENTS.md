@@ -49,6 +49,13 @@ How this repository's maintainers write rules. These rules come on top of the do
 take precedence over the agent's own judgement of which rule is best. Maintainers add a rule here
 whenever they keep fixing the agent's proposals the same way.
 
+### The report is the start, not the whole fix
+
+Fix the problem in the report first. Then check the reported site for every other problem that the
+filters handle, and for the site's own rules that are out of date. Add the rules to the same change.
+An extra rule needs the same evidence as the report, and the filter policy above still decides it.
+Do not touch other sites.
+
 ### Anti-adblock popups: hide the popup when that is enough
 
 A cosmetic rule that hides the popup is fine when the page then works: the content is unlocked,
