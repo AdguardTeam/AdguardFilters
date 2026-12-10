@@ -13959,7 +13959,7 @@ chophim.fit,chophim.*##a[rel~="sponsored"]
 @@||embed*.streamc.xyz/embed.php?$generichide
 @@||embed*.streamc.xyz/*.js?ver=guard-$script
 ! https://github.com/AdguardTeam/AdguardFilters/issues/242457
-cobephim.art##.sspp-area
+cobephim.rest##.sspp-area
 ! https://github.com/AdguardTeam/AdguardFilters/issues/241935
 motchille.ws#%#//scriptlet('set-constant', 'HTMLAnchorElement.prototype.click', 'noopFunc')
 motchille.ws##div.fixed.inset-0
@@ -14123,15 +14123,12 @@ lxmanga.*#%#//scriptlet('set-constant', 'skipAdblockCheck', 'true')
 lxmanga.*#%#//scriptlet('trusted-set-constant', 'domain', '["https://lxmanga.my/js/read.js"]')
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245037
 ! https://github.com/AdguardTeam/AdguardFilters/issues/192655
-danet.vn#%#//scriptlet('prevent-setTimeout', 'offsetHeight')
-danet.vn#%#//scriptlet('trusted-replace-argument', 'String.prototype.includes', '0', '""', 'imasdk.googleapis.com/js/sdkloader/ima3')
-danet.vn#%#//scriptlet('prevent-fetch', '.js?_=')
-danet.vn#%#//scriptlet('google-ima3')
-||danet.vn/_next/static/chunks/*.js$script,replace=/return!!t\.length/return false/
-!#if (adguard_ext_safari || adguard_app_ios || adguard_ext_android_cb)
-@@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=danet.vn
+danet.vn##.welcome-ad-container
+@@||danet.vn^$generichide
 @@.js?_=$xmlhttprequest,domain=danet.vn
-!#endif
+@@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=danet.vn
+||danet.vn/_next/static/chunks/*.js$script,replace=/=window\.google\?\.ima;if/=window.google?.ima;return false;if/
+||danet.vn/_next/static/chunks/*.js$script,replace=/performance\.now\(\);try\{let b=await fetch/performance.now();return false;try{let b=await fetch/
 ! https://github.com/AdguardTeam/AdguardFilters/issues/191689
 sign.codevn.net#%#//scriptlet('prevent-element-src-loading', 'script', 'adsbygoogle')
 ! https://github.com/AdguardTeam/AdguardFilters/issues/190278
