@@ -61,8 +61,8 @@ An extra rule needs the same evidence as the report.
 Work on the reported site only. Do not add, change or remove rules for other sites.
 
 A rule can stop working after a site redesign or an update. Do not remove it. Give the maintainer a
-short report in the answer: each rule that looks out of date, and the reason to remove it. The
-maintainer decides the removal.
+short report in the answer: each rule that looks out of date, and the reason to remove it. A shared
+rule that lists other sites belongs in the report too. The maintainer decides the removal.
 
 ### Anti-adblock popups: hide the popup when that is enough
 
