@@ -49,6 +49,37 @@ How this repository's maintainers write rules. These rules come on top of the do
 take precedence over the agent's own judgement of which rule is best. Maintainers add a rule here
 whenever they keep fixing the agent's proposals the same way.
 
+### The report is the start, not the whole fix
+
+Fix the problem in the report first. Then check the reported site for other problems and fix them in
+the same change.
+
+A problem is an element or a request that AdGuard filters must block under the filter policy:
+
+- [AdGuard filter policy](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/filter-policy.md)
+
+The policy lists them in the sections named "The purpose of these filters", one for each filter.
+
+Check the whole site, including subdocuments. Open one page of each page type, for example the home
+page, one article and one news item. Check the mobile version the same way. Language versions usually
+share a layout: check one more version in addition to the version in the report.
+
+Find the extra problems yourself: capture the requests and take the screenshots.
+
+When the policy leaves the decision to a maintainer, do not add the rule. Describe the problem in the
+answer.
+
+Work on the reported site only. Do not add, change or remove rules for other domains. Add the
+reported domain to a shared rule when the fix fits it.
+
+A rule can stop working after a site redesign or an update. Do not remove a rule that no longer finds
+anything. Report it in the answer: the file, the rule, and the reason to remove it. The report
+includes shared rules and rules for other sites. The maintainer decides the removal.
+
+When a rule now hides content or blocks a request that the reported site needs, remove the reported
+domain from it. Leave the domains of other sites in place. When the rule lists only the reported
+site, remove the whole rule.
+
 ### Anti-adblock popups: hide the popup when that is enough
 
 A cosmetic rule that hides the popup is fine when the page then works: the content is unlocked,
