@@ -51,15 +51,18 @@ whenever they keep fixing the agent's proposals the same way.
 
 ### The report is the start, not the whole fix
 
-Fix the problem in the report first. Then check the reported site for every other problem that the
-AdGuard filter policy allows a rule for. The policy in the role documents above decides an extra rule
-in the same way as the rule for the report. Add those rules to the same change.
+Fix the problem in the report first. Then find every other problem on the reported site that the
+filter policy allows a rule for, and fix it in the same change. The same policy decides an extra rule:
 
-An extra rule needs the same evidence as the report. Do not touch other sites.
+- [AdGuard filter policy](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/filter-policy.md)
 
-A rule for the site can stop matching the site after a redesign or an update. Do not change or
-remove it. Give the maintainer a separate summary in the answer: the rule, and the reason it looks
-out of date.
+An extra rule needs the same evidence as the report.
+
+Work on the reported site only. Do not add, change or remove rules for other sites.
+
+A rule can stop working after a site redesign or an update. Do not remove it. Give the maintainer a
+short report in the answer: each rule that looks out of date, and the reason to remove it. The
+maintainer decides the removal.
 
 ### Anti-adblock popups: hide the popup when that is enough
 
