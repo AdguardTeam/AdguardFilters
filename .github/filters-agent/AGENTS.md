@@ -52,9 +52,14 @@ whenever they keep fixing the agent's proposals the same way.
 ### The report is the start, not the whole fix
 
 Fix the problem in the report first. Then check the reported site for every other problem that the
-filters handle, and for the site's own rules that are out of date. Add the rules to the same change.
-An extra rule needs the same evidence as the report, and the filter policy above still decides it.
-Do not touch other sites.
+AdGuard filter policy allows a rule for. The policy in the role documents above decides an extra rule
+in the same way as the rule for the report. Add those rules to the same change.
+
+An extra rule needs the same evidence as the report. Do not touch other sites.
+
+A rule for the site can stop matching the site after a redesign or an update. Do not change or
+remove it. Give the maintainer a separate summary in the answer: the rule, and the reason it looks
+out of date.
 
 ### Anti-adblock popups: hide the popup when that is enough
 
