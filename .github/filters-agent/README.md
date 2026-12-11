@@ -95,17 +95,18 @@ its code: two things in this folder steer it.
 
 The file has three parts:
 
-- The top describes the run and links the documents the agent follows: the filter syntax, the
-  filter policy and [CONTRIBUTING.md]. Changes to these documents reach the
-  agent too. Leave the `application: adguard-extension` line and the link titles as they are: the
-  agent finds each document by the word `syntax`, `policy` or `contributing` in its title.
+- The top describes the run and names `.agents/docs/kb-llm.txt`, the index of the Knowledge Base
+  pages for the filter syntax and the filter policy. Leave the `application: adguard-extension` line
+  as it is.
 - `## Filter policy` says which reports get no rule and which go to a maintainer.
-- `## Maintainer rules` says how this repository writes rules. These rules win over the agent's own
-  judgement.
+- `## Maintainer rules` sends the agent to the `write-filter-rule` skill, and `## Searching the rules`
+  names the agent's search tool.
 
-To add a maintainer rule, follow the rules already in that section: a `###` heading that states the
-rule, a short paragraph and a real issue as an example. Say when the rule applies, what to write,
-what not to write and why.
+The rules for writing rules are not in this file: maintainers' own agents use them too, so they live
+in [`.agents/skills/write-filter-rule/`](../../.agents/skills/write-filter-rule/SKILL.md). To add one,
+follow the rules already there: a heading that states the rule, a short paragraph and a real issue as
+an example. Say when the rule applies, what to write, what not to write and why. These rules win over
+the agent's own judgement. Keep in this file only what concerns the bot.
 
 Two limits:
 
