@@ -1,7 +1,8 @@
 # Maintainer skills
 
 Skills for filter maintainers' own coding agents: reproducing a filter report, finding the place for a
-rule, writing and verifying it, and looking up or archiving the cases that taught us something.
+rule, writing and verifying it, pruning outdated rules, and looking up or archiving the cases that
+taught us something.
 
 This is a prototype. Its purpose is to find out what maintainers need from AI tools: try the skills on
 real issues and report what breaks.
@@ -70,10 +71,13 @@ On Windows, enable Developer Mode, run `git config core.symlinks true`, and chec
 | `place-filter-rule`       | Search the checkout for the file, line, or shared rule where a fix belongs        |
 | `write-filter-rule`       | How maintainers write the rule: shared rules, consent platforms, popups, and more |
 | `verify-filter-rule`      | Test a rule, report what is still visible, and draft the commit message and reply |
+| `prune-filter-rules`      | Check old rules against their past issues, then delete or rewrite outdated ones   |
 | `archive-filter-case`     | Look up an earlier case, or suggest a record of a new one                         |
 
 The skills edit local files at most. They never commit, push, comment, or
-label.
+label. The one exception: on a pull request you opened, `prune-filter-rules` leaves inline review
+comments. Under your account the review stays pending until you submit it. Under a bot account it is
+submitted as a comment.
 
 ## Usage
 
@@ -85,6 +89,7 @@ Where should this rule go? example.com##.promo-popup
 Verify that rule on the page and draft the commit message
 Have we seen a page that stays locked after the popup is hidden?
 Archive this case
+Clean up the outdated rules for example.com
 ```
 
 ## Platform coverage
@@ -119,7 +124,8 @@ review the change and commit it. You can also ask: "Archive this case".
   by relative path inside the skill folder; `name` of lowercase letters, digits and hyphens, at most 64
   characters; `description` at most 1024 characters. Documents under `.agents/docs/`, such as
   `kb-llm.txt`, are referred to by their repository path.
-- Draft, never send. No skill commits, pushes, comments, labels or closes.
+- Draft, never send. No skill commits, pushes, comments, labels or closes, except for the review
+  comments of `prune-filter-rules` (see [Skills](#skills)).
 - Say who observed what. Native app steps are performed by the maintainer.
 - Verify facts before writing them, and mark a step that nobody has tried.
 - Keep private data out: no personal paths, credentials, private channel names or session transcripts.
