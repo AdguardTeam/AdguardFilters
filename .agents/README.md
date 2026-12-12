@@ -27,7 +27,7 @@ reads skills from its own folder only, so until it can read this directory it do
 - Debugging Safari on an iPhone.
 
 The skills point agents at the last two. `docs/` also holds `kb-llm.txt`, an index of Knowledge Base
-pages for agents.
+pages for agents, and `scriptlets-llm.txt`, an index of the Scriptlets wiki pages.
 
 ## Context
 

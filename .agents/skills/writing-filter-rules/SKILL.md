@@ -5,7 +5,8 @@ description: >-
   AdguardFilters: how maintainers fix a site, whether to hide an anti-adblock
   popup or neutralize its detector, extending a shared rule, a cookie banner
   of a consent platform, a subscription or news-source button, or an ad that
-  opens in a new tab on click. Load it before the rule is final.
+  opens in a new tab on click, or a rule that injects a scriptlet, sets a
+  cookie or sets a storage item. Load it before the rule is final.
 ---
 
 # Write a Filter Rule
@@ -80,5 +81,6 @@ Read the file that fits the case. More than one can apply.
 | Cookie banner | [references/cookie-banners.md](references/cookie-banners.md) |
 | Subscription or news-source button | [references/subscription-buttons.md](references/subscription-buttons.md) |
 | A click opens an ad in a new tab or window | [references/click-popups.md](references/click-popups.md) |
+| The rule is a scriptlet (`#%#//scriptlet(...)`) | [references/scriptlets.md](references/scriptlets.md) |
 
 Decide the rule first. Then use the `placing-filter-rules` skill to find the file and the line for it.

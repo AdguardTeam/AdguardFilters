@@ -55,20 +55,23 @@ yourself as in `.agents/docs/ios-safari.md`.
 2. Clear the site's cookies and storage, then reload.
 3. Read the state back: screenshot, the blocked requests, and whether the
     element is still in the page and visible.
-4. Check what hiding can break: scrolling, clicking, video playback, and the
+4. When the rule is a scriptlet, read the state that it sets: the cookie, the
+    storage item, or the property. Compare it with the value in the rule. A
+    scriptlet that does not accept an argument leaves the state unchanged.
+5. Check what hiding can break: scrolling, clicking, video playback, and the
     main content.
-5. Reload once more and open a second page of the site. A popup must not
+6. Reload once more and open a second page of the site. A popup must not
     return.
-6. Remove the user rule and confirm the problem returns. If it does not, the
+7. Remove the user rule and confirm the problem returns. If it does not, the
     rule proved nothing.
-7. If the element is hidden but the page is still broken, search the case archive
+8. If the element is hidden but the page is still broken, search the case archive
     with the `archiving-filter-cases` skill. Use the symptom as the search
     words, for example "page does not scroll". The page is still broken when:
     - The page does not scroll.
     - A button stays disabled.
     - The same dialog shows again after a reload.
 
-    Test the fix of a matching record on the live page, then repeat steps 2-6.
+    Test the fix of a matching record on the live page, then repeat steps 2-7.
     If nothing matches, or the archive is not reachable, report "Partial".
 
 ## 2. Check the file
