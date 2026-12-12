@@ -42,8 +42,8 @@ needed; a maintainer checks it and decides.
 
 ## Maintainer rules
 
-How this repository's maintainers write rules is in the `write-filter-rule` skill, in
-`.agents/skills/write-filter-rule/`. Read it before you propose a rule. Its rules come on top of the
+How this repository's maintainers write rules is in the `writing-filter-rules` skill, in
+`.agents/skills/writing-filter-rules/`. Read it before you propose a rule. Its rules come on top of the
 documents above and take precedence over the agent's own judgement of which rule is best. Maintainers
 add a rule there whenever they keep fixing the agent's proposals the same way.
 

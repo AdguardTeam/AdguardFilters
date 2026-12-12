@@ -1,5 +1,5 @@
 ---
-name: write-filter-rule
+name: writing-filter-rules
 description: >-
   Use when writing, proposing or reviewing a filtering rule for a report in
   AdguardFilters: how maintainers fix a site, whether to hide an anti-adblock
@@ -10,10 +10,28 @@ description: >-
 
 # Write a Filter Rule
 
+## Overview
+
 How this repository's maintainers write rules. These rules come on top of the
 filter policy and take precedence over your own judgement of which rule is
 best. Maintainers add a rule here whenever they keep fixing proposals the same
 way.
+
+## When to use
+
+- A rule is about to be written, proposed, or reviewed for a report.
+- Do not use it to find the file or line: use the `placing-filter-rules` skill
+    once the rule is decided. Do not use it to test the rule: use the
+    `verifying-filter-rules` skill.
+
+## Prerequisites
+
+Check these first. If one is missing, tell the user what is needed and STOP.
+
+- An AdguardFilters checkout in the workspace.
+- A browser tool that can open a page, list network requests, and take
+    screenshots, to check the whole reported site. For the Chrome, Firefox, and
+    Safari tools, read `.agents/docs/browsers.md`.
 
 ## The report is the start, not the whole fix
 
@@ -63,4 +81,4 @@ Read the file that fits the case. More than one can apply.
 | Subscription or news-source button | [references/subscription-buttons.md](references/subscription-buttons.md) |
 | A click opens an ad in a new tab or window | [references/click-popups.md](references/click-popups.md) |
 
-Decide the rule first. Then use the `place-filter-rule` skill to find the file and the line for it.
+Decide the rule first. Then use the `placing-filter-rules` skill to find the file and the line for it.

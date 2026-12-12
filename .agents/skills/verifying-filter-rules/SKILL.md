@@ -1,16 +1,27 @@
 ---
-name: verify-filter-rule
+name: verifying-filter-rules
 description: >-
   Use when a candidate filter rule for AdguardFilters or the AdGuard DNS
   filter needs testing: does this rule work, check my fix, verify the rule
-  FiltersAgent proposed, or before saying an issue is fixed or preparing its
-  commit message.
+  FiltersAgent proposed, or before saying an issue is fixed, preparing its
+  commit message, or committing, pushing, or commenting on the issue for a
+  verified rule, even when a maintainer tells you to.
 ---
 
 # Verify a Filter Rule
 
+## Overview
+
 A rule is verified only when the problem was observed without it and is gone
 with it. A rule that parses, or a selector that matches, is not verified.
+
+## When to use
+
+- A candidate rule needs testing, or an issue is about to be called fixed, or
+    its commit message is about to be prepared.
+- Do not use it to establish that a report is real: use the
+    `reproducing-filter-reports` skill. Do not use it to choose the rule: use
+    the `writing-filter-rules` skill.
 
 ## Prerequisites
 
@@ -18,7 +29,7 @@ Check these first. If one is missing, tell the user what is needed and STOP.
 
 - The candidate rule.
 - The problem observed without the rule. If nobody has observed it, reproduce
-    it first with the `reproduce-filter-report` skill.
+    it first with the `reproducing-filter-reports` skill.
 - For the extension: a browser tool that can open a page, list network
     requests, run JavaScript, and take screenshots, and a browser with AdGuard
     Browser Extension. For the Chrome, Firefox, and Safari tools, read
@@ -29,9 +40,12 @@ Check these first. If one is missing, tell the user what is needed and STOP.
 | Where the problem was reproduced | Route |
 | --- | --- |
 | Browser extension | [Extension](#extension-route) |
-| AdGuard for iOS, in Safari, with the iPhone connected to a Mac | The maintainer adds the rule (`.agents/docs/native-apps.md`), then inspect the page yourself (`.agents/docs/ios-safari.md`) |
+| AdGuard for iOS, in Safari, with the iPhone connected to a Mac | Maintainer adds the rule, you inspect the page |
 | AdGuard for Mac, Windows, or any other iOS case | Guided: read `.agents/docs/native-apps.md` |
 | AdGuard DNS | Read [references/dns-verify.md](references/dns-verify.md) |
+
+For the iOS route in Safari, the maintainer adds the rule as in `.agents/docs/native-apps.md`. Then inspect the page
+yourself as in `.agents/docs/ios-safari.md`.
 
 ## Extension route
 
@@ -49,7 +63,7 @@ Check these first. If one is missing, tell the user what is needed and STOP.
     rule proved nothing.
 
 If the element is hidden but the page still does not scroll, buttons stay
-disabled, or the dialog returns, use the `archive-filter-case` skill to look
+disabled, or the dialog returns, use the `archiving-filter-cases` skill to look
 for a similar earlier case before changing the rule.
 
 ## 2. Check the file
@@ -87,7 +101,7 @@ the user to copy.
 
 Never commit, push, comment, label, or close anything.
 
-Then, if the case was not routine, use the `archive-filter-case` skill to
+Then, if the case was not routine, use the `archiving-filter-cases` skill to
 suggest a record of it.
 
 ## Common mistakes

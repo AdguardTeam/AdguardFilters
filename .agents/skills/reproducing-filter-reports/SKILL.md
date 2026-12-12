@@ -1,5 +1,5 @@
 ---
-name: reproduce-filter-report
+name: reproducing-filter-reports
 description: >-
   Use when asked to reproduce, check, or confirm an AdguardFilters issue: a
   missed ad, ad leftovers, a broken site or app, an anti-adblock wall, a
@@ -9,9 +9,18 @@ description: >-
 
 # Reproduce a Filter Report
 
+## Overview
+
 A filter report is the issue a user files in `AdguardTeam/AdguardFilters`.
 Establish whether the reported problem happens, and record who observed what.
 A rule written for a problem nobody observed is a guess.
+
+## When to use
+
+- A report must be reproduced, checked, or confirmed before a rule is written.
+- Do not use it to test a candidate rule: use the `verifying-filter-rules`
+    skill. Do not use it to decide where a rule goes: use the
+    `placing-filter-rules` skill.
 
 ## Prerequisites
 
@@ -77,7 +86,7 @@ Clear cookies and site data before each load when the problem is a banner or a
 popup that appears once.
 
 If the problem does not match what you expected, or you cannot find its cause,
-use the `archive-filter-case` skill to look for a similar earlier case.
+use the `archiving-filter-cases` skill to look for a similar earlier case.
 
 ## 4. Report the result
 

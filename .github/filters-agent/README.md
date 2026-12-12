@@ -99,11 +99,11 @@ The file has three parts:
   pages for the filter syntax and the filter policy. Leave the `application: adguard-extension` line
   as it is.
 - `## Filter policy` says which reports get no rule and which go to a maintainer.
-- `## Maintainer rules` sends the agent to the `write-filter-rule` skill, and `## Searching the rules`
+- `## Maintainer rules` sends the agent to the `writing-filter-rules` skill, and `## Searching the rules`
   names the agent's search tool.
 
 The rules for writing rules are not in this file: maintainers' own agents use them too, so they live
-in [`.agents/skills/write-filter-rule/`](../../.agents/skills/write-filter-rule/SKILL.md). To add one,
+in [`.agents/skills/writing-filter-rules/`](../../.agents/skills/writing-filter-rules/SKILL.md). To add one,
 follow the rules already there: a heading that states the rule, a short paragraph and a real issue as
 an example. Say when the rule applies, what to write, what not to write and why. These rules win over
 the agent's own judgement. Keep in this file only what concerns the bot.

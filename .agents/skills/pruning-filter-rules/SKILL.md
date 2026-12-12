@@ -1,5 +1,5 @@
 ---
-name: prune-filter-rules
+name: pruning-filter-rules
 description: >-
   Use when asked to find, remove, or rewrite outdated filter rules: clean up
   the rules of a site or hostname, check which old rules still work, or leave
@@ -9,11 +9,20 @@ description: >-
 
 # Prune Filter Rules
 
+## Overview
+
 Check the old rules of one hostname against the past issues that added them,
 then delete or rewrite the outdated ones. A rule that matches nothing today is
 not yet outdated, because ads rotate.
 
 Works on any filter list repository. The default is AdguardFilters.
+
+## When to use
+
+- Old rules of a site or hostname must be found, checked, removed, or
+    rewritten, or a cleanup pull request needs review comments.
+- Do not use it to fix a new report: use the `reproducing-filter-reports` and
+    `writing-filter-rules` skills.
 
 ## Prerequisites
 
@@ -119,7 +128,7 @@ The review in step 7 is written from this file, so nothing is checked twice,
 even in a later session. Write it to:
 
 ```bash
-echo "$(git rev-parse --git-dir)/prune-filter-rules/<hostname>.md"
+echo "$(git rev-parse --git-dir)/pruning-filter-rules/<hostname>.md"
 ```
 
 It is inside the Git directory, so it cannot be committed. For each rule, save:
@@ -133,8 +142,8 @@ Leave out cookies and account details.
 
 ## 6. Edit locally
 
-Make the changes. For rewrites, follow the `write-filter-rule` skill, and test
-them as in `verify-filter-rule`.
+Make the changes. For rewrites, follow the `writing-filter-rules` skill, and test
+them as in `verifying-filter-rules`.
 
 Update the saved file with what testing changed.
 
@@ -160,7 +169,7 @@ When the user agrees and gives you the pull request number:
     [comment format](#comment-format).
 4. Post all comments as one review **without** an `event` field, so it stays
     pending. This request follows GitHub's REST documentation and has not been
-    tried from this skill yet:
+    tried yet:
 
     ```bash
     gh api repos/<owner>/<repo>/pulls/<number>/reviews --method POST --input review.json

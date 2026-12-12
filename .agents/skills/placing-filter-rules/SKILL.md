@@ -1,5 +1,5 @@
 ---
-name: place-filter-rule
+name: placing-filter-rules
 description: >-
   Use when about to add or change a rule in AdguardFilters and the file, the
   section, or the line is not yet decided: where does this rule go, is there a
@@ -10,8 +10,17 @@ description: >-
 
 # Place a Filter Rule
 
-Search before writing. The placement policy is already written upstream; this
-skill covers how to search a local checkout for the place it describes.
+## Overview
+
+Search before writing. The placement policy is already written upstream: search
+a local checkout for the place it describes.
+
+## When to use
+
+- A rule is about to be added or changed and its file, section, or line is not
+    decided, even if the rule text is written.
+- Do not use it to decide what the rule should be: use the `writing-filter-rules`
+    skill. Do not use it to test a rule: use the `verifying-filter-rules` skill.
 
 ## Prerequisites
 
@@ -21,9 +30,10 @@ user if the checkout is behind `master`.
 
 ## 1. Read the policy
 
-Read these in the checkout, every time. They win over this skill.
+Read these in the checkout, every time. They win over this skill's search
+order.
 
-- `.agents/skills/write-filter-rule/references/`, the file that fits the case (shared rules, cookie
+- The `writing-filter-rules` skill, for the case at hand (shared rules, cookie
     banners, subscription buttons)
 - `CONTRIBUTING.md`, sections `Rule placement` and `Repository structure`
 
@@ -81,7 +91,7 @@ fits which case, and whether the group belongs to one project only.
 
 Edit the file only if the user asks. Never commit.
 
-If no rule of the usual kind fits, use the `archive-filter-case` skill to look
+If no rule of the usual kind fits, use the `archiving-filter-cases` skill to look
 for a similar earlier case.
 
 ## Common mistakes

@@ -1,5 +1,5 @@
 ---
-name: archive-filter-case
+name: archiving-filter-cases
 description: >-
   Use when a filter case has just been solved or closed with a conclusion (a
   rule was verified, a cause was found, an issue turned out to need no rule),
@@ -19,9 +19,17 @@ decide.
 The archive is the repository `AdGuardSoftwareLimited/filters-maintenance-cases`. It is for
 the team only.
 
-## Reach the archive
+## When to use
 
-Do this first, every time.
+- A case was just solved or closed with a conclusion, or the user asks to
+    archive or record one.
+- The task is stuck and an earlier case may help.
+- Do not use it for a routine case where the first obvious rule worked.
+
+## Prerequisites
+
+Check this first, every time. If the archive is not reachable, skip the archive
+and continue the task; do not stop it.
 
 1. If a checkout of `filters-maintenance-cases` is in the workspace, use it.
 2. Otherwise read the index with the GitHub CLI:
