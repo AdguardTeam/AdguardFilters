@@ -11,8 +11,8 @@ description: >-
 
 ## Overview
 
-Check the old rules of one hostname against the past issues that added them,
-then delete or rewrite the outdated ones. A rule that matches nothing today is
+Check the old rules of one hostname against the past issues that added them.
+Then delete or rewrite the outdated ones. A rule that matches nothing today is
 not yet outdated, because ads rotate.
 
 Works on any filter list repository. The default is AdguardFilters.
@@ -84,21 +84,23 @@ more subagents than there are groups left. The remaining groups wait.
 
 Give it the rules, the issue link, the screenshots, and these instructions:
 
-- Open the URL from the issue, even if it looks dead. Log in if the report
-    needs it.
-- Find out whether the site is designed for desktop, mobile, or both: a
+- Open the URL from the issue, even if it looks dead. Use a login if the
+    report needs one.
+- Find whether the site is designed for desktop, mobile, or both. Look for a
     separate `m.` host, a responsive layout, or a redirect by device. If both,
     check both, even when the issue reported only one.
-- Check mobile by emulating a mobile viewport and environment (user agent,
-    touch) in a desktop browser tool, such as Chrome DevTools MCP, then reload.
+- Check mobile in a desktop browser tool, such as Chrome DevTools MCP. Emulate
+    a mobile viewport and environment (user agent, touch). Then reload.
 - If the issue is specific to a browser, check in that browser.
 - Look for the target element in the live page, the server HTML, and the
     site's JavaScript. Scroll and try other pages or search terms, since the
     element may load late or rotate.
-- Return, for each rule: the verdict, the evidence, and the links. For each
-    link: desktop or mobile, whether login is needed, how to reach the element
-    (scroll, open a tab), and what you saw (match counts, size, old against
-    new selector, redirect).
+- Return the verdict, the evidence, and the links for each rule.
+- For each link, return these items:
+  - Desktop or mobile.
+  - Whether it needs a login.
+  - How to reach the element (scroll, open a tab).
+  - What you saw (match counts, size, old against new selector, redirect).
 - Do not edit files, comment, or post anything.
 
 ### Sharing the browser
@@ -107,8 +109,8 @@ Give it the rules, the issue link, the screenshots, and these instructions:
 - If a browser tool has one "selected tab" shared by all callers, subagents
     take turns on that browser. Otherwise they read each other's pages.
 - Use an isolated context for emulation where the tool offers one. Never clear
-    cookies or site data, and never log out: the session is the user's and the
-    other subagents are using it.
+    cookies or site data. Never log out. The session is the user's, and the
+    other subagents use it.
 
 ## 5. Decide
 
@@ -157,14 +159,16 @@ request exists.
 
 When the user agrees and gives you the pull request number:
 
-1. Check which account you are posting as with `gh api user --jq .login`, and
-    whether it already has a pending review on this pull request. An account
-    can have only one: if it does, ask the user before touching it.
+1. Check which account you are posting as with `gh api user --jq .login`.
+    Check also whether it already has a pending review on this pull request.
+    An account can have only one. If it has one, ask the user before you
+    touch it.
 2. Read the saved file. Check live **only** the rules that have no saved
-    result, or whose text changed since the check, and save those results too.
+    result, or whose text changed since the check. Save those results too.
     Use parallel subagents as in step 4, with the same maximum and number. Ask
-    for the number again only if you do not know it. Subagents only report.
-    You alone post the review.
+    for the number again only if you do not know it.
+    - Subagents only report.
+    - You alone post the review.
 3. Write one inline comment for **every** deleted or rewritten rule, in the
     [comment format](#comment-format).
 4. Post all comments as one review **without** an `event` field, so it stays
@@ -190,8 +194,8 @@ When the user agrees and gives you the pull request number:
 
 **Under the user's account, never submit the review.** The user reads each
 reason first and submits it themselves. Under a bot account, such as the one
-FiltersAgent uses, add `"event": "COMMENT"` and a short `body`: a pending
-review is visible only to its author, so nobody could read a bot's.
+FiltersAgent uses, add `"event": "COMMENT"` and a short `body`. Only its author
+can see a pending review, so nobody could read a bot's.
 
 ### Comment format
 

@@ -107,8 +107,9 @@ maintainer that Remote Automation can be turned off again.
     and ends with `console.log(JSON.stringify(result, null, 1))`.
 2. Put it on the clipboard with `pbcopy < snippet.js`, and say that you
     replaced the clipboard.
-3. Ask the maintainer to reload the page on the phone, open Mac Safari →
-    *Develop* → the iPhone → the tab → *Console*, paste, and press Return.
+3. Ask the maintainer to reload the page on the phone. Then ask them to open
+    Mac Safari → *Develop* → the iPhone → the tab → *Console*, paste, and press
+    Return.
 4. Ask them to copy the logged output, then read it with `pbpaste`. Calling
     `copy()` after an `await` does not reach the clipboard.
 
@@ -117,7 +118,7 @@ load, have the snippet install its hooks and then trigger the action itself.
 
 ## Is DNS blocking on the phone?
 
-A content blocker and a DNS filter both make `fetch` fail the same way, and an
+A content blocker and a DNS filter both make `fetch` fail the same way. An
 anti-adblock wall can come from DNS blocking that no browser rule can fix.
 
 DNS blocking can come from AdGuard DNS protection, from a DNS configuration
@@ -138,8 +139,14 @@ To tell them apart:
 
 ## What has been checked
 
-On iOS 27.2, the method A commands for opening a session, loading a page,
-running JavaScript, taking a screenshot, and closing the session all worked,
-and <https://adguard.com/en/test.html> reported the AdGuard app as running.
-Whether a newly added user rule takes effect in the automation window has not
-been checked: confirm the first one with method B.
+On iOS 27.2, these method A commands worked:
+
+- Open a session.
+- Load a page.
+- Run JavaScript.
+- Take a screenshot.
+- Close a session.
+
+<https://adguard.com/en/test.html> reported the AdGuard app as running.
+Nobody has checked whether a newly added user rule takes effect in the
+automation window. Confirm the first one with method B.

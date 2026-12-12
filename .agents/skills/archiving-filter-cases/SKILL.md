@@ -28,8 +28,8 @@ the team only.
 
 ## Prerequisites
 
-Check this first, every time. If the archive is not reachable, skip the archive
-and continue the task; do not stop it.
+Check this first, every time. If the archive is not reachable, skip the archive.
+Continue the task. Do not stop it.
 
 1. If a checkout of `filters-maintenance-cases` is in the workspace, use it.
 2. Otherwise read the index with the GitHub CLI:
@@ -38,9 +38,9 @@ and continue the task; do not stop it.
     gh api repos/AdGuardSoftwareLimited/filters-maintenance-cases/contents/adr/README.md --jq .content | base64 -d
     ```
 
-3. If neither works (no checkout, no access, or the repository is not found), say
-    once, "The case archive is team-only and not available here", and continue
-    the task without it. Do not ask for access, and do not suggest a record.
+3. If neither works (no checkout, no access, or the repository is not found),
+    say once, "The case archive is team-only and not available here". Continue
+    the task without it. Do not ask for access. Do not suggest a record.
 
 ## Look up a case
 

@@ -1,12 +1,16 @@
 # Browser setup
 
-Set up the server for the browser you test in. One is enough to start.
+Configure the server for the browser you test in. One is enough to start.
 
-| Server            | Needs                                        | Command                                                      |
-| ----------------- | -------------------------------------------- | ------------------------------------------------------------ |
-| [Chrome DevTools] | Node.js LTS, Chrome 144 or newer             | `npx -y chrome-devtools-mcp@latest --autoConnect`            |
-| [Firefox]         | Node.js 20.19 or newer, Firefox 153 or newer | `npx -y @mozilla/firefox-mcp@latest --tool-preset developer` |
-| [Safari]          | Safari 27                                    | `/usr/bin/safaridriver --mcp`                                |
+- [Chrome DevTools]
+  - Needs: Node.js LTS, Chrome 144 or newer.
+  - Command: `npx -y chrome-devtools-mcp@latest --autoConnect`
+- [Firefox]
+  - Needs: Node.js 20.19 or newer, Firefox 153 or newer.
+  - Command: `npx -y @mozilla/firefox-mcp@latest --tool-preset developer`
+- [Safari]
+  - Needs: Safari 27.
+  - Command: `/usr/bin/safaridriver --mcp`
 
 [Chrome DevTools]: https://github.com/ChromeDevTools/chrome-devtools-mcp
 [Firefox]: https://github.com/mozilla/firefox-mcp
@@ -49,12 +53,12 @@ guide][client-configurations].
 - **Firefox**: keep `--tool-preset developer`. Without it there are no network
   tools. The server starts its own profile: install AdGuard Browser Extension
   in it, and keep the profile between runs with `--profile-path <folder>`.
-- **Safari**: in *Settings* → *Advanced*, turn on *Show features for web
-  developers*. Then in *Settings* → *Developer*, turn on *Allow remote
+- **Safari**: in *Settings* → *Advanced*, enable *Show features for web
+  developers*. Then in *Settings* → *Developer*, enable *Allow remote
   automation and external agents*.
-- **iPhone**: no MCP server needed. Connect it by cable, unlock it, and turn on
+- **iPhone**: no MCP server needed. Connect it by cable, unlock it, and enable
   *Remote Automation* in *Settings* → *Apps* → *Safari* → *Advanced*. Keep the
-  Mac Safari settings above turned on too. The agent drives the phone with
+  Mac Safari settings above enabled too. The agent drives the phone with
   `safaridriver`.
 
 ## Check it

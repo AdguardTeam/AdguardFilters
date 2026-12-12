@@ -1,23 +1,33 @@
 # Maintainer skills
 
-Skills for filter maintainers' own coding agents: reproducing a filter report, finding the place for a
-rule, writing and verifying it, pruning outdated rules, and looking up or archiving the cases that
-taught us something.
+Skills for the own coding agents of filter maintainers. The skills cover these tasks:
 
-This is a prototype. Its purpose is to find out what maintainers need from AI tools: try the skills on
+- Reproduce a filter report.
+- Find the place for a rule.
+- Write and verify a rule.
+- Prune outdated rules.
+- Find or archive the cases that taught us something.
+
+This is a prototype. Its purpose is to learn what maintainers need from AI tools. Try the skills on
 real issues and report what breaks.
 
-The skills are general-purpose: any maintainer's coding agent can use them, and they are the single
+The skills are general-purpose. Any maintainer's coding agent can use them. They are the single
 source of truth for how rules are written and checked. FiltersAgent, the bot that investigates new
-reports, is one consumer with its own setup in [`.github/filters-agent/`](../.github/filters-agent).
+reports, is one consumer. It has its own setup in [`.github/filters-agent/`](../.github/filters-agent).
 
 <!-- It
 reads skills from its own folder only, so until it can read this directory it does not see these skills.
 -->
 
-[`docs/`](docs) holds browser setup, browser tool names, native app steps and debugging Safari on an iPhone, written for
-people (the skills point agents at the last two), and `kb-llm.txt`, an index of Knowledge Base pages
-for agents.
+[`docs/`](docs) holds these files, written for people:
+
+- Browser setup.
+- Browser tool names.
+- Native app steps.
+- Debugging Safari on an iPhone.
+
+The skills point agents at the last two. `docs/` also holds `kb-llm.txt`, an index of Knowledge Base
+pages for agents.
 
 ## Context
 
@@ -50,12 +60,16 @@ repository. The skills do not depend on it.
 
 ## Installation
 
-Codex, OpenCode and VS Code load the skills from `.agents/skills/` in this checkout, and Claude Code
-through one symlink per skill in `.claude/skills/`, with nothing to install. Claude Code writes its own
-state into `.claude/skills/`, so the folder itself is not a symlink. A new skill needs its own link:
-`ln -s ../../.agents/skills/<name> .claude/skills/<name>`.
+Nothing needs to be installed.
 
-On Windows, enable Developer Mode, run `git config core.symlinks true`, and check out the symlinks again.
+- Codex, OpenCode and VS Code load the skills from `.agents/skills/` in this checkout.
+- Claude Code loads the skills through one symlink per skill in `.claude/skills/`.
+
+Claude Code writes its own state into `.claude/skills/`, so the folder itself is not a symlink. A new
+skill needs its own link: `ln -s ../../.agents/skills/<name> .claude/skills/<name>`.
+
+On Windows, enable Developer Mode and run `git config core.symlinks true`. Then create a new checkout
+to get the symlinks again.
 
 ## Requirements
 
@@ -113,19 +127,22 @@ The `archiving-filter-cases` skill looks up earlier cases in a private repositor
 `AdGuardSoftwareLimited/filters-maintenance-cases`, one short record per case. If you do not have access,
 the skill says so once and skips the archive.
 
-With access, after a case that the archive does not cover and that was not routine, the agent drafts a
-record and asks whether to add it. It writes the file in your checkout of `filters-maintenance-cases`. You
-review the change and commit it. You can also ask: "Archive this case".
+With access, the agent drafts a record after a case that the archive does not cover and that was not
+routine. It asks whether to add the record. It writes the file in your checkout of
+`filters-maintenance-cases`. You review the change and make the commit. You can also ask: "Archive this case".
 
 ## Writing rules for the skills
 
 - Do not restate upstream policy. The Knowledge Base pages listed in `.agents/docs/kb-llm.txt` (filter
   syntax, filter policy) and `CONTRIBUTING.md` are the source of truth. A skill points at them. Rules
   for writing rules live in the `writing-filter-rules` skill, and nowhere else.
-- Stay within the FiltersAgent loader limits, so text can be copied there: no scripts; other files only
-  by relative path inside the skill folder; `name` of lowercase letters, digits and hyphens, at most 64
-  characters; `description` at most 1024 characters. Documents under `.agents/docs/`, such as
-  `kb-llm.txt`, are referred to by their repository path.
+- Stay within the FiltersAgent loader limits, so text can be copied there:
+  - No scripts.
+  - Other files only by relative path inside the skill folder.
+  - `name` of lowercase letters, digits and hyphens, at most 64 characters.
+  - `description` at most 1024 characters.
+
+  Refer to documents under `.agents/docs/`, such as `kb-llm.txt`, by their repository path.
 - Draft, never send. No skill commits, pushes, comments, labels or closes, except for the review
   comments of `pruning-filter-rules` (see [Skills](#skills)).
 - Say who observed what. Native app steps are performed by the maintainer.
@@ -134,9 +151,15 @@ review the change and commit it. You can also ask: "Archive this case".
   Write the lesson, not the conversation.
 - Keep `README.md` and other `.md` files out of the top of `.agents/skills/`: each of them is read as a
   skill.
+- Write in simplified technical English (ASD-STE100), as the `writing-simple-text` skill of the
+  `docs-writer` plugin describes. Use at most 20 words in an instruction and 25 in a description. Use at
+  most 6 sentences in a paragraph. Do not use semicolons or phrasal verbs. A `description` in the
+  frontmatter can keep its long list of triggers, because the tests of the triggers depend on it.
 
 ## Reporting findings
 
-For each run, note the skill, the client, the issue, and one of: a step you
-could not follow, a wrong assumption about the repository, or a case the skill
-does not cover.
+For each run, note the skill, the client, and the issue. Add one of these items:
+
+- A step you could not follow.
+- A wrong assumption about the repository.
+- A case that the skill does not cover.

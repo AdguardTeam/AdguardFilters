@@ -1,7 +1,7 @@
 # Reproducing a DNS report
 
-Compare the answer of filtering AdGuard DNS with the answer of the unfiltered
-AdGuard DNS server, for each domain in the report.
+For each domain in the report, compare two answers. One is from filtering
+AdGuard DNS. The other is from the unfiltered AdGuard DNS server.
 
 ## Query over HTTPS
 
@@ -11,9 +11,9 @@ curl -s "https://unfiltered.adguard-dns.com/resolve?name=<domain>&type=A"
 ```
 
 Use HTTPS, not plain `dig`. A local blocker, router, or provider can intercept
-port 53 and answer in place of the server you named, so that even the
+port 53. It then answers in place of the server you named. Then even the
 unfiltered server appears to block the domain. To test for interception, query
-an address that runs no DNS server. Any answer means plain queries are
+an address that runs no DNS server. Any answer means that plain queries are
 intercepted:
 
 ```bash

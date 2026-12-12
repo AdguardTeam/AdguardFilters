@@ -29,9 +29,9 @@ does not remove the rule.
 
 ## 2. The effect
 
-Ask the maintainer to add the rule to a DNS filter they control (AdGuard Home,
-a private AdGuard DNS server, or DNS filtering in an AdGuard app), then check
-that the site or app behaves as intended. Without that, the result is "Not
+Ask the maintainer to add the rule to a DNS filter they control. It can be
+AdGuard Home, a private AdGuard DNS server, or DNS filtering in an AdGuard app.
+Then check that the site or app behaves as intended. Without that, the result is "Not
 verified".
 
 ## 3. After publication
