@@ -67,7 +67,7 @@ Rarer results explain themselves, for example *Fixed in the filter source, pendi
   domain to the existing rule on line N* means that a shared rule fits, as in
   [#245285](https://github.com/AdguardTeam/AdguardFilters/issues/245285#issuecomment-6385390775).
   *At the end of the file* means that the agent found no better place. The place is a suggestion:
-  [Rule placement](../../CONTRIBUTING.md#rule-placement) has the final say.
+  "Rule placement" section in the [CONTRIBUTING.md] has the final say.
 - **Missing information.** What the agent lacked. It can be a detail from the reporter, or a case
   that its instructions do not cover, as in
   [#245307](https://github.com/AdguardTeam/AdguardFilters/issues/245307#issuecomment-6391155248).
@@ -96,7 +96,7 @@ its code: two things in this folder steer it.
 The file has three parts:
 
 - The top describes the run and links the documents the agent follows: the filter syntax, the
-  filter policy and [CONTRIBUTING.md](../../CONTRIBUTING.md). Changes to these documents reach the
+  filter policy and [CONTRIBUTING.md]. Changes to these documents reach the
   agent too. Leave the `application: adguard-extension` line and the link titles as they are: the
   agent finds each document by the word `syntax`, `policy` or `contributing` in its title.
 - `## Filter policy` says which reports get no rule and which go to a maintainer.
@@ -172,5 +172,6 @@ on the issue.
   [filters-agent.yml](../workflows/filters-agent.yml). A change there is a pull request that the
   workflow's code owners review.
 
+[CONTRIBUTING.md]: https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/refs/heads/master/CONTRIBUTING.md
 [own-rules]: https://github.com/AdguardTeam/FiltersAgent/blob/v1/docs/guides/github-action.md#your-own-rules-for-the-agent
 [skills]: https://github.com/AdguardTeam/FiltersAgent/blob/v1/docs/guides/github-action.md#skills

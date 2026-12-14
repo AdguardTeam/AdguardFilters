@@ -12,7 +12,7 @@ The run loads its filter guidance at start from these role documents:
 
 - [AdGuard filter syntax](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/create-own-filters.md)
 - [AdGuard filter policy](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/filter-policy.md)
-- [AdguardFilters contributing guide](../../CONTRIBUTING.md)
+- [AdguardFilters contributing guide](https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/refs/heads/master/CONTRIBUTING.md)
 
 Rule placement is deliberately not declared: this repository files rules per language and per
 rule kind across `<Filter>/sections/*.txt`, and one declaration would force every rule into a
