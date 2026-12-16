@@ -136,8 +136,6 @@ After you have installed the necessary tools, you need to set up the repository.
 
   ```diff
   + ||example.com^
-  + ||example.com/api/vitals
-  - ||example.com/api/vitals^
   ```
 
 ### Commit message format
