@@ -135,6 +135,7 @@ After you have installed the necessary tools, you need to set up the repository.
 - Add the `^` suffix separator only to domain blocking rules:
 
   ```diff
+  - ||example.com
   + ||example.com^
   ```
 
