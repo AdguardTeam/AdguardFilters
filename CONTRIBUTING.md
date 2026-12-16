@@ -132,7 +132,7 @@ After you have installed the necessary tools, you need to set up the repository.
   +||ads.com^$domain=example.com|example.org|test.com
   ```
 
-- Add the `^` separator only to hostname rules:
+- Add the `^` suffix separator only to domain blocking rules:
 
   ```diff
   + ||example.com^
