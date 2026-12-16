@@ -132,6 +132,14 @@ After you have installed the necessary tools, you need to set up the repository.
   +||ads.com^$domain=example.com|example.org|test.com
   ```
 
+- Add the `^` separator only to hostname rules:
+
+  ```diff
+  + ||example.com^
+  + ||example.com/api/vitals
+  - ||example.com/api/vitals^
+  ```
+
 ### Commit message format
 
 - To close an associated issue, use:
