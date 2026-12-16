@@ -5,6 +5,13 @@ on:
     - cron: '0 4-16 * * *'
   workflow_dispatch:
 
+# The scopes actions/stale documents: issues and pull requests to label, comment on and close,
+# actions to keep its run state in the cache. contents: write is only for delete-branch, unused here.
+permissions:
+  actions: write
+  issues: write
+  pull-requests: write
+
 jobs:
   stale:
     if: ${{ github.repository == 'AdguardTeam/AdguardFilters' }}

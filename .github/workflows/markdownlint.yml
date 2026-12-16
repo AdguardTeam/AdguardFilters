@@ -23,6 +23,11 @@ on:
       - "package.json"
       - "package-lock.json"
 
+# The lint job only reads the checkout. The notify job posts to Slack through the webhook
+# secret and needs no token scope at all.
+permissions:
+  contents: read
+
 jobs:
   lint:
     name: Run markdownlint
@@ -30,6 +35,9 @@ jobs:
     steps:
       - name: Check out to repository
         uses: actions/checkout@v7
+        with:
+          # Nothing after the checkout runs git against the remote, keep the token out of .git/config
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -48,6 +56,7 @@ jobs:
     name: Send Slack notification on failure
     runs-on: ubuntu-latest
     needs: lint
+    permissions: {}
     # Run this job only if the previous job failed and the event was triggered by the 'AdguardTeam/AdguardFilters' repository
     # Note: 'always()' is needed to run the notify job even if the lint job was failed
     if:
