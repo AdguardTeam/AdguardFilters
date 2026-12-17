@@ -28,11 +28,11 @@ Check these first. If one is missing, tell the user what is needed and STOP.
 
 - Access to the issue: the `gh` CLI, another GitHub tool, or the issue text
     pasted by the user.
-- For a browser extension report, a browser tool and a browser with AdGuard
-    Browser Extension installed. The tool must open a page, list network
-    requests, run JavaScript, and take screenshots. For the Chrome, Firefox, and
-    Safari tools, read `.agents/docs/browsers.md`.
-- For a native app report: a maintainer who can run the app.
+- For a browser report: a browser tool and a blocker that filters the browser
+    (AdGuard Browser Extension or an AdGuard app). The tool must open a page,
+    list network requests, run JavaScript, and take screenshots. For the Chrome,
+    Firefox, and Safari tools, read `.agents/docs/browsers.md`.
+- A user who can enable the filters and pause the blocker.
 - For a DNS report: `curl`.
 
 ## 1. Read the report
@@ -65,27 +65,25 @@ spending time on reproduction.
 
 | Product in the report | Route |
 | --- | --- |
-| AdGuard Browser Extension | [Extension](#extension-route) |
 | AdGuard for iOS, in Safari, with the iPhone connected to a Mac | Read `.agents/docs/ios-safari.md` |
-| AdGuard for Mac, Windows, or any other iOS case | Guided: read `.agents/docs/native-apps.md` |
 | AdGuard DNS, or a DNS filter in any product | Read [references/dns-reproduce.md](references/dns-reproduce.md) |
 | Android, AdGuard for Safari, CLI, Content Blocker, another blocker | Not covered: say so and STOP |
+| AdGuard Browser Extension, AdGuard for Mac, AdGuard for Windows, or any other iOS case | [Platform route](#platform-route) |
 
-## Extension route
+## Platform route
 
 If the report type is "Dangerous site", do not click, submit, or download
-anything on the page. Ask the user before you open it at all.
+anything on the page. Ask the user before you open the page.
 
 1. Ask the user to enable the filters listed in the report and update them.
-2. Open the reported URL with the extension enabled.
+2. Open the reported URL in the browser, with the blocker active.
 3. Take a screenshot of the reported problem.
 4. List the network requests. Note the ones that load the ad, the detector
-    script, or the banner, and the ones the extension blocked.
+    script, or the banner, and the ones the blocker blocked.
 5. Record the selectors of the visible elements.
-6. Load the page again with the extension paused for this site. If the browser
-    tool cannot pause it, ask the user to.
+6. Ask the user to pause the blocker for this site. Then load the page again.
 7. Compare the two states. For a broken site, the problem must disappear with
-    the extension paused. For a missed ad, the ad shows in both.
+    the blocker paused. For a missed ad, the ad shows in both states.
 
 Clear cookies and site data before each load when the problem is a banner or a
 popup that appears once.

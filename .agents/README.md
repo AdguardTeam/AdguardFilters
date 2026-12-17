@@ -80,9 +80,9 @@ symlink, run `git config core.symlinks true` and create a new checkout.
 
 - A local checkout of AdguardFilters, opened in your agent.
 - The `gh` CLI, or another way for the agent to read GitHub issues.
-- For browser extension reports: a browser MCP server (see
-  [Browser setup](docs/browser-setup.md)) and a browser with AdGuard Browser
-  Extension.
+- For browser reports: a browser MCP server (see
+  [Browser setup](docs/browser-setup.md)) and a blocker for that browser:
+  AdGuard Browser Extension or an AdGuard app.
 
 ## Skills
 
@@ -116,10 +116,10 @@ Clean up the outdated rules for example.com
 | --------------------------------------------- | --------------------------------------------------- |
 | Browser extension                             | The agent drives the browser                        |
 | AdGuard DNS                                   | The agent queries DNS and finds the file            |
-| AdGuard for Mac                               | Guided steps                                        |
-| AdGuard for Windows                           | Guided steps                                        |
+| AdGuard for Mac                               | The agent drives the browser                        |
+| AdGuard for Windows                           | The agent drives the browser                        |
 | AdGuard for iOS, Safari on a connected iPhone | The agent inspects pages, the maintainer adds rules |
-| AdGuard for iOS, other cases                  | Guided steps                                        |
+| AdGuard for iOS, other cases                  | The agent drives the browser                        |
 
 Android, AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard CLI are not covered.
 
