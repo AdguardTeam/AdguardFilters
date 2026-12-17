@@ -11,11 +11,17 @@
 ! AdMax 広告ブロック検知スクリプト v1.0.0
 ||adm.shinobi.jp/abd.js$script,xmlhttprequest,redirect=noopjs
 ! https://github.com/AdguardTeam/AdguardFilters/issues/247367
-erotaredogaonly.xyz,hirotron.com,jyankuotakarakanteidan.blogspot.com,lyrics-jpop.net,marvelousact.hatenablog.jp,masa-web.jp,monte-carlo-lab.pages.dev,presscarry.com,travel-bookmark.net,momoiroadult.com#%#//scriptlet('set-constant', '__ninjaAdMaxAbdLoaded', 'true')
+hitorikoubou.com,erotaredogaonly.xyz,hirotron.com,jyankuotakarakanteidan.blogspot.com,lyrics-jpop.net,marvelousact.hatenablog.jp,masa-web.jp,monte-carlo-lab.pages.dev,presscarry.com,travel-bookmark.net,momoiroadult.com#%#//scriptlet('set-constant', '__ninjaAdMaxAbdLoaded', 'true')
 !#if (adguard_app_ios || adguard_ext_safari || adguard_ext_android_cb)
-@@||adm.shinobi.jp/abd.js$domain=momoiroadult.com|travel-bookmark.net|presscarry.com|monte-carlo-lab.pages.dev|masa-web.jp|marvelousact.hatenablog.jp|lyrics-jpop.net|jyankuotakarakanteidan.blogspot.com|hirotron.com|erotaredogaonly.xyz
+@@||adm.shinobi.jp/abd.js$domain=momoiroadult.com|travel-bookmark.net|presscarry.com|monte-carlo-lab.pages.dev|masa-web.jp|marvelousact.hatenablog.jp|lyrics-jpop.net|jyankuotakarakanteidan.blogspot.com|hirotron.com|erotaredogaonly.xyz|hitorikoubou.com
 !#endif
 !
+! https://github.com/AdguardTeam/AdguardFilters/issues/249882
+boxcard.jp#%#//scriptlet('prevent-setTimeout', 'bx-probe')
+!#if (adguard_app_ios || adguard_ext_safari || adguard_ext_android_cb)
+@@||boxcard.jp^$generichide
+@@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$domain=boxcard.jp
+!#endif
 ! https://github.com/AdguardTeam/AdguardFilters/issues/247280
 fujiyama.tv##.adblock-overlay
 fujiyama.tv#@#.ad-slot
@@ -585,7 +591,7 @@ fireembs.blog.jp,kansai-sanpo.com,friday.kodansha.co.jp#$#body div.fc-ab-root:no
 ! anti-adb on articles
 coolpan.net#%#//scriptlet('prevent-addEventListener', 'error', 'adscript-error')
 coolpan.net#%#//scriptlet('set-constant', 'flgDisplay', 'false')
-coolpan.net#@#.ad-area:not(.text-ad)
+coolpan.net#@#.ad-area:not(.ad-box, .text-ad)
 ||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect=googlesyndication-adsbygoogle,domain=coolpan.net,important
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,domain=coolpan.net
 !+ PLATFORM(ios, ext_android_cb, ext_safari)
@@ -747,7 +753,7 @@ applion.jp#$##adcheck.ads-ad { display: block!important; }
 @@||ronron-blog.com^$generichide
 ! https://github.com/AdguardTeam/AdguardFilters/issues/22654
 video.tv-tokyo.co.jp#@#.adspace
-video.tv-tokyo.co.jp#@#.ad-placeholder:not(#filter_ads_by_classname):not(#detect_ad_empire):not(#detect):not(.adsbox)
+video.tv-tokyo.co.jp#@#.ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classname, .adsbox)
 @@||video.tv-tokyo.co.jp/common/js/pc/ads.js
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=video.tv-tokyo.co.jp
 @@||pubads.g.doubleclick.net/gampad/ads?*/video.tv-tokyo.co.jp$domain=video.tv-tokyo.co.jp

@@ -35,6 +35,16 @@
 !
 ! NOTE: Specific rules
 !
+! https://github.com/AdguardTeam/AdguardFilters/issues/250019
+@@||hencover.xyz/cover/$image,stealth=referrer
+! https://github.com/AdguardTeam/AdguardFilters/issues/249722
+@@/range/*.$xmlhttprequest,stealth=referrer,domain=play4u.org
+! https://github.com/AdguardTeam/AdguardFilters/issues/248092
+@@/segs/*.html$stealth=referrer,domain=hanime.tv
+! https://github.com/AdguardTeam/AdguardFilters/issues/249538
+@@||g.api.mega.co.nz/cs/g?$stealth=referrer
+! https://github.com/AdguardTeam/AdguardFilters/issues/249613
+@@||tulipvid.net/videos/$xmlhttprequest,stealth=referrer
 ! https://github.com/AdguardTeam/AdguardFilters/issues/249217
 @@||webtapu.tkgm.gov.tr^$stealth=dpi
 ! https://github.com/AdguardTeam/AdguardFilters/issues/248854
@@ -55,7 +65,7 @@
 ! https://github.com/AdguardTeam/AdguardFilters/issues/246435
 @@||click/checklist/*.m3u8$stealth=referrer,domain=inat-tv.org|inattv.co
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245889
-@@||t24yedekyayin36.xyz/*.jpg$stealth=referrer,domain=taraftarium24bjk37.com
+@@||t24yedekyayin36.xyz/*.jpg$stealth=referrer,domain=taraftarium24bjk39.com
 ! https://github.com/AdguardTeam/AdguardFilters/issues/246162
 @@||amz-ch.desu.pics/ch/storage/$image,stealth=referrer
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245617
@@ -510,16 +520,17 @@
 ! https://github.com/AdguardTeam/AdguardFilters/issues/228309
 @@||shutterstock.com^$stealth=useragent
 ! VIDEASY & related players that use the same content sources.
-@@/r6/*$third-party,xmlhttprequest,stealth=referrer,domain=vidy.st
+@@/\/res\/[a-z]\//$third-party,xmlhttprequest,match-case,stealth=referrer,domain=vidy.st|movy.sx|racz.to
+@@/r6/*$third-party,xmlhttprequest,stealth=referrer,domain=vidy.st|movy.sx|racz.to
 @@/mp4/*$media,stealth=referrer,domain=player.videasy.*|vidking.net|vidy.st
 @@/r2/cdn2/*$xmlhttprequest,third-party,stealth=referrer,domain=vidfast.vc|vidup.to
 @@/seg-*.$third-party,xmlhttprequest,stealth=referrer,domain=player.videasy.*|vidking.net|vidfast.vc
 @@||api.*/seed?mediaId=$third-party,xmlhttprequest,stealth=referrer
-@@/\/[a-z0-9]{8}\/[a-zA-Z0-9_-]{200,900}/$xmlhttprequest,third-party,match-case,stealth=referrer,domain=player.videasy.*|vidup.to|vidfast.vc|vidking.net|111movies.net|vidcore.io|vidcore.*|vidy.st
-@@/sources-with-title?title=*&mediaType=$third-party,xmlhttprequest,stealth=referrer
+@@/\/[a-z0-9]{8}\/[a-zA-Z0-9_-]{200,900}/$xmlhttprequest,third-party,match-case,stealth=referrer,domain=player.videasy.*|vidup.to|vidfast.vc|vidking.net|111movies.net|vidcore.io|vidcore.*|vidy.st|movy.sx|racz.to
+@@/sources?title=*&mediaType=$third-party,xmlhttprequest,stealth=referrer
 @@/*/*=|$third-party,xmlhttprequest,media,stealth=referrer,domain=player.videasy.*|vidking.net
-@@.m3u8$third-party,xmlhttprequest,stealth=referrer,domain=player.videasy.*|vidfast.vc|vidking.net|vidup.to|movy.sx|vidcore.io|vidcore.*|vidy.st
-@@q=$xmlhttprequest,stealth=referrer,domain=player.videasy.*|vidup.to|vidfast.vc|vidking.net|movy.sx
+@@.m3u8$third-party,xmlhttprequest,stealth=referrer,domain=player.videasy.*|vidfast.vc|vidking.net|vidup.to|movy.sx|vidcore.io|vidcore.*|vidy.st|racz.to
+@@q=$xmlhttprequest,stealth=referrer,domain=player.videasy.*|vidup.to|vidfast.vc|vidking.net|movy.sx|racz.to
 ! https://github.com/AdguardTeam/AdguardFilters/issues/228086
 @@||setplay.shop/player/$subdocument,stealth=referrer,domain=hdfilmcehennemi.now
 @@||papagan.shop^$xmlhttprequest,stealth=referrer,domain=setplay.shop
@@ -1562,9 +1573,10 @@
 @@||kumospace.com^$stealth=webrtc
 ! https://github.com/AdguardTeam/AdguardFilters/issues/175302
 @@||player.glomex.com^$subdocument,stealth=referrer
+! https://github.com/AdguardTeam/AdguardFilters/issues/249463
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245121
 ! https://github.com/AdguardTeam/AdguardFilters/issues/176360
-@@/embed/*$subdocument,stealth=referrer,domain=vidsrc.*|vidsrc.sh|vsembed.ru
+@@/embed/*$subdocument,stealth=referrer,domain=vidsrc.*|vidsrc.sh|vsembed.ru|vsembed.su|vsembed.*
 @@||vidsrc.*/embed/$stealth=referrer
 ! https://github.com/AdguardTeam/AdguardFilters/issues/192425
 ! https://github.com/AdguardTeam/AdguardFilters/issues/174957
@@ -2783,8 +2795,8 @@
 ! https://github.com/AdguardTeam/AdguardFilters/issues/239334
 ! https://github.com/AdguardTeam/AdguardFilters/issues/78051
 @@/wiki.php?player=$third-party,subdocument,stealth=referrer,domain=wikisport.info
-@@/e/*$third-party,subdocument,stealth=referrer,domain=thedaddy.li
-@@.php?id=$third-party,subdocument,stealth=referrer,domain=thedaddy.li
+@@/e/*$third-party,subdocument,stealth=referrer,domain=dlstreams.pk
+@@.php?id=$third-party,subdocument,stealth=referrer,domain=dlstreams.pk
 @@/embed/*$subdocument,stealth=referrer,domain=strims.*|daddyhd.com|daddylive.*
 ! https://github.com/AdguardTeam/AdguardFilters/issues/78197
 !+ NOT_OPTIMIZED
@@ -3655,6 +3667,7 @@
 ! https://github.com/AdguardTeam/CoreLibs/issues/1645
 !#if (adguard_app_windows || adguard_app_mac || adguard_app_android || adguard_app_cli)
 !
+@@||esube.iskur.gov.tr^$stealth=dpi
 @@||bluearchivestore.com^$stealth=dpi
 @@||natgeotv.com^$stealth=dpi
 @@||truefriend.com^$stealth=dpi

@@ -10,6 +10,10 @@
 ! ATTENTION: The rules in this section must be accompanied by a link of an issue, where the problem will be fixed
 ! or with clear description what to do next
 !
+! https://github.com/AdguardTeam/AdguardFilters/issues/249863
+@@||ct.captcha-delivery.com^$domain=researchgate.net
+! https://github.com/AdguardTeam/AdguardFilters/issues/249739
+@@||mtv.com.lb/lib/videojs/plugins/videojs-contrib-ads.min.js$domain=mtv.com.lb
 ! unbreak video at https://www.newstak.in/uttarakhand/video/elephant-attack-bullet-rider-jolly-grant-dehradun-3560637-2026-11-12
 newstak.in#%#//scriptlet('prevent-element-src-loading', 'script', 'scorecardresearch.com')
 !+ PLATFORM(ios, ext_android_cb, ext_safari)
@@ -197,8 +201,8 @@ clarksonathletics.com#%#//scriptlet('prevent-element-src-loading', 'script', 'im
 @@||live.primis.tech/live/liveView.php$domain=apnews.com
 @@||live.primis.tech/live/liveVideo.php$domain=apnews.com
 @@||live.primis.tech/content/omid/static/omid-session-client*.js$domain=apnews.com
-! unbreak videos at https://www.zee24taas.com/videos & https://www.zeenews.com/videos
-zeenews.com,zee24taas.com#%#(()=>{const noop=()=>{},callbacks=[];let player=window.KalturaPlayer||null,ready=false,head=0,flushTimer=null,fallbackTimer=null;const invoke=callback=>{try{callback([]);}catch{}};const flush=()=>{if(ready)return;ready=true;if(flushTimer!==null){clearTimeout(flushTimer);flushTimer=null;}if(fallbackTimer!==null){clearTimeout(fallbackTimer);fallbackTimer=null;}while(head<callbacks.length)invoke(callbacks[head++]);callbacks.length=0;head=0;};const scheduleFlush=()=>{if(ready||flushTimer!==null||callbacks.length===0)return;flushTimer=setTimeout(()=>{flushTimer=null;flush();},150);};const requestBids=(_,callback)=>{if(typeof callback!=="function")return;if(ready){invoke(callback);return;}callbacks.push(callback);if(fallbackTimer===null)fallbackTimer=setTimeout(()=>{fallbackTimer=null;flush();},4000);if(player)scheduleFlush();};try{Object.defineProperty(window,"PWT",{configurable:true,get:()=>({requestBids,generateConfForGPT:noop,addKeyValuePairsToGPTSlots:noop,generateDFPURL:noop}),set:noop});}catch{}try{Object.defineProperty(window,"KalturaPlayer",{configurable:true,get:()=>player,set:value=>{player=value;if(value)scheduleFlush();}});}catch{}})();
+! unbreak videos at zee media group
+zeebiz.com,zeenewspunjabi.com,zeenewsodia.com,zeenewskannada.com,zeenewstelugu.com,zee24kalak.in,zeenewstamil.com,zee24ghanta.com,zeenews.com,zee24taas.com#%#(()=>{const noop=()=>{},callbacks=[];let player=window.KalturaPlayer||null,ready=false,head=0,flushTimer=null,fallbackTimer=null;const invoke=callback=>{try{callback([]);}catch{}};const flush=()=>{if(ready)return;ready=true;if(flushTimer!==null){clearTimeout(flushTimer);flushTimer=null;}if(fallbackTimer!==null){clearTimeout(fallbackTimer);fallbackTimer=null;}while(head<callbacks.length)invoke(callbacks[head++]);callbacks.length=0;head=0;};const scheduleFlush=()=>{if(ready||flushTimer!==null||callbacks.length===0)return;flushTimer=setTimeout(()=>{flushTimer=null;flush();},150);};const requestBids=(_,callback)=>{if(typeof callback!=="function")return;if(ready){invoke(callback);return;}callbacks.push(callback);if(fallbackTimer===null)fallbackTimer=setTimeout(()=>{fallbackTimer=null;flush();},4000);if(player)scheduleFlush();};try{Object.defineProperty(window,"PWT",{configurable:true,get:()=>({requestBids,generateConfForGPT:noop,addKeyValuePairsToGPTSlots:noop,generateDFPURL:noop}),set:noop});}catch{}try{Object.defineProperty(window,"KalturaPlayer",{configurable:true,get:()=>player,set:value=>{player=value;if(value)scheduleFlush();}});}catch{}})();
 ! https://github.com/AdguardTeam/AdguardFilters/issues/247017
 foxsports.com.au#%#//scriptlet('google-ima3')
 !#if (adguard_app_ios || adguard_ext_android_cb)
@@ -241,8 +245,9 @@ bet365.com.au#@#.rh-ad
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$redirect=google-ima3,domain=bluebirdbanter.com
 !+ PLATFORM(ios, ext_android_cb, ext_safari)
 @@||imasdk.googleapis.com/js/sdkloader/ima3.js$domain=bluebirdbanter.com
-! https://github.com/AdguardTeam/AdguardFilters/issues/241727
-oregonlive.com#@%#//scriptlet('ubo-aost', 'decodeURI', '/(?=^(?!.*\.js))/')
+! EasyPrivacy breakage
+!+ PLATFORM(windows, mac, android, cli)
+timesofindia.indiatimes.com,oregonlive.com#@%#//scriptlet('ubo-aost', 'decodeURI', '/(?=^(?!.*\.js))/')
 ! https://github.com/AdguardTeam/AdguardFilters/issues/240988
 @@||assets.connatix.com/Elements/*/jw-player-skin_testing.js$domain=pagesix.com
 ! https://github.com/AdguardTeam/AdguardFilters/issues/241176
