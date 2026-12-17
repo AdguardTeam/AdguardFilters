@@ -21,9 +21,6 @@ way.
 ## When to use
 
 - A rule is about to be written, proposed, or reviewed for a report.
-- Do not use it to find the file or line: use the `placing-filter-rules` skill
-    once the rule is decided. Do not use it to test the rule: use the
-    `verifying-filter-rules` skill.
 
 ## Prerequisites
 
@@ -31,8 +28,7 @@ Check these first. If one is missing, tell the user what is needed and STOP.
 
 - An AdguardFilters checkout in the workspace.
 - A browser tool that can open a page, list network requests, and take
-    screenshots, to check the whole reported site. For the Chrome, Firefox, and
-    Safari tools, read `.agents/docs/browsers.md`.
+    screenshots, to check the whole reported site.
 
 ## The report is the start, not the whole fix
 
@@ -83,4 +79,4 @@ Read the file that fits the case. More than one can apply.
 | A click opens an ad in a new tab or window | [references/click-popups.md](references/click-popups.md) |
 | The rule is a scriptlet (`#%#//scriptlet(...)`) | [references/scriptlets.md](references/scriptlets.md) |
 
-Decide the rule first. Then use the `placing-filter-rules` skill to find the file and the line for it.
+Decide the rule first. Then find the file and the line for it.

@@ -95,18 +95,15 @@ its code: two things in this folder steer it.
 
 The file has three parts:
 
-- The top describes the run and names `.agents/docs/kb-llm.txt`, the index of the Knowledge Base
-  pages for the filter syntax and the filter policy. Leave the `application: adguard-extension` line
-  as it is.
+- The top describes the run and links the filter syntax reference, the filter policy, and
+  `CONTRIBUTING.md`. Leave the `application: adguard-extension` line as it is.
 - `## Filter policy` says which reports get no rule and which go to a maintainer.
 - `## Maintainer rules` sends the agent to the `writing-filter-rules` skill, and `## Searching the rules`
   names the agent's search tool.
 
-The rules for writing rules are not in this file: maintainers' own agents use them too, so they live
-in [`.agents/skills/writing-filter-rules/`](../../.agents/skills/writing-filter-rules/SKILL.md). To add one,
-follow the rules already there: a heading that states the rule, a short paragraph and a real issue as
-an example. Say when the rule applies, what to write, what not to write and why. These rules win over
-the agent's own judgement. Keep in this file only what concerns the bot.
+To add a maintainer rule, follow the rules already in that section: a `###` heading that states the
+rule, a short paragraph and a real issue as an example. Say when the rule applies, what to write,
+what not to write and why.
 
 Two limits:
 
@@ -135,9 +132,13 @@ description: <When this skill applies, in one sentence.>
   text of a wall. Keep the description short, and put it in quotes if it contains a colon.
 - Put longer material into text files next to `SKILL.md` and point to them by a relative path.
   Scripts in a skill do not run.
-- Keep `README.md` and other `.md` files out of the top of `.agents/skills/`: each of them is read
-  as a skill.
+- Keep `README.md` and other `.md` files out of the top of `.github/filters-agent/.agents/skills/`:
+  each of them is read as a skill.
 - A skill with a broken header is skipped, and the log of the run has a warning.
+- FiltersAgent reads only `.github/filters-agent/` because the root `AGENTS.md` and `.agents/skills/`
+  belong to this repository's maintainers and their own agents.
+- `writing-filter-rules` is shared. `.agents/skills/writing-filter-rules` is a symlink to its only
+  copy at `.github/filters-agent/.agents/skills/writing-filter-rules/`.
 
 More in [Skills][skills].
 

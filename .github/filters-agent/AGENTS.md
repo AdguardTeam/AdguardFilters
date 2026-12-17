@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # Run instruction: AdguardFilters
 
 The run verifies a rule in one of two blockers, chosen per report by the routing guidance: the
@@ -8,8 +10,13 @@ its rules against.
 
 application: adguard-extension
 
-The Knowledge Base pages for the filter syntax and the filter policy are listed in
-`.agents/docs/kb-llm.txt`.
+The rule documents are:
+
+- [How to create your own ad filters](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/master/docs/general/ad-filtering/create-own-filters.md):
+  the filter syntax reference. Fetch it once, then read only the section you need.
+- [AdGuard filter policy](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/master/docs/general/ad-filtering/filter-policy.md):
+  what AdGuard filters block and what they leave alone.
+- `CONTRIBUTING.md`: the rule placement and repository structure.
 
 Rule placement is deliberately not declared: this repository files rules per language and per
 rule kind across `<Filter>/sections/*.txt`, and one declaration would force every rule into a
@@ -42,10 +49,10 @@ needed; a maintainer checks it and decides.
 
 ## Maintainer rules
 
-How this repository's maintainers write rules is in the `writing-filter-rules` skill, in
-`.agents/skills/writing-filter-rules/`. Read it before you propose a rule. Its rules come on top of the
-documents above and take precedence over the agent's own judgement of which rule is best. Maintainers
-add a rule there whenever they keep fixing the agent's proposals the same way.
+How this repository's maintainers write rules is in the `writing-filter-rules` skill.
+Read it before you propose a rule. Its rules come on top of the documents above and
+take precedence over the agent's own judgement of which rule is best. Maintainers add
+a rule there whenever they keep fixing the agent's proposals the same way.
 
 ## Searching the rules
 

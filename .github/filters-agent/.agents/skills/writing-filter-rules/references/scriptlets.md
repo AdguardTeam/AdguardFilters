@@ -1,3 +1,5 @@
+<!-- markdownlint-disable MD013 -->
+
 # Scriptlets: check the arguments before the rule is final
 
 How to choose a scriptlet and check its arguments. A scriptlet rule can pass
@@ -5,8 +7,11 @@ the linter and still do nothing: the scriptlet does not apply an argument that
 it does not accept. For example, `set-cookie-reload` writes a message to the
 log and sets no cookie when the value is not valid.
 
-1. Find the scriptlet in `.agents/docs/scriptlets-llm.txt`. Read only its
-    section.
+1. Find the scriptlet in the Scriptlets reference. For a normal scriptlet, use
+    [About scriptlets](https://raw.githubusercontent.com/AdguardTeam/Scriptlets/master/wiki/about-scriptlets.md).
+    For a `trusted-` scriptlet, use
+    [About trusted scriptlets](https://raw.githubusercontent.com/AdguardTeam/Scriptlets/master/wiki/about-trusted-scriptlets.md).
+    Fetch a page once, then read only the section of the scriptlet you need.
 2. Compare each argument of the rule with the accepted values in that section.
 3. If the scriptlet accepts all arguments, write the rule with this scriptlet.
 4. If the scriptlet does not accept an argument, find the scriptlet that has

@@ -91,9 +91,6 @@ fits which case, and whether the group belongs to one project only.
 
 Edit the file only if the user asks. Never commit.
 
-If no rule of the usual kind fits, use the `archiving-filter-cases` skill to look
-for a similar earlier case.
-
 ## Common mistakes
 
 | Mistake | Fix |

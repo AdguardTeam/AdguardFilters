@@ -90,9 +90,6 @@ anything on the page. Ask the user before you open it at all.
 Clear cookies and site data before each load when the problem is a banner or a
 popup that appears once.
 
-Look for a similar earlier case with the `archiving-filter-cases` skill. Do this
-when the problem does not match what you expected, or you cannot find its cause.
-
 ## 4. Report the result
 
 Give exactly one result:

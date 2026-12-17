@@ -64,15 +64,11 @@ yourself as in `.agents/docs/ios-safari.md`.
     return.
 7. Remove the user rule and confirm the problem returns. If it does not, the
     rule proved nothing.
-8. If the element is hidden but the page is still broken, search the case archive
-    with the `archiving-filter-cases` skill. Use the symptom as the search
-    words, for example "page does not scroll". The page is still broken when:
+8. If the element is hidden but the page is still broken, report "Partial". The
+    page is still broken when:
     - The page does not scroll.
     - A button stays disabled.
     - The same dialog shows again after a reload.
-
-    Test the fix of a matching record on the live page, then repeat steps 2-7.
-    If nothing matches, or the archive is not reachable, report "Partial".
 
 ## 2. Check the file
 
@@ -108,9 +104,6 @@ message and the reply to the reporter. Print each in its own fenced block for
 the user to copy.
 
 Never commit, push, comment, label, or close anything.
-
-Then, if the case was not routine, use the `archiving-filter-cases` skill to
-suggest a record of it.
 
 ## Common mistakes
 

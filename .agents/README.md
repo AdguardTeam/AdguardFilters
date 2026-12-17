@@ -6,18 +6,16 @@ Skills for the own coding agents of filter maintainers. The skills cover these t
 - Find the place for a rule.
 - Write and verify a rule.
 - Prune outdated rules.
-- Find or archive the cases that taught us something.
 
-This is a prototype. Its purpose is to learn what maintainers need from AI tools. Try the skills on
-real issues and report what breaks.
+These skills are proof-of-concepts. Their purpose is to learn what maintainers need from AI tools.
+Try the skills on real issues and report what breaks.
 
-The skills are general-purpose. Any maintainer's coding agent can use them. They are the single
-source of truth for how rules are written and checked. FiltersAgent, the bot that investigates new
-reports, is one consumer. It has its own setup in [`.github/filters-agent/`](../.github/filters-agent).
+The skills are general-purpose. Any maintainer's coding agent can use them. `writing-filter-rules` is
+shared with FiltersAgent, the bot that investigates new reports. It has one copy in
+[`.github/filters-agent/.agents/skills/writing-filter-rules/`](../.github/filters-agent/.agents/skills/writing-filter-rules/SKILL.md),
+and `.agents/skills/writing-filter-rules` is a symlink to it.
 
-<!-- It
-reads skills from its own folder only, so until it can read this directory it does not see these skills.
--->
+The other skills are only for maintainers.
 
 [`docs/`](docs) holds these files, written for people:
 
@@ -26,8 +24,8 @@ reads skills from its own folder only, so until it can read this directory it do
 - Native app steps.
 - Debugging Safari on an iPhone.
 
-The skills point agents at the last two. `docs/` also holds `kb-llm.txt`, an index of Knowledge Base
-pages for agents, and `scriptlets-llm.txt`, an index of the Scriptlets wiki pages.
+The skills point agents at the browser and Safari files. `docs/` also holds `kb-llm.txt`,
+an index of Knowledge Base pages for agents.
 
 ## Context
 
@@ -45,7 +43,8 @@ pages for agents, and `scriptlets-llm.txt`, an index of the Scriptlets wiki page
 [FiltersAgent]: https://github.com/AdguardTeam/FiltersAgent
 
 The setup of FiltersAgent is in [`.github/filters-agent/`](../.github/filters-agent) of this
-repository. The skills do not depend on it.
+repository. The shared `writing-filter-rules` skill lives in that folder. Maintainers use it through
+the symlink in `.agents/skills/`.
 
 ### Vocabulary
 
@@ -95,7 +94,6 @@ symlink, run `git config core.symlinks true` and create a new checkout.
 | `writing-filter-rules`       | How maintainers write the rule: shared rules, consent platforms, popups, and more |
 | `verifying-filter-rules`     | Test a rule, report what is still visible, and draft the commit message and reply |
 | `pruning-filter-rules`       | Check old rules against their past issues, then delete or rewrite outdated ones   |
-| `archiving-filter-cases`     | Look up an earlier case, or suggest a record of a new one                         |
 
 The skills edit local files at most. They never commit, push, comment, or
 label. The one exception: on a pull request you opened, `pruning-filter-rules` leaves inline review
@@ -110,8 +108,6 @@ The skills load on their own when the request matches. Example prompts:
 Reproduce https://github.com/AdguardTeam/AdguardFilters/issues/<number>
 Where should this rule go? example.com##.promo-popup
 Verify that rule on the page and draft the commit message
-Have we seen a page that stays locked after the popup is hidden?
-Archive this case
 Clean up the outdated rules for example.com
 ```
 
@@ -128,36 +124,30 @@ Clean up the outdated rules for example.com
 
 Android, AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard CLI are not covered.
 
-## Case archive
-
-The `archiving-filter-cases` skill looks up earlier cases in a private repository,
-`AdGuardSoftwareLimited/filters-maintenance-cases`, one short record per case. If you do not have access,
-the skill says so once and skips the archive.
-
-With access, the agent drafts a record after a case that the archive does not cover and that was not
-routine. It asks whether to add the record. It writes the file in your checkout of
-`filters-maintenance-cases`. You review the change and make the commit. You can also ask: "Archive this case".
-
 ## Writing rules for the skills
 
 - Do not restate upstream policy. The Knowledge Base pages listed in `.agents/docs/kb-llm.txt` (filter
   syntax, filter policy) and `CONTRIBUTING.md` are the source of truth. A skill points at them. Rules
   for writing rules live in the `writing-filter-rules` skill, and nowhere else.
-- Stay within the FiltersAgent loader limits, so text can be copied there:
+- Stay within the FiltersAgent loader limits for the `writing-filter-rules` skill:
   - No scripts.
   - Other files only by relative path inside the skill folder.
   - `name` of lowercase letters, digits and hyphens, at most 64 characters.
   - `description` at most 1024 characters.
 
-  Refer to documents under `.agents/docs/`, such as `kb-llm.txt`, by their repository path.
+  The maintainer skills can refer to documents under `.agents/docs/` by their repository path. The
+  `writing-filter-rules` skill must keep references inside its skill folder or use direct URLs.
+- Do not add bot-specific exceptions to shared skills. Keep bot-only text in
+  `.github/filters-agent/AGENTS.md`.
 - Draft, never send. No skill commits, pushes, comments, labels or closes, except for the review
   comments of `pruning-filter-rules` (see [Skills](#skills)).
+- When a case teaches a general rule, add the rule to `writing-filter-rules` without internal details.
 - Say who observed what. Native app steps are performed by the maintainer.
 - Verify facts before writing them, and mark a step that nobody has tried.
 - Keep private data out: no personal paths, credentials, private channel names or session transcripts.
   Write the lesson, not the conversation.
-- Keep `README.md` and other `.md` files out of the top of `.agents/skills/`: each of them is read as a
-  skill.
+- Keep `README.md` and other `.md` files out of the top of `.agents/skills/` and
+  `.github/filters-agent/.agents/skills/`: each of them is read as a skill.
 - Write in simplified technical English (ASD-STE100), as the `writing-simple-text` skill of the
   `docs-writer` plugin describes. Use at most 20 words in an instruction and 25 in a description. Use at
   most 6 sentences in a paragraph. Do not use semicolons or phrasal verbs. A `description` in the
