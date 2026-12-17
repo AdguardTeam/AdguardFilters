@@ -2,47 +2,66 @@
 
 Configure the server for the browser you test in. One is enough to start.
 
+We recommend [mcp-compress-router][router]. It connects the browser servers to
+your agent and uses one configuration for all agents. It needs Node.js 24 or
+newer. You can also add a server directly to your agent.
+
+## Connect your agent
+
+Register the router once at user scope:
+
+```bash
+claude mcp add mcp-compress-router --scope user -- npx -y mcp-compress-router@latest
+codex mcp add mcp-compress-router -- npx -y mcp-compress-router@latest
+opencode mcp add mcp-compress-router -- npx -y mcp-compress-router@latest
+```
+
+For VS Code and other agents, see the [router guide][connect].
+
+## Add a browser server
+
+Add the browser server you test in. You can add more browser servers later.
+If you do not use the router, use the direct command for the browser.
+
 - [Chrome DevTools]
   - Needs: Node.js LTS, Chrome 144 or newer.
-  - Command: `npx -y chrome-devtools-mcp@latest --autoConnect`
+  - Router command:
+
+    ```bash
+    npx mcp-compress-router@latest add chrome-devtools \
+      --description "Control Chrome DevTools: open pages, list network requests, and run JavaScript." \
+      -- npx -y chrome-devtools-mcp@latest --autoConnect
+    ```
+
+  - Direct command: `npx -y chrome-devtools-mcp@latest --autoConnect`
 - [Firefox]
   - Needs: Node.js 20.19 or newer, Firefox 153 or newer.
-  - Command: `npx -y @mozilla/firefox-mcp@latest --tool-preset developer`
+  - Router command:
+
+    ```bash
+    npx mcp-compress-router@latest add firefox \
+      --description "Control Firefox: open pages, list network requests, and run JavaScript." \
+      -- npx -y @mozilla/firefox-mcp@latest --tool-preset developer
+    ```
+
+  - Direct command: `npx -y @mozilla/firefox-mcp@latest --tool-preset developer`
 - [Safari]
   - Needs: Safari 27.
-  - Command: `/usr/bin/safaridriver --mcp`
+  - Router command:
 
+    ```bash
+    npx mcp-compress-router@latest add safari \
+      --description "Control Safari: open pages, list network requests, and run JavaScript." \
+      -- /usr/bin/safaridriver --mcp
+    ```
+
+  - Direct command: `/usr/bin/safaridriver --mcp`
+
+[router]: https://github.com/ameshkov/mcp-compress-router
+[connect]: https://github.com/ameshkov/mcp-compress-router/blob/main/docs/guides/connect-coding-agent.md
 [Chrome DevTools]: https://github.com/ChromeDevTools/chrome-devtools-mcp
 [Firefox]: https://github.com/mozilla/firefox-mcp
 [Safari]: https://webkit.org/blog/18136/introducing-the-safari-mcp-server-for-web-developers/
-
-Add it to your agent. In Claude Code and Codex, put the command after `--`
-(replace `claude` with `codex` for Codex):
-
-```bash
-claude mcp add chrome-devtools -- npx -y chrome-devtools-mcp@latest --autoConnect
-claude mcp add firefox -- npx -y @mozilla/firefox-mcp@latest --tool-preset developer
-claude mcp add safari-mcp -- /usr/bin/safaridriver --mcp
-```
-
-Clients with a JSON configuration use the same command and arguments. For
-example:
-
-```json
-{
-  "mcpServers": {
-    "chrome-devtools": {
-      "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest", "--autoConnect"]
-    }
-  }
-}
-```
-
-OpenCode and VS Code use their own key names: see the [Chrome DevTools client
-guide][client-configurations].
-
-[client-configurations]: https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/main/docs/client-configurations.md
 
 ## Before the first use
 
@@ -61,9 +80,16 @@ guide][client-configurations].
   Mac Safari settings above enabled too. The agent drives the phone with
   `safaridriver`.
 
-## Check it
+## Check the setup
 
-Ask the agent:
+If you use the router, run this command to check its configuration:
+
+```bash
+npx mcp-compress-router@latest list
+```
+
+Start a new agent session after you add a server or change the router
+configuration. Then ask the agent:
 
 ```text
 Open https://adguard.com/en/test.html and tell me what AdGuard reports
