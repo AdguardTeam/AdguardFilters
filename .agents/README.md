@@ -60,16 +60,23 @@ repository. The skills do not depend on it.
 
 ## Installation
 
-Nothing needs to be installed.
+Codex, OpenCode and VS Code load the skills from `.agents/skills/` in this checkout, including the
+link to `writing-filter-rules`. These agents need no setup.
 
-- Codex, OpenCode and VS Code load the skills from `.agents/skills/` in this checkout.
-- Claude Code loads the skills through one symlink per skill in `.claude/skills/`.
+Claude Code loads skills from `.claude/skills/`. The repository does not include these links, so
+create them locally. Run this command from the repository root:
 
-Claude Code writes its own state into `.claude/skills/`, so the folder itself is not a symlink. A new
-skill needs its own link: `ln -s ../../.agents/skills/<name> .claude/skills/<name>`.
+```sh
+mkdir -p .claude/skills && for skill in .agents/skills/*; \
+  do ln -sfn "../../$skill" ".claude/skills/$(basename "$skill")"; done
+```
 
-On Windows, enable Developer Mode and run `git config core.symlinks true`. Then create a new checkout
-to get the symlinks again.
+The command creates one link for each skill. Run it again after you add a skill. Do not link
+`.claude/skills/` as one folder. Claude Code writes its own state into that folder, so each skill
+needs its own link.
+
+On Windows, enable Developer Mode before you create the links. For the tracked `writing-filter-rules`
+symlink, run `git config core.symlinks true` and create a new checkout.
 
 ## Requirements
 
