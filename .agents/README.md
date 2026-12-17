@@ -21,7 +21,6 @@ The other skills are only for maintainers.
 
 - Browser setup.
 - Browser tool names.
-- Native app steps.
 - Debugging Safari on an iPhone.
 
 The skills point agents at the browser and Safari files. `docs/` also holds `kb-llm.txt`,

@@ -30,28 +30,16 @@ Check these first. If one is missing, tell the user what is needed and STOP.
 - The candidate rule.
 - The problem observed without the rule. If nobody has observed it, reproduce
     it first with the `reproducing-filter-reports` skill.
-- For the extension, a browser tool and a browser with AdGuard Browser
+- For the browsers, a browser tool and a browser with AdGuard Browser
     Extension. The tool must open a page, list network requests, run
     JavaScript, and take screenshots. For the Chrome, Firefox, and Safari
     tools, read `.agents/docs/browsers.md`.
 
-## 1. Pick the route
+## 1. Test the rule
 
-| Where the problem was reproduced | Route |
-| --- | --- |
-| Browser extension | [Extension](#extension-route) |
-| AdGuard for iOS, in Safari, with the iPhone connected to a Mac | Maintainer adds the rule, you inspect the page |
-| AdGuard for Mac, Windows, or any other iOS case | Guided: read `.agents/docs/native-apps.md` |
-| AdGuard DNS | Read [references/dns-verify.md](references/dns-verify.md) |
-
-For the iOS route in Safari, the maintainer adds the rule as in `.agents/docs/native-apps.md`. Then inspect the page
-yourself as in `.agents/docs/ios-safari.md`.
-
-## Extension route
-
-1. Add the rule to the extension's user rules. If the browser tool cannot
-    open extension pages, ask the user to add it. When the fix adds a domain
-    to a shared rule, test the shared rule with only that domain.
+1. The rules in this repository are separate from AdGuard's user rules. Ask the user to
+    add the rule to their user rules. If a fix adds a domain to a shared rule, test that
+    shared rule with that domain alone.
 2. Clear the site's cookies and storage, then reload.
 3. Read the state back: screenshot, the blocked requests, and whether the
     element is still in the page and visible.
@@ -96,13 +84,6 @@ Follow it with:
 - **Observed by**: `agent` or `maintainer`.
 - **Not checked**: platforms and pages you did not try.
 
-## 4. Draft, do not send
-
-For a verified or partial result, read
-[references/conventions.md](references/conventions.md), then draft the commit
-message and the reply to the reporter. Print each in its own fenced block for
-the user to copy.
-
 Never commit, push, comment, label, or close anything.
 
 ## Common mistakes
@@ -112,4 +93,3 @@ Never commit, push, comment, label, or close anything.
 | Testing with the old cookie still set | Clear site data first |
 | Calling it verified while an empty box remains | That is partial |
 | Testing only the first page load | Reload and open a second page |
-| Claiming a platform works because the extension does | List it under "Not checked" |
