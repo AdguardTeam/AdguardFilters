@@ -132,6 +132,13 @@ After you have installed the necessary tools, you need to set up the repository.
   +||ads.com^$domain=example.com|example.org|test.com
   ```
 
+- Add the `^` suffix separator only to domain blocking rules:
+
+  ```diff
+  - ||example.com
+  + ||example.com^
+  ```
+
 ### Commit message format
 
 - To close an associated issue, use:
