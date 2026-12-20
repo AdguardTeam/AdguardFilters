@@ -2415,7 +2415,7 @@ hubfiles.ws#%#//scriptlet("prevent-window-open")
 ! https://github.com/AdguardTeam/AdguardFilters/issues/61788
 flickr.com#%#//scriptlet('adjust-setTimeout', 'adTimerStartCount', '1000')
 ! https://github.com/AdguardTeam/AdguardFilters/issues/62192
-lnk.parts,lnk.news#%#//scriptlet("prevent-setTimeout", "redirectPage")
+lnk.news#%#//scriptlet("prevent-setTimeout", "redirectPage")
 ! https://github.com/AdguardTeam/AdguardFilters/issues/61407
 erofus.com#%#//scriptlet("abort-current-inline-script", "document.dispatchEvent", "addZone")
 ! https://github.com/AdguardTeam/AdguardFilters/issues/61347
@@ -2734,7 +2734,7 @@ xsexvideos.pro,mature-tube.sexy#%#//scriptlet('prevent-setTimeout', '/window\.lo
 !+ PLATFORM(windows, mac, android, cli)
 xsexvideos.pro,mature-tube.sexy#%#(function(){var b=window.setTimeout;window.setTimeout=function(a,c){if(!/window\.location\.href = ("\/sell\.php"|popURL)/.test(a.toString()))return b(a,c)};})();
 ! https://github.com/AdguardTeam/AdguardFilters/issues/43481
-moneymanagement.com.au#%#(function(){if(-1!=window.location.href.indexOf("/intro-mm"))for(var c=document.cookie.split(";"),b=0;b<c.length;b++){var a=c[b];a=a.split("=");"redirect_url_to_intro"==a[0]&&window.location.replace(decodeURIComponent(a[1]))}})();
+moneymanagement.com.au#%#(function(){if(-1!=window.location.href.indexOf("/intro-mm"))for(var c=document.cookie.split(";"),b=0;b<c.length;b++){var a=c[b].trim().split("=");if("redirect_url_to_intro"==a[0])try{var u=new URL(decodeURIComponent(a.slice(1).join("=")),location.href);if("http:"===u.protocol||"https:"===u.protocol)window.location.replace(u.href)}catch(e){}}})();
 ! https://github.com/AdguardTeam/AdguardFilters/issues/43304
 vev.red,vidup.io#%#//scriptlet("set-constant", "Object.prototype.ads", "undefined")
 ! https://github.com/AdguardTeam/AdguardFilters/issues/59431
