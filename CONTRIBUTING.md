@@ -132,7 +132,16 @@ After you have installed the necessary tools, you need to set up the repository.
   +||ads.com^$domain=example.com|example.org|test.com
   ```
 
-- Add the `^` suffix separator only to domain blocking rules:
+- Use `^` as a scope limiter when a rule should stop at a separator or the end of the URL.
+  It matches any character except a letter, digit, `_`, `-`, `.`, or `%`, as well as
+  the end of the address.
+
+  ```diff
+  - ||example.com/api/vitals
+  + ||example.com/api/vitals^
+  ```
+
+  In general, domain-blocking rules end with `^` by convention:
 
   ```diff
   - ||example.com
