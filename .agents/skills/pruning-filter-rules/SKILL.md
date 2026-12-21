@@ -17,10 +17,20 @@ not yet outdated, because ads rotate.
 
 Works on any filter list repository. The default is AdguardFilters.
 
+A rule can stop working after a site redesign or an update. When another task
+finds a stale rule, do not remove it there. Report the file, the rule, and the
+reason to remove it. The maintainer decides the removal.
+
+When a rule hides content or blocks a request that the site needs, remove the
+reported domain from it. Leave the domains of other sites in place. When the
+rule lists only the reported site, remove the whole rule.
+
 ## When to use
 
 - Old rules of a site or hostname must be found, checked, removed, or
     rewritten, or a cleanup pull request needs review comments.
+- Another task finds a rule that no longer works, or a rule that breaks the
+    reported site.
 - Do not use it to fix a new report: use the `reproducing-filter-reports` and
     `writing-filter-rules` skills.
 

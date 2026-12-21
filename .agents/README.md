@@ -3,17 +3,18 @@
 Skills for the own coding agents of filter maintainers. The skills cover these tasks:
 
 - Reproduce a filter report.
-- Find the place for a rule.
-- Write and verify a rule.
+- Check the reported site against the filter policy.
+- Write and place a rule.
+- Verify a rule.
 - Prune outdated rules.
 
 These skills are proof-of-concepts. Their purpose is to learn what maintainers need from AI tools.
 Try the skills on real issues and report what breaks.
 
-The skills are general-purpose. Any maintainer's coding agent can use them. `writing-filter-rules` is
-shared with FiltersAgent, the bot that investigates new reports. It has one copy in
-[`.github/filters-agent/.agents/skills/writing-filter-rules/`](../.github/filters-agent/.agents/skills/writing-filter-rules/SKILL.md),
-and `.agents/skills/writing-filter-rules` is a symlink to it.
+The skills are general-purpose. Any maintainer's coding agent can use them. `writing-filter-rules`
+and `checking-filter-policy` are shared with FiltersAgent, the bot that investigates new reports.
+Each has one copy in `.github/filters-agent/.agents/skills/`, and `.agents/skills/<name>` is a
+symlink to it.
 
 The other skills are only for maintainers.
 
@@ -42,8 +43,8 @@ an index of Knowledge Base pages for agents.
 [FiltersAgent]: https://github.com/AdguardTeam/FiltersAgent
 
 The setup of FiltersAgent is in [`.github/filters-agent/`](../.github/filters-agent) of this
-repository. The shared `writing-filter-rules` skill lives in that folder. Maintainers use it through
-the symlink in `.agents/skills/`.
+repository. The shared `writing-filter-rules` and `checking-filter-policy` skills live in that
+folder. Maintainers use them through the symlinks in `.agents/skills/`.
 
 ### Vocabulary
 
@@ -59,40 +60,40 @@ the symlink in `.agents/skills/`.
 ## Installation
 
 Codex, OpenCode and VS Code load the skills from `.agents/skills/` in this checkout, including the
-link to `writing-filter-rules`. These agents need no setup.
+links to the shared skills. These agents need no setup.
 
-Claude Code loads skills from `.claude/skills/`. The repository does not include these links, so
-create them locally. Run this command from the repository root:
+Claude Code loads skills from `.claude/skills/`. Run `/setup-maintainer-skills` from an agent that
+loads `.agents/skills/` to create one link for each skill. If Claude Code cannot find the setup skill
+yet, run the command in `.agents/skills/setup-maintainer-skills/SKILL.md` once from the repository
+root. Do not link `.claude/skills/` as one folder. Claude Code writes its own state into that
+folder, so each skill needs its own link.
 
-```sh
-mkdir -p .claude/skills && for skill in .agents/skills/*; \
-  do ln -sfn "../../$skill" ".claude/skills/$(basename "$skill")"; done
-```
-
-The command creates one link for each skill. Run it again after you add a skill. Do not link
-`.claude/skills/` as one folder. Claude Code writes its own state into that folder, so each skill
-needs its own link.
-
-On Windows, enable Developer Mode before you create the links. For the tracked `writing-filter-rules`
-symlink, run `git config core.symlinks true` and create a new checkout.
+On Windows, enable Developer Mode before you create the links. For the tracked shared-skill
+symlinks, run `git config core.symlinks true` and create a new checkout.
 
 ## Requirements
+
+`/setup-maintainer-skills` checks these items:
 
 - A local checkout of AdguardFilters, opened in your agent.
 - The `gh` CLI, or another way for the agent to read GitHub issues.
 - For browser reports: a browser MCP server (see
   [Browser setup](docs/browser-setup.md)) and a blocker for that browser:
   AdGuard Browser Extension or an AdGuard app.
+- For DNS reports: `curl`.
 
 ## Skills
 
-| Skill                        | Description                                                                       |
-| ---------------------------- | --------------------------------------------------------------------------------- |
-| `reproducing-filter-reports` | Establish whether the reported problem happens, and record the evidence           |
-| `placing-filter-rules`       | Search the checkout for the file, line, or shared rule where a fix belongs        |
-| `writing-filter-rules`       | How maintainers write the rule: shared rules, consent platforms, popups, and more |
-| `verifying-filter-rules`     | Test a rule, report what is still visible, and draft the commit message and reply |
-| `pruning-filter-rules`       | Check old rules against their past issues, then delete or rewrite outdated ones   |
+| Skill                        | Description                                                           |
+| ---------------------------- | --------------------------------------------------------------------- |
+| `ask-filters`                | Entry command: choose the flow and chain the skills                   |
+| `setup-maintainer-skills`    | Setup command: create links and check tools and blocker               |
+| `reproducing-filter-reports` | Establish whether the reported problem happens and record evidence    |
+| `checking-filter-policy`     | Check the site for other problems under the filter policy             |
+| `writing-filter-rules`       | Choose and write the rule: popups, cookies, subscriptions, scriptlets |
+| `placing-filter-rules`       | Find the file, line, shared rule, or DNS file where a rule belongs    |
+| `verifying-filter-rules`     | Test a rule and report what is still visible or broken                |
+| `pruning-filter-rules`       | Check old rules, delete or rewrite outdated ones, leave reviews       |
 
 The skills edit local files at most. They never commit, push, comment, or
 label. The one exception: on a pull request you opened, `pruning-filter-rules` leaves inline review
@@ -101,12 +102,29 @@ submitted as a comment.
 
 ## Usage
 
-The skills load on their own when the request matches. Example prompts:
+The task skills load on their own when the request matches. `/ask-filters` and
+`/setup-maintainer-skills` are user-invoked commands. `/ask-filters` owns the main flow and the
+skill chains. The other examples show single requests.
+
+```text
+/ask-filters fix https://github.com/AdguardTeam/AdguardFilters/issues/<number>
+```
+
+```text
+/setup-maintainer-skills
+```
 
 ```text
 Reproduce https://github.com/AdguardTeam/AdguardFilters/issues/<number>
-Where should this rule go? example.com##.promo-popup
-Verify that rule on the page and draft the commit message
+```
+
+```text
+Check the items on https://example.com against the filter policy.
+
+I already added new cookie notice rule for #249600. Check the other items against the filter policy.
+```
+
+```text
 Clean up the outdated rules for example.com
 ```
 
@@ -126,21 +144,27 @@ Android, AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard CLI are not
 ## Writing rules for the skills
 
 - Do not restate upstream policy. The Knowledge Base pages listed in `.agents/docs/kb-llm.txt` (filter
-  syntax, filter policy) and `CONTRIBUTING.md` are the source of truth. A skill points at them. Rules
-  for writing rules live in the `writing-filter-rules` skill, and nowhere else.
-- Stay within the FiltersAgent loader limits for the `writing-filter-rules` skill:
+  syntax, filter policy) and `CONTRIBUTING.md` are the source of truth. A skill points at them. Each
+  rule lives in the skill that owns its task: rule choice in `writing-filter-rules`, policy checks
+  in `checking-filter-policy`, placement in `placing-filter-rules`, and verification in
+  `verifying-filter-rules`.
+- Keep `ask-filters` and `setup-maintainer-skills` user-invoked with `disable-model-invocation: true`
+  and `argument-hint` in their frontmatter.
+- Stay within the FiltersAgent loader limits for the shared skills (`writing-filter-rules` and
+  `checking-filter-policy`):
   - No scripts.
   - Other files only by relative path inside the skill folder.
   - `name` of lowercase letters, digits and hyphens, at most 64 characters.
   - `description` at most 1024 characters.
 
   The maintainer skills can refer to documents under `.agents/docs/` by their repository path. The
-  `writing-filter-rules` skill must keep references inside its skill folder or use direct URLs.
+  shared skills must keep references inside their skill folder or use direct URLs.
 - Do not add bot-specific exceptions to shared skills. Keep bot-only text in
   `.github/filters-agent/AGENTS.md`.
 - Draft, never send. No skill commits, pushes, comments, labels or closes, except for the review
   comments of `pruning-filter-rules` (see [Skills](#skills)).
-- When a case teaches a general rule, add the rule to `writing-filter-rules` without internal details.
+- When a case teaches a general rule, add the rule to the skill that owns the task without internal
+  details.
 - Say who observed what. Native app steps are performed by the maintainer.
 - Verify facts before writing them, and mark a step that nobody has tried.
 - Keep private data out: no personal paths, credentials, private channel names or session transcripts.

@@ -33,8 +33,7 @@ user if the checkout is behind `master`.
 Read these in the checkout, every time. They win over this skill's search
 order.
 
-- The `writing-filter-rules` skill, for the case at hand (shared rules, cookie
-    banners, subscription buttons)
+- The `writing-filter-rules` skill, for the case at hand
 - `CONTRIBUTING.md`, sections `Rule placement` and `Repository structure`
 
 For rule syntax or the filter policy, find the document in
@@ -43,7 +42,14 @@ For rule syntax or the filter policy, find the document in
 Without these files in the checkout, read them from
 `https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/<path>`.
 
-If the fix is DNS-level, also read [references/dns-placement.md](references/dns-placement.md).
+Read the placement reference that fits the case. More than one can apply.
+
+| Case | Read |
+| --- | --- |
+| The fix may fit a shared rule | [references/shared-rules.md](references/shared-rules.md) |
+| Cookie banner | [references/cookie-banners.md](references/cookie-banners.md) |
+| Subscription or news-source button | [references/subscription-buttons.md](references/subscription-buttons.md) |
+| The fix is DNS-level | [references/dns-placement.md](references/dns-placement.md) |
 
 ## 2. Search
 

@@ -57,6 +57,9 @@ Read it before you propose a rule. Its rules come on top of the documents above 
 take precedence over the agent's own judgement of which rule is best. Maintainers add
 a rule there whenever they keep fixing the agent's proposals the same way.
 
+How maintainers check the reported site for other problems is in the
+`checking-filter-policy` skill. Read it after you fix the reported problem.
+
 ## Searching the rules
 
 The skills describe the search in general terms. In a run, use the `search_rules` tool:

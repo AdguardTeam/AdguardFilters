@@ -47,7 +47,8 @@ Check these first. If one is missing, tell the user what is needed and STOP.
     storage item, or the property. Compare it with the value in the rule. A
     scriptlet that does not accept an argument leaves the state unchanged.
 5. Check what hiding can break: scrolling, clicking, video playback, and the
-    main content.
+    main content. For an anti-adblock popup, the content is unlocked, scrolling
+    works, and the popup does not return.
 6. Reload once more and open a second page of the site. A popup must not
     return.
 7. Remove the user rule and confirm the problem returns. If it does not, the

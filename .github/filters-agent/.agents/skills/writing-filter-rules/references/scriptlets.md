@@ -3,9 +3,8 @@
 # Scriptlets: check the arguments before the rule is final
 
 How to choose a scriptlet and check its arguments. A scriptlet rule can pass
-the linter and still do nothing: the scriptlet does not apply an argument that
-it does not accept. For example, `set-cookie-reload` writes a message to the
-log and sets no cookie when the value is not valid.
+the linter and still do nothing when the scriptlet does not accept an argument.
+For example, `set-cookie-reload` sets no cookie when the value is not valid.
 
 1. Find the scriptlet in the Scriptlets reference. For a normal scriptlet, use
     [About scriptlets](https://raw.githubusercontent.com/AdguardTeam/Scriptlets/master/wiki/about-scriptlets.md).
