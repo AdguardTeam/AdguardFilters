@@ -22,14 +22,6 @@ way.
 
 - A rule is about to be written, proposed, or reviewed for a report.
 
-## Prerequisites
-
-Check these first. If one is missing, tell the user what is needed and STOP.
-
-- An AdguardFilters checkout in the workspace.
-- A browser tool that can open a page, list network requests, and take
-    screenshots, to check the whole reported site.
-
 ## The report is the start, not the whole fix
 
 Fix the problem in the report first. Then check the reported site for other

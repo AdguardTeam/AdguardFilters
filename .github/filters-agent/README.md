@@ -95,15 +95,17 @@ its code: two things in this folder steer it.
 
 The file has three parts:
 
-- The top describes the run and links the filter syntax reference, the filter policy, and
-  `CONTRIBUTING.md`. Leave the `application: adguard-extension` line as it is.
+- The top describes the run and links the documents the agent follows: the filter syntax, the
+  filter policy and [CONTRIBUTING.md]. Changes to these documents reach the
+  agent too. Leave the `application: adguard-extension` line and the link titles as they are: the
+  agent finds each document by the word `syntax`, `policy` or `contributing` in its title.
 - `## Filter policy` says which reports get no rule and which go to a maintainer.
 - `## Maintainer rules` sends the agent to the `writing-filter-rules` skill, and `## Searching the rules`
   names the agent's search tool.
 
-To add a maintainer rule, follow the rules already in that section: a `###` heading that states the
-rule, a short paragraph and a real issue as an example. Say when the rule applies, what to write,
-what not to write and why.
+To add a maintainer rule, edit the `writing-filter-rules` skill. Put the rule in
+`writing-filter-rules/references/` and add a row for a new file to the table in `SKILL.md`. Say when
+the rule applies and what to write or not write. Use a real issue as an example.
 
 Two limits:
 

@@ -10,13 +10,16 @@ its rules against.
 
 application: adguard-extension
 
-The rule documents are:
+The run loads its filter guidance at start from these role documents:
 
-- [How to create your own ad filters](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/master/docs/general/ad-filtering/create-own-filters.md):
-  the filter syntax reference. Fetch it once, then read only the section you need.
-- [AdGuard filter policy](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/master/docs/general/ad-filtering/filter-policy.md):
-  what AdGuard filters block and what they leave alone.
-- `CONTRIBUTING.md`: the rule placement and repository structure.
+- [AdGuard filter syntax](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/create-own-filters.md)
+- [AdGuard filter policy](https://raw.githubusercontent.com/AdguardTeam/KnowledgeBase/refs/heads/master/docs/general/ad-filtering/filter-policy.md)
+- [AdguardFilters contributing guide](https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/refs/heads/master/CONTRIBUTING.md)
+
+The scriptlet references are:
+
+- [About scriptlets](https://raw.githubusercontent.com/AdguardTeam/Scriptlets/master/wiki/about-scriptlets.md)
+- [About trusted scriptlets](https://raw.githubusercontent.com/AdguardTeam/Scriptlets/master/wiki/about-trusted-scriptlets.md)
 
 Rule placement is deliberately not declared: this repository files rules per language and per
 rule kind across `<Filter>/sections/*.txt`, and one declaration would force every rule into a
