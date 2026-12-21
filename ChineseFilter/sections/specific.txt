@@ -43,6 +43,10 @@ $script,xmlhttprequest,third-party,domain=00ksw.com|01zww.com|0biquge.com|114zw.
 !
 ! NOTE: Specific rules
 !
+cars.tvbs.com.tw##div.min-h-\[250px\]:has(> div.tmadsdk-slot)
+gh-proxy.com##.block.w-full > a[target="_blank"]:has( > img + span)
+||dszhibo.cc/tv/plus/load_dataapi.php
+dszhibo.cc#%#//scriptlet('abort-on-property-read', 'PynfdU')
 ||hen0.com/js/commontj01.js
 china.co,xchina01.com##div[id^="core-zone-"]
 xchina01.com##body > div[class$="-root"]
@@ -137,12 +141,6 @@ xfastest.com##div[class]:has(> div#xf728):not(#style_important)
 ||javlibrary.com/img/bnr*.gif
 ||javlibrary.com/js/b3nr*.js
 3dmgame.com##.downlwrap > div[style="width:274px;height:368px; overflow: hidden;float:right;position: relative;margin-top:  45px;"]
-.gif^$image,third-party,domain=4hu.tv|g655p8.com|d44t95.com
-g655p8.com,d44t95.com,4hu.tv##div[class^="pg-v-sec-"]
-g655p8.com,d44t95.com,4hu.tv###__nuxt ~ div[data-tag]
-g655p8.com,d44t95.com,4hu.tv#%#//scriptlet('set-local-storage-item', '/^__ad/', '$remove$')
-g655p8.com,d44t95.com,4hu.tv#%#//scriptlet('set-constant', 'Object.prototype.getAd', 'noopFunc')
-g655p8.com,d44t95.com,4hu.tv#%#//scriptlet('prevent-setTimeout', 'getAd')
 ikanbot.com#%#//scriptlet('prevent-window-open', '_blank')
 ||ikanbot.com/resources/common.js?v=$script
 huangguoai.com##.hg-ssp-slot
@@ -2213,6 +2211,16 @@ csdn.net###footerRightAds
 !+ NOT_PLATFORM(ext_ublock)
 ofiii.com#%#//scriptlet('json-prune-fetch-response', 'prerolls midrolls postrolls comm_ad house_ad pause_ad block_ad end_ad exit_ad pin_ad content_pool vertical_ad elements', '', 'api/v1/detail')
 !
+! 4hu.tv
+.gif^$image,third-party,domain=4hu.tv|g655p8.com|d44t95.com|32y9de.com
+||portal.instruno.com/public3/json/a.json
+32y9de.com,g655p8.com,d44t95.com,4hu.tv##+js(set-local-storage-item, /^__ad/, $remove$)
+32y9de.com,g655p8.com,d44t95.com,4hu.tv##div[class^="pg-v-sec-"]
+32y9de.com,g655p8.com,d44t95.com,4hu.tv###__nuxt ~ div[data-tag]
+32y9de.com,g655p8.com,d44t95.com,4hu.tv#%#//scriptlet('set-local-storage-item', '/^__ad/', '$remove$')
+32y9de.com,g655p8.com,d44t95.com,4hu.tv#%#//scriptlet('set-constant', 'Object.prototype.getAd', 'noopFunc')
+32y9de.com,g655p8.com,d44t95.com,4hu.tv#%#//scriptlet('prevent-setTimeout', 'getAd')
+!
 ! banzhu* - - frequently changed domains
 ! https://github.com/AdguardTeam/AdguardFilters/issues/217907
 ||banzhu*.com/js/cdn.js$~third-party
@@ -2286,7 +2294,7 @@ m.13xsw.com,wap.yushuwu.cloud#%#//scriptlet('prevent-addEventListener', 'touchen
 m.1024txt.com#%#//scriptlet('abort-on-stack-trace', 'document.createElement', '/(?=^(?![\s\S]*(static|jquery)))/')
 !
 ! https://github.com/AdguardTeam/AdguardFilters/issues/190832
-hanime1.me#%#//scriptlet("trusted-replace-node-text", "script", "popunder", "/window\.open\('(.*?)',.*?\);\n.*location.href = '.*';/", "location.assign('$1');")
+hanime1.me#%#//scriptlet("trusted-replace-node-text", "script", "popunder", "/window\.open\('([A-Za-z0-9._~:/?#@!$&()*+,;=%-]+)',.*?\);\n.*location.href = '.*';/", "(function(){try{var u=new URL('$1',location.href);if(u.protocol==='http:'||u.protocol==='https:')location.assign(u.href)}catch(e){}})();")
 ! https://github.com/AdguardTeam/AdguardFilters/issues/189389
 ! aglint-disable-next-line no-invalid-modifiers
 .gif|$domain=/87[0-9]{2}ck\.cc/

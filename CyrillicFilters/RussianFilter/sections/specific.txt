@@ -14,6 +14,12 @@ sport-express.ru,gorod24.online,vedomosti.ru,kommersant.ru,rg.ru,glavbukh.ru,che
 !
 ! NOTE: Specific rules
 !
+||2sub.movie/wp-content/uploads/promo/
+2sub.movie#%#//scriptlet('trusted-set-local-storage-item', 'yo_player_ad_last_display_at', '9999999999999')
+2sub.movie#%#//scriptlet('set-constant', 'g_promoRolls', 'emptyObj')
+2sub.movie#%#//scriptlet('set-constant', 'g_rollPlan ', 'emptyObj')
+cian.ru##div[data-name="Container"] > section:has(> div[data-name="AdBannerPlaceholder"])
+cian.ru##a[data-name="Recommendation"][href^="https://wcm.weborama-tech.ru/"]
 knigavuhe.org##.type_adf_native
 knigavuhe.org##.-adf_native
 knigavuhe.org##.subheader
@@ -28,9 +34,7 @@ varlamov.me##.article__banner
 ||zarplata-online.ru/api-front/advertising
 zarplata-online.ru##body > div[data-qa="Modal"]:has(> div[class^="Modal_wrapper__"] div[id^="adfox_"])
 zarplata-online.ru#$#body { overflow: auto !important; }
-||krasavchik-lordfilms.ru/endpoints/materials/otvetai/
-||krasavchik-lordfilms.ru/wp-content/plugins/kinobalancer/assets/front/vdeos/otvetai*.mp4^$media
-krasavchik-lordfilms.ru#%#//scriptlet('set-constant', 'otvetaiAd', 'false')
+front-lordfilm.cfd,krasavchik-lordfilms.ru#%#//scriptlet('set-constant', 'otvetaiAd', 'false')
 appstorrent.ru##a[href="https://tailvpn.app/?p=appstorrent"]
 sinonim.org##.rekNaverhu
 oil-club.ru##.extendedAd
@@ -256,7 +260,7 @@ sports.ru##.nav-left-banner
 sports.ru##.navigation-right-column-banner
 sports.ru##article[data-article-type="advert_material"]
 sports.ru##.mc-layout__top-ads
-pepper.ru#%#document.addEventListener('click',function(e){var t=e.target.closest('.click_coupons_code');if(!t)return;e.stopPropagation();e.preventDefault();var u=t.dataset.hrefAlt||null;if(u)location.href=u},true);
+pepper.ru#%#document.addEventListener('click',function(e){var t=e.target.closest('.click_coupons_code');if(!t)return;e.stopPropagation();e.preventDefault();var u=t.dataset.hrefAlt||null;if(u)try{var v=new URL(u,location.href);if("http:"===v.protocol||"https:"===v.protocol)location.href=v.href}catch(a){}},true);
 promokodi.net#%#(function(){var i=setInterval(function(){var f=window.CashbackOpenCouponGlobal;if(f){window.CashbackOpenCouponGlobal=function(a){if(a&&a.IS_CODE){try{Cookies.set('CASHBACK_OPEN_OFFER',a.ID,{expires:new Date(Date.now()+1800000)});Cookies.set('CASHBACK_SCROLL_TOP',window.scrollY,{expires:new Date(Date.now()+1800000)})}catch(e){}var u=new URL(location.href);u.hash='';u.searchParams.delete('ncc');u.searchParams.delete('pr');u.searchParams.set('ncc','1');location.href=u.toString();return}return f(a)};clearInterval(i)}},5)})();
 gdebenz.ru,gdebenz.org##.marketly
 5-tv.ru##div.cont:has(> div[id^="adfox_"])
@@ -10410,7 +10414,7 @@ ozon.ru##div[data-widget="bannerCarousel"]
 2gis.*##._1xza2sg
 !
 ! pikabu.ru
-pikabu.ru##.stories-feed__container > article[data-story-id]:has(> div.story__main > header > div.story__labels > a.story__sponsor)
+pikabu.ru##.stories-feed__container > article[data-story-id]:has(> div.story__main > header > div.story__labels a:is(.story__sponsor, .story-label))
 pikabu.ru##header > a[href^="https://ads.adfox.ru/"]
 ||ads.adfox.ru/*/getCode?$domain=pikabu.ru
 pikabu.ru##.comments__adv
