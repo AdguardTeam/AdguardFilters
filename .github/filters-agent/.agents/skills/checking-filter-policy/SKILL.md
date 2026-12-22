@@ -70,3 +70,6 @@ Then use the `writing-filter-rules` skill for each finding.
 
 ## Common mistakes
 
+| Mistake | Fix |
+| --- | --- |
+| Stopping after fixing the reported problem | The report is the start, not the whole fix: check the whole site |

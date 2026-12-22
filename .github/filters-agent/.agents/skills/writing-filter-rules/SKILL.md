@@ -53,3 +53,6 @@ Decide the rule first. Then find the file and the line for it.
 
 ## Common mistakes
 
+| Mistake | Fix |
+| --- | --- |
+| Using a normal scriptlet that rejects an argument | Use the matching `trusted-` scriptlet |
