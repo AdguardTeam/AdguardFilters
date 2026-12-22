@@ -1,0 +1,21 @@
+# Annoyance popups: put them in the Popups filter
+
+An annoyance popup, modal, or overlay belongs in
+`AnnoyancesFilter/Popups/sections/popups_specific.txt`, even when it promotes
+the site's own product, service, or feature. Do not send it to
+`AnnoyancesFilter/Other/sections/self-promo.txt`.
+
+`AnnoyancesFilter/Other/sections/self-promo.txt` is for non-popup
+self-promotion, such as banners, cards, and inline blocks.
+
+Hide the popup and restore page scrolling. Check that the page still scrolls
+and works after the popup is hidden.
+
+Example, AdguardTeam/AdguardFilters#250239 (alphasquare.co.kr): the site's
+self-promo popup goes to `AnnoyancesFilter/Popups/sections/popups_specific.txt`,
+not to `self-promo.txt`. The fix hides the modal and restores scrolling:
+
+```adblock
+alphasquare.co.kr##.warp-modal:has(.promotion-popup-modal)
+alphasquare.co.kr#$#body { overflow: auto !important; }
+```

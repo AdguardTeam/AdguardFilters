@@ -37,8 +37,10 @@ needed; a maintainer checks it and decides.
 - The site's own advertising, as the AdGuard filter policy uses the term, is self-promotion: banners
   and other page elements in which the site promotes its own products and services, with no third
   party paying for it. Propose a rule for `AnnoyancesFilter/Other/sections/self-promo.txt`; whether
-  it is annoying enough to block is the maintainer's call. Self-promotion that takes the place of a
-  blocked ad or plays as a video ad before the content is an ad and gets a rule like any other ad.
+  it is annoying enough to block is the maintainer's call. A self-promotion popup, modal, or overlay
+  still goes to `AnnoyancesFilter/Popups/sections/popups_specific.txt`, like any other annoyance
+  popup. Self-promotion that takes the place of a blocked ad or plays as a video ad before the
+  content is an ad and gets a rule like any other ad.
 - Paywalls: no rule; recommend closing.
 - Anti-adblock walls: write a rule only once the page's requests the agent captured show the
   detector script; without it, hand the report to a maintainer. This covers a wall or popup that

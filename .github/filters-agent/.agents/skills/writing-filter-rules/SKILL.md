@@ -42,6 +42,7 @@ Read the file that fits the case. More than one can apply.
 
 | Case | Read |
 | --- | --- |
+| Annoyance popup, modal, or overlay, including self-promotion | [references/annoyance-popups.md](references/annoyance-popups.md) |
 | Anti-adblock popup or wall | [references/anti-adblock-popups.md](references/anti-adblock-popups.md) |
 | The fix may fit a rule that lists many sites | [references/shared-rules.md](references/shared-rules.md) |
 | Cookie banner | [references/cookie-banners.md](references/cookie-banners.md) |
