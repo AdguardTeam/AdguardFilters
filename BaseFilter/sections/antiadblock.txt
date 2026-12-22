@@ -1279,9 +1279,12 @@ youporn.com$$script:contains(/window\.[\s\S]*?_zone_[\s\S]*?{"zone_id":/)
 ! https://github.com/AdguardTeam/AdguardFilters/issues/250243
 ||westernjournal.com/_scrybr/v*/display/modals.json
 ! https://github.com/AdguardTeam/AdguardFilters/issues/250395
+zee5.com#%#//scriptlet('prevent-fetch', 'static.doubleclick.net/instream/ad_status.js')
 zee5.com#%#//scriptlet('prevent-fetch', 'pagead2.googlesyndication.com')
-!+ PLATFORM(ios, ext_android_cb)
+!#if (adguard_app_ios || adguard_ext_android_cb)
+@@||static.doubleclick.net/instream/ad_status.js$xmlhttprequest,domain=zee5.com
 @@||pagead2.googlesyndication.com/pagead/show_ads.js$xmlhttprequest,domain=zee5.com
+!#endif
 ! https://github.com/AdguardTeam/AdguardFilters/issues/250154
 aruble.net#%#//scriptlet('abort-on-stack-trace', 'document.createElement', 'probe')
 aruble.net#@#.sponsored_ad
