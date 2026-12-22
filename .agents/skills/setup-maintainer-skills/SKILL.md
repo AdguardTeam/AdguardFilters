@@ -61,3 +61,6 @@ Do not install a tool or change a browser setting without the user's agreement.
 ## 2. Report
 
 Tell the user each item that is ready and each item that is missing.
+
+## Common mistakes
+

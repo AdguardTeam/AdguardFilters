@@ -39,10 +39,10 @@ Limitations:
 1. Open the reported site with the filters from the report active.
 2. Clear the request list and reload the page. Capture all network requests.
 3. Select requests that send analytics, telemetry, pixels, or user data.
-    Inspect their URLs, query parameters, headers, and hosts.
+   Inspect their URLs, query parameters, headers, and hosts.
 4. Check links and redirects for URL tracking parameters.
 5. Inspect cookies, local storage, and session storage for tracking
-    identifiers.
+   identifiers.
 6. Inspect JavaScript files for analytics SDKs and tracker endpoints.
 7. Compare each finding with the policy scope and exclusions.
 8. Record each finding, then use the `writing-filter-rules` skill.

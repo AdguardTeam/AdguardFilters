@@ -18,9 +18,9 @@ a local checkout for the place it describes.
 ## When to use
 
 - A rule is about to be added or changed and its file, section, or line is not
-    decided, even if the rule text is written.
+  decided, even if the rule text is written.
 - Do not use it to decide what the rule should be: use the `writing-filter-rules`
-    skill. Do not use it to test a rule: use the `verifying-filter-rules` skill.
+  skill. Do not use it to test a rule: use the `verifying-filter-rules` skill.
 
 ## Prerequisites
 
@@ -34,7 +34,7 @@ Read these in the checkout, every time. They win over this skill's search
 order.
 
 - The `writing-filter-rules` skill, for the case at hand (shared rules, cookie
-    banners, subscription buttons)
+  banners, subscription buttons)
 - `CONTRIBUTING.md`, sections `Rule placement` and `Repository structure`
 
 For rule syntax or the filter policy, find the document in
@@ -84,10 +84,10 @@ fits which case, and whether the group belongs to one project only.
 
 - **File** and **line**.
 - **Change**: a new rule, or the domain added to an existing rule. Show the
-    line before and after.
+  line before and after.
 - **Why there**: the matching line of the policy, or the neighbor rules.
 - **Searched**: what you searched for and found nothing, when proposing a new
-    rule.
+  rule.
 
 Edit the file only if the user asks. Never commit.
 

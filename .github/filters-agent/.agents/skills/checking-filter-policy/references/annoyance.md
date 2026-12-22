@@ -41,11 +41,11 @@ Annoyances filters.
 1. Open the reported site with the filters from the report active.
 2. Clear cookies and site data, reload, and take a screenshot.
 3. Capture network requests that load consent platforms, popups, banners, or
-    widgets.
+   widgets.
 4. Read cookies, session storage, and local storage. Record keys and values
-    that hold consent, session, or popup flags.
+   that hold consent, session, or popup flags.
 5. Close or answer each notice or popup, reload, and open a second page.
-    Record what returns.
+   Record what returns.
 6. Inspect the DOM for the reported element and nearby leftovers.
 7. Compare each finding with the policy scope and limitations.
 8. Record each finding, then use the `writing-filter-rules` skill.

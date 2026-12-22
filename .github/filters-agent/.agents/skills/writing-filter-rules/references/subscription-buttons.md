@@ -6,11 +6,11 @@ block. These buttons and blocks often have an existing rule in
 
 1. Start with the `! SECTION: Subscriptions - Popular rules` section.
 2. Search the button's link as a selector, or the block as its class or
-    attribute. Write it as the rule writes it.
+   attribute. Write it as the rule writes it.
 3. Read the window around the match. Then add the reported domain to the rule
-    that fits.
+   that fits.
 4. When no existing rule fits, write a rule for the reported site in the same
-    file, in the `! SECTION: Subscriptions - Regular rules` section.
+   file, in the `! SECTION: Subscriptions - Regular rules` section.
 
 A generic rule in `AnnoyancesFilter/Popups/sections/subscriptions_general.txt`
 already hides some of these elements on every site, for example Google's

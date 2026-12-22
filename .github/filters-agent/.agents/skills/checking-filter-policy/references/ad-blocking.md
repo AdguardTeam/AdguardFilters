@@ -46,11 +46,11 @@ Limitations:
 2. Take a screenshot of each page type at desktop and mobile widths.
 3. Clear the request list, reload the page, and capture all network requests.
 4. Select requests that load ads, ad settings, or ad scripts. Note first-party
-    hosts and paths that serve ads.
+   hosts and paths that serve ads.
 5. Inspect the page elements that match those requests. Record selectors and
-    screenshots.
+   screenshots.
 6. Click ad-like elements and check for new tabs, redirects, popunders, and
-    interstitial ads.
+   interstitial ads.
 7. Compare each finding with the policy scope and its limitations.
 8. Record each finding, then use the `writing-filter-rules` skill.
 

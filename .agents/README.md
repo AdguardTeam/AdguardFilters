@@ -84,39 +84,33 @@ symlinks, run `git config core.symlinks true` and create a new checkout.
 
 ## Skills
 
-| Skill                        | Description                                                           |
-| ---------------------------- | --------------------------------------------------------------------- |
-| `ask-filters`                | Entry command: choose the flow and chain the skills                   |
-| `setup-maintainer-skills`    | Setup command: create links and check tools and blocker               |
-| `reproducing-filter-reports` | Establish whether the reported problem happens and record evidence    |
-| `checking-filter-policy`     | Check the site for other problems under the filter policy             |
-| `writing-filter-rules`       | Rule choice: shared rules, popups, cookies, subscriptions, scriptlets |
-| `placing-filter-rules`       | Find the file, line, shared rule, or DNS file where a rule belongs    |
-| `verifying-filter-rules`     | Test a rule and report what is still visible or broken                |
-| `pruning-filter-rules`       | Check old rules, delete or rewrite outdated ones, leave reviews       |
+| Skill                        | Description                                                               |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `ask-filters`                | Entry command: answer which skill fits, choose the flow, chain the skills |
+| `setup-maintainer-skills`    | Setup command: create links and check tools and blocker                   |
+| `reproducing-filter-reports` | Establish whether the reported problem happens and record evidence        |
+| `checking-filter-policy`     | Check the site for other problems under the filter policy                 |
+| `writing-filter-rules`       | Rule choice: shared rules, popups, cookies, subscriptions, scriptlets     |
+| `placing-filter-rules`       | Find the file, line, shared rule, or DNS file where a rule belongs        |
+| `verifying-filter-rules`     | Test a rule and report what is still visible or broken                    |
+| `pruning-filter-rules`       | Check old rules, delete or rewrite outdated ones, leave reviews           |
 
-The skills edit local files at most. They never commit, push, comment, or
-label. The one exception: on a pull request you opened, `pruning-filter-rules` leaves inline review
+Agents that use the skills edit local files at most. They never commit, push,
+comment, or label. The one exception: on a pull request you opened, `pruning-filter-rules` leaves inline review
 comments. Under your account the review stays pending until you submit it. Under a bot account it is
 submitted as a comment.
 
 ## Usage
 
-The agent loads a task skill automatically when the request matches.
-`/ask-filters` and `/setup-maintainer-skills` are user-invoked commands.
-`/ask-filters` is the entry command. It answers which skill or flow fits. It
-also owns the main flow and the skill chains. The examples below show each
-command and some single requests.
+The task skills load on their own when the request matches. `/ask-filters` and
+`/setup-maintainer-skills` are user-invoked commands. `/ask-filters` is the
+entry command. It answers which skill or flow fits and owns the main flow and
+the skill chains. The other examples show single requests.
 
-Run `/setup-maintainer-skills` to check the tools for your flow:
-
-- A browser MCP server and a blocker for browser reports. Test the blocker at
-  [AdGuard diagnostics].
-- `curl` for DNS reports.
-- The `gh` CLI for reading issues or pruning rules.
-
-In Claude Code, the setup command creates one link for each skill in
-`.claude/skills/`.
+Run `/setup-maintainer-skills` to check the tools for your flow: browser MCP
+servers and [AdGuard diagnostics], `curl` for DNS reports, and
+the `gh` CLI when reading issues or pruning rules. In Claude Code, it creates
+one link for each skill in `.claude/skills/`.
 
 [AdGuard diagnostics]: https://adguard.com/en/test.html
 
@@ -124,9 +118,9 @@ In Claude Code, the setup command creates one link for each skill in
 /setup-maintainer-skills
 ```
 
-`/ask-filters` is the help command for the maintainer skills. If you do not
-know which skill fits your question, run `/ask-filters`. Ask which skill or
-flow fits, and it chooses the route for you.
+If you do not know which skill fits your question, use `/ask-filters`. It is
+the help command for the maintainer skills. Ask which skill or flow fits, and
+it chooses the route for you.
 
 ```text
 /ask-filters I've taken #<number>. how do I fix it?

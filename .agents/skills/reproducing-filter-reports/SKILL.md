@@ -19,19 +19,19 @@ A rule written for a problem nobody observed is a guess.
 
 - A report must be reproduced, checked, or confirmed before a rule is written.
 - Do not use it to test a candidate rule: use the `verifying-filter-rules`
-    skill. Do not use it to decide where a rule goes: use the
-    `placing-filter-rules` skill.
+  skill. Do not use it to decide where a rule goes: use the
+  `placing-filter-rules` skill.
 
 ## Prerequisites
 
 Check these first. If one is missing, tell the user what is needed and STOP.
 
 - Access to the issue: the `gh` CLI, another GitHub tool, or the issue text
-    pasted by the user.
+  pasted by the user.
 - For a browser report: a browser tool and a blocker that filters the browser
-    (AdGuard Browser Extension or an AdGuard app). The tool must open a page,
-    list network requests, run JavaScript, and take screenshots. For the Chrome,
-    Firefox, and Safari tools, read `.agents/docs/browsers.md`.
+  (AdGuard Browser Extension or an AdGuard app). The tool must open a page,
+  list network requests, run JavaScript, and take screenshots. For the Chrome,
+  Firefox, and Safari tools, read `.agents/docs/browsers.md`.
 - A user who can enable the filters and pause the blocker.
 - For a DNS report: `curl`.
 
@@ -70,7 +70,7 @@ spending time on reproduction.
 | Android, AdGuard for Safari, CLI, Content Blocker, another blocker | Not covered: say so and STOP |
 | AdGuard Browser Extension, AdGuard for Mac, AdGuard for Windows, or any other iOS case | [Platform route](#platform-route) |
 
-## Platform route
+### Platform route
 
 If the report type is "Dangerous site", do not click, submit, or download
 anything on the page. Ask the user before you open the page.
@@ -79,11 +79,11 @@ anything on the page. Ask the user before you open the page.
 2. Open the reported URL in the browser, with the blocker active.
 3. Take a screenshot of the reported problem.
 4. List the network requests. Note the ones that load the ad, the detector
-    script, or the banner, and the ones the blocker blocked.
+   script, or the banner, and the ones the blocker blocked.
 5. Record the selectors of the visible elements.
 6. Ask the user to pause the blocker for this site. Then load the page again.
 7. Compare the two states. For a broken site, the problem must disappear with
-    the blocker paused. For a missed ad, the ad shows in both states.
+   the blocker paused. For a missed ad, the ad shows in both states.
 
 Clear cookies and site data before each load when the problem is a banner or a
 popup that appears once.

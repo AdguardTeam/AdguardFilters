@@ -20,11 +20,11 @@ Works on any filter list repository. The default is AdguardFilters.
 ## When to use
 
 - Old rules of a site or hostname must be found, checked, removed, or
-    rewritten, or a cleanup pull request needs review comments.
+  rewritten, or a cleanup pull request needs review comments.
 - Do not use it to fix a new report: use the `reproducing-filter-reports` and
-    `writing-filter-rules` skills.
+  `writing-filter-rules` skills.
 - Do not use it when another task finds a stale rule or a rule that breaks the
-    site: use `writing-filter-rules`.
+  site: use `writing-filter-rules`.
 
 ## Prerequisites
 
@@ -33,10 +33,10 @@ Check these first. If one is missing, tell the user what is needed and STOP.
 - A local checkout of the filter list repository, and the `gh` CLI.
 - The hostname to clean up.
 - A browser tool that can open a page, run JavaScript, and take screenshots.
-    For the Chrome, Firefox, and Safari tools, read `.agents/docs/browsers.md`
-    in AdguardFilters.
+  For the Chrome, Firefox, and Safari tools, read `.agents/docs/browsers.md`
+  in AdguardFilters.
 - Every ad blocker off in that browser: apps, extensions, and DNS. Ask the
-    user to turn them off, then confirm on <https://adguard.com/en/test.html>.
+  user to turn them off, then confirm on <https://adguard.com/en/test.html>.
 
 ## 1. Collect the rules
 
@@ -87,16 +87,16 @@ more subagents than there are groups left. The remaining groups wait.
 Give it the rules, the issue link, the screenshots, and these instructions:
 
 - Open the URL from the issue, even if it looks dead. Use a login if the
-    report needs one.
+  report needs one.
 - Find whether the site is designed for desktop, mobile, or both. Look for a
-    separate `m.` host, a responsive layout, or a redirect by device. If both,
-    check both, even when the issue reported only one.
+  separate `m.` host, a responsive layout, or a redirect by device. If both,
+  check both, even when the issue reported only one.
 - Check mobile in a desktop browser tool, such as Chrome DevTools MCP. Emulate
-    a mobile viewport and environment (user agent, touch). Then reload.
+  a mobile viewport and environment (user agent, touch). Then reload.
 - If the issue is specific to a browser, check in that browser.
 - Look for the target element in the live page, the server HTML, and the
-    site's JavaScript. Scroll and try other pages or search terms, since the
-    element may load late or rotate.
+  site's JavaScript. Scroll and try other pages or search terms, since the
+  element may load late or rotate.
 - Return the verdict, the evidence, and the links for each rule.
 - For each link, return these items:
   - Desktop or mobile.
@@ -109,10 +109,10 @@ Give it the rules, the issue link, the screenshots, and these instructions:
 
 - Each subagent opens its own tab and acts only on that tab.
 - If a browser tool has one "selected tab" shared by all callers, subagents
-    take turns on that browser. Otherwise they read each other's pages.
+  take turns on that browser. Otherwise they read each other's pages.
 - Use an isolated context for emulation where the tool offers one. Never clear
-    cookies or site data. Never log out. The session is the user's, and the
-    other subagents use it.
+  cookies or site data. Never log out. The session is the user's, and the
+  other subagents use it.
 
 ## 5. Decide
 
@@ -162,37 +162,37 @@ request exists.
 When the user agrees and gives you the pull request number:
 
 1. Check which account you are posting as with `gh api user --jq .login`.
-    Check also whether it already has a pending review on this pull request.
-    An account can have only one. If it has one, ask the user before you
-    touch it.
+   Check also whether it already has a pending review on this pull request.
+   An account can have only one. If it has one, ask the user before you
+   touch it.
 2. Read the saved file. Check live **only** the rules that have no saved
-    result, or whose text changed since the check. Save those results too.
-    Use parallel subagents as in step 4, with the same maximum and number. Ask
-    for the number again only if you do not know it.
-    - Subagents only report.
-    - You alone post the review.
+   result, or whose text changed since the check. Save those results too.
+   Use parallel subagents as in step 4, with the same maximum and number. Ask
+   for the number again only if you do not know it.
+   - Subagents only report.
+   - You alone post the review.
 3. Write one inline comment for **every** deleted or rewritten rule, in the
-    [comment format](#comment-format).
+   [comment format](#comment-format).
 4. Post all comments as one review **without** an `event` field, so it stays
-    pending. This request follows GitHub's REST documentation and has not been
-    tried yet:
+   pending. This request follows GitHub's REST documentation and has not been
+   tried yet:
 
-    ```bash
-    gh api repos/<owner>/<repo>/pulls/<number>/reviews --method POST --input review.json
-    ```
+   ```bash
+   gh api repos/<owner>/<repo>/pulls/<number>/reviews --method POST --input review.json
+   ```
 
-    ```json
-    {
-      "comments": [
-        { "path": "<file>", "line": 10, "side": "RIGHT", "body": "Rewrite: ..." },
-        { "path": "<file>", "line": 24, "side": "LEFT", "body": "Removed: ..." }
-      ]
-    }
-    ```
+   ```json
+   {
+     "comments": [
+       { "path": "<file>", "line": 10, "side": "RIGHT", "body": "Rewrite: ..." },
+       { "path": "<file>", "line": 24, "side": "LEFT", "body": "Removed: ..." }
+     ]
+   }
+   ```
 
-    A rewrite goes on the new line (`RIGHT`, line number in the new file). A
-    deletion goes on the removed line (`LEFT`, line number in the old file).
-    Write `review.json` outside the repository.
+   A rewrite goes on the new line (`RIGHT`, line number in the new file). A
+   deletion goes on the removed line (`LEFT`, line number in the old file).
+   Write `review.json` outside the repository.
 
 **Under the user's account, never submit the review.** The user reads each
 reason first and submits it themselves. Under a bot account, such as the one
@@ -223,20 +223,20 @@ rules left alone.>
 ````
 
 - Start with `Rewrite:`, `Removed:`, or `Dropped <domain>:`. A repeat can say
-    "Removed for the same reason as the rule above."
+  "Removed for the same reason as the rule above."
 - Include the old rules for a rewrite. Leave them out for a deletion: the diff
-    already shows the line.
+  already shows the line.
 - A site designed for one viewport gets only that heading, `Desktop` or
-    `Mobile`. A site that serves both gets both, each with its own links. If
-    the element shows on only one, still mention the other: "On desktop the
-    slot was in the page but stayed empty." Add `(login required)` to a
-    heading where it applies.
+  `Mobile`. A site that serves both gets both, each with its own links. If
+  the element shows on only one, still mention the other: "On desktop the
+  slot was in the page but stayed empty." Add `(login required)` to a
+  heading where it applies.
 - Name no device or tool in the headings.
 - Say what to expect at every link. List the link from the original issue even
-    if it no longer shows the element, with what it does now:
-    `(redirects to /index)`.
+  if it no longer shows the element, with what it does now:
+  `(redirects to /index)`.
 - Mark doubt with `**Weak evidence:**`, `**Medium confidence:**`, or
-    `**Inference:**`. Leave the line out when there is none.
+  `**Inference:**`. Leave the line out when there is none.
 
 ## 8. Tell the user
 
@@ -244,11 +244,11 @@ As soon as the comments are posted, send a message with:
 
 - The link to the pull request's "Files changed" tab.
 - That the review is pending: only they can see it until they submit it. For a
-    bot account, that it was submitted.
+  bot account, that it was submitted.
 - How many comments were left, and which rules have no comment.
 - Which comments rest on weak evidence.
 - The path of the saved file, the date of the checks used, and which rules were
-    checked again.
+  checked again.
 
 If posting failed, say that instead, with the error. If your client has a
 notification tool, use it too.

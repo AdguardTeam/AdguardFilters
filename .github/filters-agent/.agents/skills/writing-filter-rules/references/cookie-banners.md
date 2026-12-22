@@ -42,7 +42,7 @@ When the banner blocks scrolling, use one of these rules:
 
 - A CSS rule that restores scrolling, for example `#$#html { overflow: auto !important; }`.
 - The rule that blocks the platform's script by URL, for example
-    `||cs.iubenda.com^$domain=<sites>`.
+  `||cs.iubenda.com^$domain=<sites>`.
 
 Use the rule that the group has. If the group has neither, add a CSS rule for
 the reported site. This applies to every consent platform, not only to iubenda.

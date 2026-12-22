@@ -23,7 +23,14 @@ way.
 
 - A rule is about to be written, proposed, or reviewed for a report.
 - Do not use it to check the site for other problems: use the
-    `checking-filter-policy` skill.
+  `checking-filter-policy` skill.
+
+## Prerequisites
+
+Check this first. If it is missing, tell the user what is needed and STOP.
+
+- Access to the AdguardFilters filter files, in a local checkout or through a
+  search tool for the repository.
 
 ## Rules that break the site or stop working
 
@@ -50,3 +57,6 @@ Read the file that fits the case. More than one can apply.
 | The rule is a scriptlet (`#%#//scriptlet(...)`) | [references/scriptlets.md](references/scriptlets.md) |
 
 Decide the rule first. Then find the file and the line for it.
+
+## Common mistakes
+
