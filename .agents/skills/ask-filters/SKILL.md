@@ -11,12 +11,25 @@ argument-hint: "[request or issue]"
 
 ## Overview
 
-Choose the flow for the request. Show the skill chain for the flow. Load each
-skill when its step starts. Stop before any commit, push, comment, or label.
+Answer which filter skill or flow fits the request, or show the skill chain
+for the flow. Load each skill when its step starts. Stop before any commit,
+push, comment, or label.
 
 ## When to use
 
 - The user types `/ask-filters`, or asks which filter skill or flow fits.
+
+## Prerequisites
+
+Check for the skill files in `.agents/skills/`. If a skill or a tool is
+missing, tell the user to run `/setup-maintainer-skills` and STOP.
+
+## Help
+
+When the user asks which skill or flow fits, answer the question and stop. Do
+not start the work until the user asks for it. Read a skill's `SKILL.md`
+before you state what it does. If the request is unclear, ask one
+multiple-choice question.
 
 ## Main flow: fix a filter report
 
@@ -48,5 +61,3 @@ Send a request for one task to one skill.
 | Find the place for a rule only | `placing-filter-rules` |
 | Test a rule only | `verifying-filter-rules` |
 | Clean up old rules only | `pruning-filter-rules` |
-
-If tools or links are missing, tell the user to run `/setup-maintainer-skills`.

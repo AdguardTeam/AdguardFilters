@@ -102,17 +102,41 @@ submitted as a comment.
 
 ## Usage
 
-The task skills load on their own when the request matches. `/ask-filters` and
-`/setup-maintainer-skills` are user-invoked commands. `/ask-filters` owns the main flow and the
-skill chains. The other examples show single requests.
+The agent loads a task skill automatically when the request matches.
+`/ask-filters` and `/setup-maintainer-skills` are user-invoked commands.
+`/ask-filters` is the entry command. It answers which skill or flow fits. It
+also owns the main flow and the skill chains. The examples below show each
+command and some single requests.
+
+Run `/setup-maintainer-skills` to check the tools for your flow:
+
+- A browser MCP server and a blocker for browser reports. Test the blocker at
+  [AdGuard diagnostics].
+- `curl` for DNS reports.
+- The `gh` CLI for reading issues or pruning rules.
+
+In Claude Code, the setup command creates one link for each skill in
+`.claude/skills/`.
+
+[AdGuard diagnostics]: https://adguard.com/en/test.html
+
+```text
+/setup-maintainer-skills
+```
+
+`/ask-filters` is the help command for the maintainer skills. If you do not
+know which skill fits your question, run `/ask-filters`. Ask which skill or
+flow fits, and it chooses the route for you.
+
+```text
+/ask-filters I've taken #<number>. how do I fix it?
+```
 
 ```text
 /ask-filters fix https://github.com/AdguardTeam/AdguardFilters/issues/<number>
 ```
 
-```text
-/setup-maintainer-skills
-```
+Or ask for one task:
 
 ```text
 Reproduce https://github.com/AdguardTeam/AdguardFilters/issues/<number>
@@ -120,8 +144,6 @@ Reproduce https://github.com/AdguardTeam/AdguardFilters/issues/<number>
 
 ```text
 Check the items on https://example.com against the filter policy.
-
-I already added new cookie notice rule for #249600. Check the other items against the filter policy.
 ```
 
 ```text
