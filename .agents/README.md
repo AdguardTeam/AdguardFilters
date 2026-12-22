@@ -90,7 +90,7 @@ symlinks, run `git config core.symlinks true` and create a new checkout.
 | `setup-maintainer-skills`    | Setup command: create links and check tools and blocker               |
 | `reproducing-filter-reports` | Establish whether the reported problem happens and record evidence    |
 | `checking-filter-policy`     | Check the site for other problems under the filter policy             |
-| `writing-filter-rules`       | Choose and write the rule: popups, cookies, subscriptions, scriptlets |
+| `writing-filter-rules`       | Rule choice: shared rules, popups, cookies, subscriptions, scriptlets |
 | `placing-filter-rules`       | Find the file, line, shared rule, or DNS file where a rule belongs    |
 | `verifying-filter-rules`     | Test a rule and report what is still visible or broken                |
 | `pruning-filter-rules`       | Check old rules, delete or rewrite outdated ones, leave reviews       |
