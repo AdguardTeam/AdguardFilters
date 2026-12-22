@@ -40,9 +40,7 @@ The command creates one link for each skill. Run it again after you add a
 skill. Do not link `.claude/skills/` as one folder. Claude Code writes its own
 state into that folder, so each skill needs its own link.
 
-On Windows, enable Developer Mode before you create the links. For the tracked
-shared-skill symlinks, run `git config core.symlinks true` and create a new
-checkout.
+On Windows, enable Developer Mode before you create the links.
 
 ## 1. Check the tools
 

@@ -13,8 +13,8 @@ Try the skills on real issues and report what breaks.
 
 The skills are general-purpose. Any maintainer's coding agent can use them. `writing-filter-rules`
 and `checking-filter-policy` are shared with FiltersAgent, the bot that investigates new reports.
-Each has one copy in `.github/filters-agent/.agents/skills/`, and `.agents/skills/<name>` is a
-symlink to it.
+The shared rule and workflow text lives in `.github/filters-agent/.agents/skills/<name>/`. The
+`.agents/skills/<name>/` skill adds the maintainer prerequisites and points to the shared text.
 
 The other skills are only for maintainers.
 
@@ -44,7 +44,7 @@ an index of Knowledge Base pages for agents.
 
 The setup of FiltersAgent is in [`.github/filters-agent/`](../.github/filters-agent) of this
 repository. The shared `writing-filter-rules` and `checking-filter-policy` skills live in that
-folder. Maintainers use them through the symlinks in `.agents/skills/`.
+folder. Maintainers reach them through the wrappers in `.agents/skills/`.
 
 ### Vocabulary
 
@@ -59,8 +59,8 @@ folder. Maintainers use them through the symlinks in `.agents/skills/`.
 
 ## Installation
 
-Codex, OpenCode and VS Code load the skills from `.agents/skills/` in this checkout, including the
-links to the shared skills. These agents need no setup.
+Codex, OpenCode and VS Code load the skills from `.agents/skills/` in this checkout. These agents
+need no setup.
 
 Claude Code loads skills from `.claude/skills/`. Run `/setup-maintainer-skills` from an agent that
 loads `.agents/skills/` to create one link for each skill. If Claude Code cannot find the setup skill
@@ -68,8 +68,7 @@ yet, run the command in `.agents/skills/setup-maintainer-skills/SKILL.md` once f
 root. Do not link `.claude/skills/` as one folder. Claude Code writes its own state into that
 folder, so each skill needs its own link.
 
-On Windows, enable Developer Mode before you create the links. For the tracked shared-skill
-symlinks, run `git config core.symlinks true` and create a new checkout.
+On Windows, enable Developer Mode before you create the links.
 
 ## Requirements
 

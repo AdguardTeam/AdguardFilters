@@ -142,8 +142,9 @@ description: <When this skill applies, in one sentence.>
 - A skill with a broken header is skipped, and the log of the run has a warning.
 - FiltersAgent reads only `.github/filters-agent/` because the root `AGENTS.md` and `.agents/skills/`
   belong to this repository's maintainers and their own agents.
-- `writing-filter-rules` and `checking-filter-policy` are shared. `.agents/skills/<name>` is a symlink
-  to its only copy at `.github/filters-agent/.agents/skills/<name>/`.
+- `writing-filter-rules` and `checking-filter-policy` are shared. Their rule and workflow text lives
+  only at `.github/filters-agent/.agents/skills/<name>/`. The skill at `.agents/skills/<name>/` is a
+  maintainer wrapper that adds prerequisites and points to that shared text.
 
 More in [Skills][skills].
 

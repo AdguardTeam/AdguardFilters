@@ -29,15 +29,6 @@ for each filter.
 - The user asks to check other items against the filter policy.
 - Do not use it to choose a rule: use the `writing-filter-rules` skill.
 
-## Prerequisites
-
-Check these first. If one is missing, tell the user what is needed and STOP.
-
-- A browser tool that can open a page, list network requests, run JavaScript,
-  and take screenshots.
-- A blocker that filters the browser: AdGuard Browser Extension or an AdGuard
-  app. Use the filters from the report.
-
 ## Check the whole site
 
 Check the whole site, including subdocuments. Open one page of each page type,

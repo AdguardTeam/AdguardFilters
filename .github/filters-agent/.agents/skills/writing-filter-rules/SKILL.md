@@ -25,13 +25,6 @@ way.
 - Do not use it to check the site for other problems: use the
   `checking-filter-policy` skill.
 
-## Prerequisites
-
-Check this first. If it is missing, tell the user what is needed and STOP.
-
-- Access to the AdguardFilters filter files, in a local checkout or through a
-  search tool for the repository.
-
 ## Rules that break the site or stop working
 
 A rule can stop working after a site redesign or an update. Do not remove a
