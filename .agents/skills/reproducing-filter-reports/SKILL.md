@@ -32,7 +32,8 @@ Check these first. If one is missing, tell the user what is needed and STOP.
   (AdGuard Browser Extension or an AdGuard app). The tool must open a page,
   list network requests, run JavaScript, and take screenshots. For the Chrome,
   Firefox, and Safari tools, read `.agents/docs/browsers.md`.
-- A user who can enable the filters and pause the blocker.
+- A user who can enable the filters and pause the blocker if this route asks
+  for it.
 - For a DNS report: `curl`.
 
 ## 1. Read the report
@@ -81,9 +82,12 @@ anything on the page. Ask the user before you open the page.
 4. List the network requests. Note the ones that load the ad, the detector
    script, or the banner, and the ones the blocker blocked.
 5. Record the selectors of the visible elements.
-6. Ask the user to pause the blocker for this site. Then load the page again.
-7. Compare the two states. For a broken site, the problem must disappear with
-   the blocker paused. For a missed ad, the ad shows in both states.
+6. If the report is a broken site, or it is unclear whether the blocker caused
+   the problem, ask the user to pause the blocker for this site, then load the
+   page again and compare the two states. For a broken site, the problem must
+   disappear with the blocker paused. For a missed ad, popup, banner, or other
+   annoyance that is already visible with the blocker active, do not ask to
+   pause: it is reproduced.
 
 Clear cookies and site data before each load when the problem is a banner or a
 popup that appears once.
@@ -109,5 +113,6 @@ Follow it with:
 
 | Mistake | Fix |
 | --- | --- |
+| Pausing for every report | Pause only for a broken site or unclear cause; a visible missed item is reproduced |
 | Calling it "not reproduced" when the page never loaded | That is "indeterminate" |
 | Reporting a maintainer's observation as your own | Mark it `maintainer` |
