@@ -2,7 +2,8 @@
 name: ask-filters
 description: >-
   Use when the user types /ask-filters or asks which filter skill or flow fits
-  a filter report, rule fix, policy check, verification, or rule cleanup.
+  a filter report, rule fix, policy check, verification, rule cleanup, or skill
+  update.
 disable-model-invocation: true
 argument-hint: "[request or issue]"
 ---
@@ -41,6 +42,8 @@ multiple-choice question.
 5. `checking-filter-policy`: check the reported site for other problems.
 6. For each extra problem, repeat `writing-filter-rules`,
    `placing-filter-rules`, and `verifying-filter-rules`.
+7. When the session taught a new rule or a missing step, use
+   `retro-skills`.
 
 ## Flow: clean up old rules
 
@@ -61,6 +64,7 @@ Send a request for one task to one skill.
 | Find the place for a rule only | `placing-filter-rules` |
 | Test a rule only | `verifying-filter-rules` |
 | Clean up old rules only | `pruning-filter-rules` |
+| Update the skills from a session | `retro-skills` |
 
 ## Common mistakes
 

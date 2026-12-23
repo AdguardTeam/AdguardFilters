@@ -7,6 +7,7 @@ Skills for the own coding agents of filter maintainers. The skills cover these t
 - Write and place a rule.
 - Verify a rule.
 - Prune outdated rules.
+- Update the skills from session lessons.
 
 These skills are proof-of-concepts. Their purpose is to learn what maintainers need from AI tools.
 Try the skills on real issues and report what breaks.
@@ -93,6 +94,7 @@ On Windows, enable Developer Mode before you create the links.
 | `placing-filter-rules`       | Find the file, line, shared rule, or DNS file where a rule belongs        |
 | `verifying-filter-rules`     | Test a rule and report what is still visible or broken                    |
 | `pruning-filter-rules`       | Check old rules, delete or rewrite outdated ones, leave reviews           |
+| `retro-skills`               | Turn session lessons into updates to the maintainer and shared skills     |
 
 Agents that use the skills edit local files at most. They never commit, push,
 comment, or label. The one exception: on a pull request you opened, `pruning-filter-rules` leaves inline review
@@ -143,6 +145,16 @@ Check the items on https://example.com against the filter policy.
 Clean up the outdated rules for example.com
 ```
 
+```text
+Record the lessons from this session in the skills.
+```
+
+or
+
+```text
+/retro-skills You're forgot to finding Chat Widget and trackers.
+```
+
 ## Platform coverage
 
 | Platform                                      | How it works                                        |
@@ -158,6 +170,8 @@ Android, AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard CLI are not
 
 ## Writing rules for the skills
 
+- Write and edit the skills with the `writing-skills` skill of the `skill-writer` plugin, and
+  follow the repository rules below.
 - Do not restate upstream policy. The Knowledge Base pages listed in `.agents/docs/kb-llm.txt` (filter
   syntax, filter policy) and `CONTRIBUTING.md` are the source of truth. A skill points at them. Each
   rule lives in the skill that owns its task: rule choice in `writing-filter-rules`, policy checks
