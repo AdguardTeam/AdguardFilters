@@ -213,3 +213,18 @@ For each run, note the skill, the client, and the issue. Add one of these items:
 - A step you could not follow.
 - A wrong assumption about the repository.
 - A case that the skill does not cover.
+
+## Acknowledgements
+
+The `ask-filters`, `setup-maintainer-skills`, and `retro-skills` skills are
+original content, adapted and rewritten from MIT-licensed sources:
+
+- `ask-filters`
+  - [mattpocock/skills: ask-matt](https://github.com/mattpocock/skills/blob/main/skills/engineering/ask-matt/SKILL.md)
+  - [cursor/plugins: poteto-mode](https://github.com/cursor/plugins/tree/main/pstack/skills/poteto-mode)
+- `setup-maintainer-skills`
+  - [mattpocock/skills: setup-matt-pocock-skills](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)
+  - [cursor/plugins: setup-pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack)
+- `retro-skills`
+  - [mattpocock/skills: retro](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md)
+  - [cursor/plugins: automate-me](https://github.com/cursor/plugins/tree/main/pstack/skills/automate-me)
