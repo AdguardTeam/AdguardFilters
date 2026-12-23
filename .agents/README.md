@@ -170,7 +170,8 @@ Android, AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard CLI are not
 
 ## Writing rules for the skills
 
-- Write and edit the skills with the `writing-skills` skill of the `skill-writer` plugin, and
+- Write and edit the skills with the `writing-skills` skill of the `skill-writer` plugin from the
+  internal [ai-plugins](https://github.com/AdGuardSoftwareLimited/ai-plugins) repository, and
   follow the repository rules below.
 - Do not restate upstream policy. The Knowledge Base pages listed in `.agents/docs/kb-llm.txt` (filter
   syntax, filter policy) and `CONTRIBUTING.md` are the source of truth. A skill points at them. Each
