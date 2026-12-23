@@ -122,17 +122,17 @@ the help command for the maintainer skills. Ask which skill or flow fits, and
 it chooses the route for you.
 
 ```text
-/ask-filters I've taken #<number>. how do I fix it?
+/ask-filters I've taken #250434. how do I fix it?
 ```
 
 ```text
-/ask-filters fix https://github.com/AdguardTeam/AdguardFilters/issues/<number>
+/ask-filters fix #250434
 ```
 
 Or ask for one task:
 
 ```text
-Reproduce https://github.com/AdguardTeam/AdguardFilters/issues/<number>
+Reproduce #250434
 ```
 
 ```text
