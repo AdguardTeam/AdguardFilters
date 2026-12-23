@@ -27,6 +27,11 @@ Limitations:
 
 - Always capture network requests. Look for analytics, beacon, pixel, and
   telemetry hosts and paths. Check first-party endpoints too.
+- List every first-party API path requested on each page. Search the app's
+  main JavaScript bundle and lazy chunks for endpoint strings such as
+  `/metrics`, `/visits`, `view-count`, `event`, `log`, `track`, and
+  `collect`.
+- "No third-party tracker hosts" does not mean there are no trackers.
 - Inspect URL query parameters in page requests, links, and redirects for
   tracking parameters.
 - Inspect cookies and storage items for tracking IDs and session identifiers.
@@ -37,13 +42,19 @@ Limitations:
 ## Steps
 
 1. Open the reported site with the filters from the report active.
-2. Clear the request list and reload the page. Capture all network requests.
+2. Clear the request list and reload the page. Capture all network requests,
+   including XHR, fetch, and beacons. List every first-party API path as well
+   as third-party hosts.
 3. Select requests that send analytics, telemetry, pixels, or user data.
-   Inspect their URLs, query parameters, headers, and hosts.
+   Inspect their URLs, query parameters, headers, and hosts. Check both
+   first-party and third-party requests.
 4. Check links and redirects for URL tracking parameters.
 5. Inspect cookies, local storage, and session storage for tracking
    identifiers.
-6. Inspect JavaScript files for analytics SDKs and tracker endpoints.
+6. Inspect JavaScript files for analytics SDKs and tracker endpoints. Search
+   the main bundle and lazy chunks for endpoint strings; do not stop when only
+   third-party hosts are absent. Confirm each endpoint with a network request
+   or `performance` entry.
 7. Compare each finding with the policy scope and exclusions.
 8. Record each finding, then use the `writing-filter-rules` skill.
 
@@ -77,3 +88,7 @@ Limitations:
 
 - `||app.polymetric.io/pm-analytics.js` in `SpywareFilter/sections/specific.txt`
 - `||ntracker-collector.naver.com^` in `SpywareFilter/sections/mobile.txt`
+- First-party endpoints in `SpywareFilter/sections/specific.txt`
+  (AdguardTeam/AdguardFilters#250239):
+  - `||api.alphasquare.co.kr/insight/v1/posts/increase-view-count`
+  - `||api.alphasquare.co.kr/unleash/proxy/client/metrics`

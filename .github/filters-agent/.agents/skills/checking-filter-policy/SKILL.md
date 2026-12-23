@@ -68,8 +68,24 @@ Record each finding with these items:
 
 Then use the `writing-filter-rules` skill for each finding.
 
+## Report coverage
+
+End every answer with a short **Coverage** section. A report without it is
+incomplete. Include:
+
+- Desktop and mobile page URLs opened.
+- Routes attempted but unavailable, login-gated, or redirected.
+- Network checks performed, or not performed.
+- Trackers checked: first-party endpoints and third-party hosts. State the
+  result even when none are found.
+- Chat and AI-chat widgets checked, including header buttons and floating
+  launchers. State the result even when none are found.
+
 ## Common mistakes
 
 | Mistake | Fix |
 | --- | --- |
 | Stopping after fixing the reported problem | The report is the start, not the whole fix: check the whole site |
+| Reporting no other findings after inspecting only one page type | Check every page type and viewport in Coverage |
+| Reporting no trackers after checking third-party hosts only | Check first-party API paths and app JS for endpoints |
+| Missing a chat or AI-chat widget | Inspect header buttons, floating launchers, and lazy chat panels |

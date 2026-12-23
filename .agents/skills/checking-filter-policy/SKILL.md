@@ -37,4 +37,13 @@ Read and follow [the shared `checking-filter-policy` skill].
 
 [the shared `checking-filter-policy` skill]: ../../../.github/filters-agent/.agents/skills/checking-filter-policy/SKILL.md
 
+## Signed-in checks
+
+FiltersAgent runs signed out, so signed-in cases are maintainer-only.
+
+- Check endpoints that fire only after sign-in. Search the app's JavaScript
+  for first-party API paths, then verify them while signed in.
+- Example: `||api.alphasquare.co.kr/alphaquest/v1/alphaquests/visits` records
+  attendance for signed-in users (`recordVisit()` on focus/visibility).
+
 ## Common mistakes

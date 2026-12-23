@@ -31,6 +31,10 @@ Annoyances filters.
   popup flags. Clear site data to see one-time notices again.
 - Inspect page elements: cookie notices, popups, subscription blocks, app
   banners, chat and recommendation widgets, and empty boxes.
+- Inspect header buttons, floating launchers, menu entries, and lazy-loaded
+  panels for chat and AI-chat widgets. Query the DOM for chat/AI classes and
+  aria-labels, open each launcher, and check the resulting panel and its
+  loaded assets. A clean default screenshot is not enough.
 - Close each popup, reload, and open a second page. Note when it returns.
 - Check scrolling, clicking, and page content after a popup or widget is
   hidden.
@@ -47,8 +51,10 @@ Annoyances filters.
 5. Close or answer each notice or popup, reload, and open a second page.
    Record what returns.
 6. Inspect the DOM for the reported element and nearby leftovers.
-7. Compare each finding with the policy scope and limitations.
-8. Record each finding, then use the `writing-filter-rules` skill.
+7. Check for chat and AI-chat entry points in headers, floating buttons, and
+   menus; click each launcher and inspect the panel and assets it loads.
+8. Compare each finding with the policy scope and limitations.
+9. Record each finding, then use the `writing-filter-rules` skill.
 
 ## Examples by step
 
@@ -74,3 +80,7 @@ Annoyances filters.
 
 - `evarkadasi.com##.relative > div.mx-auto:has(> section div.flex > span[data-testid="store-badge-ios"])` in `AnnoyancesFilter/MobileApp/sections/mobile-app_specific.txt` (AdguardTeam/AdguardFilters#249325, evarkadasi.com)
 - `prothomalo.com##.story-content > div:has(> span + a[href^="https://www.google.com/preferences/source?q="])` in `AnnoyancesFilter/Popups/sections/subscriptions_specific.txt` (AdguardTeam/AdguardFilters#246399, prothomalo.com)
+
+### Step 7: Chat and AI-chat widgets
+
+- `alphasquare.co.kr##.ai-chat-launcher` and `||alphasquare.co.kr/assets/AiChat*$script` in `AnnoyancesFilter/Widgets/sections/widgets.txt` (AdguardTeam/AdguardFilters#250239, alphasquare.co.kr)
