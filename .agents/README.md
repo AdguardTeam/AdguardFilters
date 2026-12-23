@@ -94,7 +94,7 @@ On Windows, enable Developer Mode before you create the links.
 | `placing-filter-rules`       | Find the file, line, shared rule, or DNS file where a rule belongs        |
 | `verifying-filter-rules`     | Test a rule and report what is still visible or broken                    |
 | `pruning-filter-rules`       | Check old rules, delete or rewrite outdated ones, leave reviews           |
-| `retro-skills`               | Turn session lessons into updates to the maintainer and shared skills     |
+| `retro-filters`              | Turn session lessons into updates to the maintainer and shared skills     |
 
 Agents that use the skills edit local files at most. They never commit, push,
 comment, or label. The one exception: on a pull request you opened, `pruning-filter-rules` leaves inline review
@@ -152,7 +152,7 @@ Record the lessons from this session in the skills.
 or
 
 ```text
-/retro-skills You're forgot to finding Chat Widget and trackers.
+/retro-filters You're forgot to finding Chat Widget and trackers.
 ```
 
 ## Platform coverage
@@ -216,7 +216,7 @@ For each run, note the skill, the client, and the issue. Add one of these items:
 
 ## Acknowledgements
 
-The `ask-filters`, `setup-maintainer-skills`, and `retro-skills` skills are
+The `ask-filters`, `setup-maintainer-skills`, and `retro-filters` skills are
 original content, adapted and rewritten from MIT-licensed sources:
 
 - `ask-filters`
@@ -225,6 +225,6 @@ original content, adapted and rewritten from MIT-licensed sources:
 - `setup-maintainer-skills`
   - [mattpocock/skills: setup-matt-pocock-skills](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md)
   - [cursor/plugins: setup-pstack](https://github.com/cursor/plugins/tree/main/pstack/skills/setup-pstack)
-- `retro-skills`
+- `retro-filters`
   - [mattpocock/skills: retro](https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md)
   - [cursor/plugins: automate-me](https://github.com/cursor/plugins/tree/main/pstack/skills/automate-me)

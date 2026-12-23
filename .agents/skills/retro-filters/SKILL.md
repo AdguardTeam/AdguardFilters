@@ -1,7 +1,7 @@
 ---
-name: retro-skills
+name: retro-filters
 description: >-
-  Use when the user types /retro-skills, asks for a retro that updates
+  Use when the user types /retro-filters, asks for a retro that updates
   AdguardFilters skills, corrects the same mistake again, names a missing skill
   step, or finds an outdated skill instruction.
 ---
@@ -15,7 +15,7 @@ in the file that owns its task. Do not commit.
 
 ## When to use
 
-- The user types `/retro-skills`.
+- The user types `/retro-filters`.
 - The user asks for a retro on the current session and updates the skills.
 - The user asks to add a session lesson to the maintainer or shared skills.
 - The user corrects the same mistake again or names a missing skill step.
