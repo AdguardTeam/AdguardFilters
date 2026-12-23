@@ -38,3 +38,5 @@ Read and follow [the shared `writing-filter-rules` skill].
 [the shared `writing-filter-rules` skill]: ../../../.github/filters-agent/.agents/skills/writing-filter-rules/SKILL.md
 
 ## Common mistakes
+
+The Common mistakes are written in the [Shared skill](#shared-skill).

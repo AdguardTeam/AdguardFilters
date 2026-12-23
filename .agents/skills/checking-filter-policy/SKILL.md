@@ -47,3 +47,5 @@ FiltersAgent runs signed out, so signed-in cases are maintainer-only.
   attendance for signed-in users (`recordVisit()` on focus/visibility).
 
 ## Common mistakes
+
+The Common mistakes are written in the [Shared skill](#shared-skill).
