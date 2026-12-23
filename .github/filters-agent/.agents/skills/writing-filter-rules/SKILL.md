@@ -25,6 +25,15 @@ way.
 - Do not use it to check the site for other problems: use the
   `checking-filter-policy` skill.
 
+## Cosmetic rules: hide the wrapper
+
+Check whether the reported element has a wrapper element before writing a
+cosmetic rule. Hiding only the inner element can leave an empty box.
+
+Hide the smallest wrapper that holds only the reported element. Use `:has()`
+to match that wrapper by its content. Do not hide a wrapper that holds other
+content.
+
 ## Rules that break the site or stop working
 
 A rule can stop working after a site redesign or an update. Do not remove a
@@ -56,4 +65,5 @@ Decide the rule first. Then find the file and the line for it.
 
 | Mistake | Fix |
 | --- | --- |
+| Hiding only the inner element | Check the wrapper element and hide the wrapper that removes the leftover |
 | Using a normal scriptlet that rejects an argument | Use the matching `trusted-` scriptlet |
