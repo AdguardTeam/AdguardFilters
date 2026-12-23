@@ -41,10 +41,17 @@ If you do not use the router, use the direct command for the browser.
     ```bash
     npx mcp-compress-router@latest add firefox \
       --description "Control Firefox: open pages, list network requests, and run JavaScript." \
-      -- npx -y @mozilla/firefox-mcp@latest --tool-preset developer
+      --env MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 \
+      -- npx -y @mozilla/firefox-mcp@latest --tool-preset developer \
+        --profile-path ~/.mcp-compress-router/firefox_mcp_profile
     ```
 
-  - Direct command: `npx -y @mozilla/firefox-mcp@latest --tool-preset developer`
+  - Direct command:
+
+    ```bash
+    MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1 npx -y @mozilla/firefox-mcp@latest \
+      --tool-preset developer --profile-path ~/.mcp-compress-router/firefox_mcp_profile
+    ```
 - [Safari]
   - Needs: Safari 27.
   - Router command:
@@ -69,9 +76,30 @@ If you do not use the router, use the direct command for the browser.
   debugging on. The agent then drives your running Chrome, with your AdGuard
   extension and your logged-in sessions. Use a separate Chrome profile if you
   do not want the agent to reach them.
-- **Firefox**: keep `--tool-preset developer`. Without it there are no network
-  tools. The server starts its own profile: install AdGuard Browser Extension
-  in it, and keep the profile between runs with `--profile-path <folder>`.
+- **Firefox**: create the profile at
+  `~/.mcp-compress-router/firefox_mcp_profile` and use it:
+
+  macOS and Linux:
+
+  ```bash
+  mkdir -p ~/.mcp-compress-router/firefox_mcp_profile
+  touch ~/.mcp-compress-router/firefox_mcp_profile/.firefox-mcp
+  ```
+
+  Windows (PowerShell):
+
+  ```powershell
+  $dir = "$HOME\.mcp-compress-router\firefox_mcp_profile"
+  New-Item -ItemType Directory -Force $dir | Out-Null
+  New-Item -ItemType File -Force "$dir\.firefox-mcp" | Out-Null
+  ```
+
+  Pass it with `--profile-path ~/.mcp-compress-router/firefox_mcp_profile`. On
+  Windows, use `$HOME` in PowerShell or `%USERPROFILE%` in cmd instead of `~`.
+  Keep the path absolute in `mcp.json`: the Firefox server does not expand `~`.
+  The `.firefox-mcp` marker makes the server reuse that profile directly
+  between runs. See [Firefox MV2 add-on](#firefox-mv2-add-on) for installing
+  and toggling it.
 - **Safari**: in *Settings* → *Advanced*, enable *Show features for web
   developers*. Then in *Settings* → *Developer*, enable *Allow remote
   automation and external agents*.
@@ -79,6 +107,37 @@ If you do not use the router, use the direct command for the browser.
   *Remote Automation* in *Settings* → *Apps* → *Safari* → *Advanced*. Keep the
   Mac Safari settings above enabled too. The agent drives the phone with
   `safaridriver`.
+
+### Firefox MV2 add-on
+
+Download the signed add-on from Firefox Add-ons:
+
+```bash
+curl -sSL -o adguard-mv2.xpi \
+  https://addons.mozilla.org/firefox/downloads/latest/adguard-adblocker/latest.xpi
+```
+
+Install the add-on once in the Firefox MCP profile with `install_extension`
+(`type: archivePath`, `path` to the downloaded XPI, `permanent: true`). Keep it
+installed between reports. Turn it on only for MV2 add-on reports and off for
+other blockers. Check with `list_extensions`: `adguardadblocker@adguard.com`,
+manifest v2, `Active: yes` means on.
+
+The Firefox MCP server has no enable/disable tool. To toggle the add-on
+remotely, open `https://addons.mozilla.org/en-US/firefox/` and run this
+`evaluate_script` (it needs `MOZ_REMOTE_ALLOW_SYSTEM_ACCESS=1` from the setup
+above):
+
+```js
+async () => {
+  const addon = await navigator.mozAddonManager.getAddonByID(
+    'adguardadblocker@adguard.com'
+  );
+  await addon.setEnabled(true); // false to turn it off
+}
+```
+
+`list_extensions` then shows `Active: yes` or `Active: no`.
 
 ## Check the setup
 

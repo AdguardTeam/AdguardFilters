@@ -24,8 +24,10 @@ Use the reporter's browser. If you cannot, say which one you used under
     Chrome, including its extensions. Open a new tab and leave the user's tabs
     alone.
 - **Firefox**: starts its own profile, so AdGuard Browser Extension has to be
-    installed in it. If `list_network_requests` is missing, the server runs
-    without `--tool-preset developer`: ask the user to add it.
+    installed there and kept in the profile. Turn it on only for reports that
+    came from the Extension; turn it off for other blockers, such as an
+    AdGuard app. See [browser-setup.md](browser-setup.md) for installing and
+    toggling it.
 - **Safari**: opens a separate automation window. AdGuard for Mac filters it.
     Whether Safari extensions run in it is unverified, so do not use it to test
     AdGuard for Safari. Request capture starts at the first
@@ -41,5 +43,6 @@ AdGuard app, extension, or DNS server is filtering this browser. The page also
 shows the IP address and location: leave them out of anything you share.
 
 Requests to `local.adguard.org` mean an AdGuard app is filtering the browser.
-When testing the extension, ask the user to pause the app first. Otherwise the
-result shows what the app does.
+When testing the Extension, ask the user to pause the app first; otherwise the
+result shows what the app does. When testing an AdGuard app, turn the Extension
+off; otherwise the result shows what the Extension does.
