@@ -36,6 +36,29 @@ Use the reporter's browser. If you cannot, say which one you used under
 - **Safari on an iPhone**: the MCP server cannot reach it. See
     [ios-safari.md](ios-safari.md).
 
+## Safari request capture
+
+`navigate_to_url` can return the previous route before navigation finishes.
+The request list also races with the page action: `clear: true` in parallel
+can drop the new requests or return the previous buffer. Follow this sequence:
+
+1. Call `list_network_requests` with `clear: true`. Wait for the call to
+   return.
+2. Navigate, reload, or click the element.
+3. Call `wait_for_navigation` after an action that changes the page.
+4. Read `location.href` with `evaluate_javascript` before reading the page.
+5. Call `list_network_requests` again and filter it by URL.
+
+Full page `textTree` dumps are large and slow to read. To list loaded API
+paths, evaluate:
+
+```js
+performance.getEntriesByType('resource').map((r) => r.name)
+```
+
+Save the full page structure with `get_page_content` and `savePath` when you
+need it.
+
 ## Confirm the blocker is active
 
 Open <https://adguard.com/en/test.html> before testing. It shows whether an
