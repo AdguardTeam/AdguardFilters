@@ -62,7 +62,8 @@ a rule there whenever they keep fixing the agent's proposals the same way.
 How maintainers check the reported site for other problems is in the
 `checking-filter-policy` skill. Read it after you fix the reported problem.
 
-Issue references in the skills, such as `#250239`, mean issues in
+Issue references in the skills, such as `#250239` or
+`AdguardTeam/AdguardFilters#250239`, mean issues in
 `AdguardTeam/AdguardFilters`.
 
 ## Searching the rules
