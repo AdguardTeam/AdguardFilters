@@ -59,8 +59,8 @@ grep -rnF '||cdn.vendor.com^' --include='*.txt' .
 # Rules for a selector
 grep -rnF '##.banner-class' --include='*.txt' .
 
-# Outline of a file: its sections and groups
-grep -nE '^! (!?SECTION|START|END)' <file>
+# Outline of a file: its sections and groups, with indented headings
+grep -nE '^!\s*(!?SECTION|START|END)' <file>
 
 # Comments naming a vendor
 grep -rniE '^!.*vendor' --include='*.txt' .
@@ -80,6 +80,17 @@ without the leading tag or `body`.
 After a hit, read about 20 lines around it. The comments there say which rule
 fits which case, and whether the group belongs to one project only.
 
+For a new rule, read the inner blocks of the section. Indented `!   SECTION:`
+headings and platform sections, such as `Mobile sites only`, divide a section
+into blocks. Put the rule in the block whose rules match its platform and shape.
+Place the rule at the top of that block, after its `!` separator. Keep a comment
+block next to the rules below it. Do not insert a rule between a comment block
+and its rules.
+
+Example, the mobile-layout app banner belongs in `Mobile apps - Mobile sites only`,
+not in `Mobile apps - Regular rules`. A shared chat-widget host rule belongs in
+`Widgets - Chats (generic)` with the other `||host^$third-party` vendor rules.
+
 ## 3. Report the place
 
 - **File** and **line**.
@@ -98,3 +109,5 @@ Edit the file only if the user asks. Never commit.
 | Concluding no shared rule exists after one host search | Search the selector, the vendor name, and the file outline |
 | Searching with a selector written differently from the rule | Try shorter fragments, such as the class name alone |
 | Reading only the matching line | Read the lines around it |
+| Placing a rule under the outer section header | Put the rule in the inner block for its platform and shape |
+| Putting a new rule under a comment for other rules | Keep that comment with its rules. Start a new block |
