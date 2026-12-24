@@ -258,9 +258,9 @@ and maintenance costs.
   `CONTRIBUTING.md`, or other affected documentation.
 - Do not restate policy from the Knowledge Base or `CONTRIBUTING.md`; link to it
   instead.
-- Write issue references as `#number`, such as `#250239`. They mean issues in
-  `AdguardTeam/AdguardFilters`. Do not write `AdguardTeam/AdguardFilters#number`
-  in documentation.
+- Write issue references as `#number`, such as `#250239`, or as
+  `AdguardTeam/AdguardFilters#number`. Both forms mean issues in
+  `AdguardTeam/AdguardFilters`.
 
 ### Other
 
