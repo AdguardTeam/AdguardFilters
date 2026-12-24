@@ -8,7 +8,7 @@ settings. Or remove the click handler, for example with `remove-attr` on an
 `prevent-window-open` stops only the new tab. The ad code keeps running.
 Propose `prevent-window-open` only when you cannot find what opens the tab.
 
-Example, AdguardTeam/AdguardFilters#245402 (startseite.to): an `onclick`
+Example, #245402 (startseite.to): an `onclick`
 attribute on `body` opens ddownload.com on every click. The fix is
 `startseite.to#%#//scriptlet('remove-attr', 'onclick', 'body[onclick]')`, not
 `startseite.to#%#//scriptlet('prevent-window-open', 'ddownload.com')`.

@@ -53,7 +53,7 @@ or set-cookie rules, add the domain to them, as on weingut-bienert.de (#245676)
 and mycoffeedealer.de (#245266). Banners without such a platform rule are still
 usually hidden.
 
-Example, AdguardTeam/AdguardFilters#245366 (antispyshop.de, iubenda): the group
+Example, #245366 (antispyshop.de, iubenda): the group
 under `! START: iubenda CMP` hides the banner with `##body #iubenda-cs-banner`.
 It also blocks the platform's script with `||cs.iubenda.com^$domain=<sites>`.
 The fix is `antispyshop.de` added to the blocking rule, not to the hiding one.

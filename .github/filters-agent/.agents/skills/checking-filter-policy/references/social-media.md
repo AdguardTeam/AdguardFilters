@@ -66,7 +66,7 @@ Limitations:
 
 `SocialFilter/sections/specific.txt`
 
-- `toseicorp.co.jp##.m-link-share` (AdguardTeam/AdguardFilters#249991)
+- `toseicorp.co.jp##.m-link-share` (#249991)
 
 `SocialFilter/sections/social_trackers.txt`
 

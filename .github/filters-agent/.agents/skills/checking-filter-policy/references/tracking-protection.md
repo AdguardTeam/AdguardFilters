@@ -64,7 +64,7 @@ Limitations:
 
 `SpywareFilter/sections/mobile.txt`
 
-- `||dp-collect.elementagames.com^` (AdguardTeam/AdguardFilters#249600, silverpalace.elementagames.com)
+- `||dp-collect.elementagames.com^` (#249600, silverpalace.elementagames.com)
 - `||telemetry.api.swiftkey.com^`
 - `||pixel.magentamarketing.com^`
 - `||datacollector-*.dt.hicloud.com^`
@@ -89,6 +89,6 @@ Limitations:
 - `||app.polymetric.io/pm-analytics.js` in `SpywareFilter/sections/specific.txt`
 - `||ntracker-collector.naver.com^` in `SpywareFilter/sections/mobile.txt`
 - First-party endpoints in `SpywareFilter/sections/specific.txt`
-  (AdguardTeam/AdguardFilters#250239):
+  (#250239):
   - `||api.alphasquare.co.kr/insight/v1/posts/increase-view-count`
   - `||api.alphasquare.co.kr/unleash/proxy/client/metrics`

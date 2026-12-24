@@ -8,7 +8,7 @@ a new rule.
 Do not add a domain to a group of rules kept for one project. Those rules belong
 to the sites of that project only.
 
-Example, AdguardTeam/AdguardFilters#243463 (wzielonej.pl, anti-adblock popup):
+Example, #243463 (wzielonej.pl, anti-adblock popup):
 the site runs a detector that `BaseFilter/sections/antiadblock.txt` already
 handles. The fix is `wzielonej.pl` added to the shared rule under
 `! 'tie.ad_blocker_detector' (tie-popup-adblock)`. That rule is

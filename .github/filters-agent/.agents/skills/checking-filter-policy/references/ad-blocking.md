@@ -73,7 +73,7 @@ Limitations:
 
 `BaseFilter/sections/antiadblock.txt`
 
-- Shared rule `! 'tie.ad_blocker_detector' (tie-popup-adblock)` with the domain from AdguardTeam/AdguardFilters#243463 (wzielonej.pl)
+- Shared rule `! 'tie.ad_blocker_detector' (tie-popup-adblock)` with the domain from #243463 (wzielonej.pl)
 
 ### Step 5: Page elements that match the requests
 
@@ -83,7 +83,7 @@ Limitations:
 
 `BaseFilter/sections/specific.txt`
 
-- `startseite.to#%#//scriptlet('remove-attr', 'onclick', 'body[onclick]')` (AdguardTeam/AdguardFilters#245402)
+- `startseite.to#%#//scriptlet('remove-attr', 'onclick', 'body[onclick]')` (#245402)
 
 `BaseFilter/sections/general_url.txt`
 

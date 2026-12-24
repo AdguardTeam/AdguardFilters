@@ -146,13 +146,13 @@ Clean up the outdated rules for example.com
 ```
 
 ```text
-Record the lessons from this session in the skills.
+Some elements weren’t addressed in the initial fix. Record the lessons from this session in the skills.
 ```
 
 or
 
 ```text
-/retro-filters You're forgot to finding Chat Widget and trackers.
+/retro-filters Some elements weren’t addressed in the initial fix.
 ```
 
 ## Platform coverage

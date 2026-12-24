@@ -20,7 +20,7 @@ When text, an icon or an empty box stays around a hidden link, hide the
 smallest block that holds only the button. Do it in the same file, for example
 with `:has()`.
 
-Example, AdguardTeam/AdguardFilters#246399 (prothomalo.com): a generic rule
+Example, #246399 (prothomalo.com): a generic rule
 hides the link. The fix for what stays around it is
 `prothomalo.com##.story-content > div:has(> span + a[href^="https://www.google.com/preferences/source?q="])`
 in `AnnoyancesFilter/Popups/sections/subscriptions_specific.txt`.

@@ -11,7 +11,7 @@ self-promotion, such as banners, cards, and inline blocks.
 Hide the popup and restore page scrolling. Check that the page still scrolls
 and works after the popup is hidden.
 
-Example, AdguardTeam/AdguardFilters#250239 (alphasquare.co.kr): the site's
+Example, #250239 (alphasquare.co.kr): the site's
 self-promo popup goes to `AnnoyancesFilter/Popups/sections/popups_specific.txt`,
 not to `self-promo.txt`. The fix hides the modal and restores scrolling:
 

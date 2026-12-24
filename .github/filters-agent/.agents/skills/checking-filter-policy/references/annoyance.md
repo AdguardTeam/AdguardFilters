@@ -78,9 +78,9 @@ Annoyances filters.
 
 ### Step 6: Reported elements and leftovers
 
-- `evarkadasi.com##.relative > div.mx-auto:has(> section div.flex > span[data-testid="store-badge-ios"])` in `AnnoyancesFilter/MobileApp/sections/mobile-app_specific.txt` (AdguardTeam/AdguardFilters#249325, evarkadasi.com)
-- `prothomalo.com##.story-content > div:has(> span + a[href^="https://www.google.com/preferences/source?q="])` in `AnnoyancesFilter/Popups/sections/subscriptions_specific.txt` (AdguardTeam/AdguardFilters#246399, prothomalo.com)
+- `evarkadasi.com##.relative > div.mx-auto:has(> section div.flex > span[data-testid="store-badge-ios"])` in `AnnoyancesFilter/MobileApp/sections/mobile-app_specific.txt` (#249325, evarkadasi.com)
+- `prothomalo.com##.story-content > div:has(> span + a[href^="https://www.google.com/preferences/source?q="])` in `AnnoyancesFilter/Popups/sections/subscriptions_specific.txt` (#246399, prothomalo.com)
 
 ### Step 7: Chat and AI-chat widgets
 
-- `alphasquare.co.kr##.ai-chat-launcher` and `||alphasquare.co.kr/assets/AiChat*$script` in `AnnoyancesFilter/Widgets/sections/widgets.txt` (AdguardTeam/AdguardFilters#250239, alphasquare.co.kr)
+- `alphasquare.co.kr##.ai-chat-launcher` and `||alphasquare.co.kr/assets/AiChat*$script` in `AnnoyancesFilter/Widgets/sections/widgets.txt` (#250239, alphasquare.co.kr)

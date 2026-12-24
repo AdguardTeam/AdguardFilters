@@ -24,7 +24,7 @@ that use the scriptlet. Copy their arguments. Do not invent an argument value.
 If no rule uses the scriptlet, check the rule on the page. Say in the answer
 that you did not check its arguments.
 
-Example, AdguardTeam/AdguardFilters#249471 (gamingonlinux.com). The consent
+Example, #249471 (gamingonlinux.com). The consent
 cookie of the site needs the value `'yup'`. `set-cookie-reload` accepts only a
 number up to 32767 or a word from a fixed list, and `'yup'` is not in the
 list. The rule below sets no cookie:
