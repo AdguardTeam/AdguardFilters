@@ -76,9 +76,41 @@ AdguardFilters/
 └── .markdownlint.json       # markdownlint configuration
 ```
 
-Each filter has a `sections/` directory of `.txt` files with purpose-based names
-such as `specific`, `general_elemhide`, `general_url`, `adservers`, and
-`allowlist`. `AnnoyancesFilter` splits sections one level deeper by category.
+Each filter has a `sections/` directory of `.txt` files. Most filters share
+these file roles:
+
+| File | Role |
+| --- | --- |
+| `specific*.txt` | Domain-specific rules for the filter's purpose |
+| `allowlist*.txt` | Domain-specific exceptions that fix incorrect blocking |
+| `antiadblock.txt` | Rules against ad-block detection and ad reinjection |
+| `general_elemhide.txt` | Generic cosmetic element hiding rules |
+| `general_extensions.txt` | Advanced rules: CSS, scriptlets, HTML filtering, JS |
+| `general_url.txt` | Generic blocking rules that match URL parts |
+| `adservers.txt` | Third-party advertising or tracking network domains |
+| `adservers_firstparty.txt` | Advertising or tracking subdomains hosted on regular sites |
+| `tracking_servers*.txt` | Third-party and first-party tracking network domains |
+| `replace.txt` | Domain-specific content replacement rules |
+| `allowlist_stealth.txt` | Exceptions for Stealth Mode issues |
+| `content_blocker.txt` | Rules for content blockers with limited syntax |
+| `banner_sizes.txt` | Generic rules for common banner sizes |
+| `foreign.txt` | Rules for languages without a dedicated filter |
+
+Filter-specific notes:
+
+- `AnnoyancesFilter/` splits into `Cookies`, `MobileApp`, `Popups`, `Widgets`,
+  and `Other`. Files use area prefixes (`cookies_`, `mobile-app_`, `popups_`,
+  `push-notifications_`, `subscriptions_`) and `Other` holds `annoyances`,
+  `self-promo`, and `tweaks`.
+- `MobileFilter` has `specific_app`, `specific_web`, `allowlist_app`, and
+  `allowlist_web`.
+- `CyrillicFilters` shares `common-sections/` and gives some languages their
+  own `sections/`.
+- `ExperimentalFilter` groups files by language and purpose under `sections/`.
+- `SpywareFilter` has `cookies_*`, `mobile*`, and `tracking_servers*` files.
+- `MailTrackingFilter` stores email tracking pixels in `specific.txt`;
+  `UsefulAdsFilter` stores search ad exceptions in `usefulads.txt`.
+- `filter.txt` holds rules for a sublist that has no finer split.
 
 ## Build And Test Commands
 
