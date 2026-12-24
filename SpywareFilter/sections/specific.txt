@@ -85,6 +85,13 @@ mexc.com#%#//scriptlet('set-local-storage-item', '_yjsu_yjad', '$remove$')
 ||google-analytics.com^$object,redirect=noopjs
 ||googletagmanager.com/gtag/$third-party,object,redirect=noopjs
 !
+! Preventing port scanning
+! TODO: remove aglint directives when https://github.com/AdguardTeam/VscodeAdblockSyntax/issues/160 will be resolved
+! aglint-disable no-invalid-modifiers
+$domain=gettr.com|raycast.com,permissions=loopback-network=()
+$domain=gettr.com|raycast.com,permissions=local-network=()
+! aglint-enable no-invalid-modifiers
+!
 ! https://github.com/AdguardTeam/AdguardFilters/issues/234682#issuecomment-4887914109
 naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.device_sr', '3840x2160', '$.evts[*].nlog_id', 'args', '', 'jsonpath')
 naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.br_sr', '3840x2160', '$.evts[*].nlog_id', 'args', '', 'jsonpath')
@@ -92,6 +99,32 @@ naver.com#%#//scriptlet('trusted-json-set', 'JSON.stringify', '$.env.br_sr', '38
 !
 ! NOTE: Specific rules
 !
+||console.aws.amazon.com/panoramaroute|
+||panorama.console.api.aws/panoramaroute|
+||console.api.aws/telemetry/
+||console.aws.a2z.com/telemetry/
+||classicrank.com/api/hi?
+||classicrank.com/assets/cr-analytics.js^
+||assets.voyado.com/jsfiles/analytics_*.min.js
+||blog.hatena.ne.jp/api/log?
+||ibaotv.com/xhs/c.js^
+||cdn.diginetica.net/fingerprint/
+||api.alphasquare.co.kr/alphaquest/v1/alphaquests/visits|
+||api.alphasquare.co.kr/insight/v1/posts/increase-view-count|
+||api.alphasquare.co.kr/unleash/proxy/client/metrics|
+||incogni.com/fpomup/
+||wikily.gg/*/api/event
+||hisarhospital.com/fdyr/
+||analytics.twitter.com/measurement/personalization_id_sync
+||kurocore.com/analytics.js
+||tenbizt.com/w3v?
+||tenbizt.com/w3v.gif?
+||tenbizt.com/wp-content/mu-plugins/pvc-fast/count.php
+||ukkphczkthpiosuezgfj.supabase.co/rest/v*/rpc/track_view
+||wa.versicherungen.check24.de/js/tracker.php
+||hentaianimezone.com/cdn-cgi/rum
+||hentaianimezone.com/cdn-cgi/speculation
+/^https:\/\/www\.upday\.com\/[a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9][a-z0-9]\.js$/$script,match-case,domain=upday.com
 ||api.seel.com/gateway/frontend/api/push-event|
 getmatch.ru#%#//scriptlet('set-local-storage-item', 'ca_landing_anon_id', '$remove$')
 ||getmatch.ru/api/analytics/
@@ -99,6 +132,8 @@ getmatch.ru#%#//scriptlet('set-local-storage-item', 'ca_landing_anon_id', '$remo
 ||api.cian.ru/browser-telemetry/v*/send-log/
 ||api.chzzk.naver.com/service/live-status
 ||allkeyshop.com/analytics/
+||tiger-algebra.com/papi/vitals
+||elementagames.com/server/index.php/home/point$xmlhttprequest
 ||moanatv.live/api/analytics-ingest|
 ||neuralanalog.com/ph/
 ||neuralanalog.com/fb-capi/
@@ -6288,6 +6323,11 @@ dreamprogs.net##td[width="88"][height="31"]
 ||ztat.net/*/webtrekk.min.js^
 ||google.com/log?$redirect=nooptext
 ||yandex.ru/clck/click|
+!
+! https://github.com/AdguardTeam/AdguardFilters/issues/250393 - HTTP 500 code by AdGuard CoreLib causes redirection issues
+!#if (adguard_app_windows || adguard_app_mac || adguard_app_android || adguard_app_cli)
+*$redirect-rule=nooptext,xmlhttprequest,domain=shokz.co.kr
+!#endif
 !
 ! https://github.com/AdguardTeam/AdguardFilters/issues/246720
 !#if (!adguard_app_ios && !adguard_ext_android_cb && !adguard_ext_safari)

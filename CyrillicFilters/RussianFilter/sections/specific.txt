@@ -14,6 +14,11 @@ sport-express.ru,gorod24.online,vedomosti.ru,kommersant.ru,rg.ru,glavbukh.ru,che
 !
 ! NOTE: Specific rules
 !
+||malsed.site/v*/get_adv?
+||2sub.movie/wp-content/uploads/promo/
+2sub.movie#%#//scriptlet('trusted-set-local-storage-item', 'yo_player_ad_last_display_at', '9999999999999')
+2sub.movie#%#//scriptlet('set-constant', 'g_promoRolls', 'emptyObj')
+2sub.movie#%#//scriptlet('set-constant', 'g_rollPlan ', 'emptyObj')
 cian.ru##div[data-name="Container"] > section:has(> div[data-name="AdBannerPlaceholder"])
 cian.ru##a[data-name="Recommendation"][href^="https://wcm.weborama-tech.ru/"]
 knigavuhe.org##.type_adf_native
@@ -82,7 +87,7 @@ yaplakal.com,yap.ru##.comment-divider ~ table:has(a[href$="/members/member1438.h
 newsru.co.il##div[class^="HP_"]
 newsru.co.il##div[id^="NHP_"]
 ||novayagazeta.eu/api/ads-script
-ceramet.net#%#//scriptlet('set-constant', 'adsConfig', 'undefined')
+malsed.site,ceramet.net#%#//scriptlet('set-constant', 'adsConfig', 'undefined')
 wifigid.ru##div[style="min-height: 250px;"]
 spartak.com##a[href*="winline.ru"]
 spartak.com##a[href="https://lukoil.ru/"]
@@ -256,7 +261,7 @@ sports.ru##.nav-left-banner
 sports.ru##.navigation-right-column-banner
 sports.ru##article[data-article-type="advert_material"]
 sports.ru##.mc-layout__top-ads
-pepper.ru#%#document.addEventListener('click',function(e){var t=e.target.closest('.click_coupons_code');if(!t)return;e.stopPropagation();e.preventDefault();var u=t.dataset.hrefAlt||null;if(u)location.href=u},true);
+pepper.ru#%#document.addEventListener('click',function(e){var t=e.target.closest('.click_coupons_code');if(!t)return;e.stopPropagation();e.preventDefault();var u=t.dataset.hrefAlt||null;if(u)try{var v=new URL(u,location.href);if("http:"===v.protocol||"https:"===v.protocol)location.href=v.href}catch(a){}},true);
 promokodi.net#%#(function(){var i=setInterval(function(){var f=window.CashbackOpenCouponGlobal;if(f){window.CashbackOpenCouponGlobal=function(a){if(a&&a.IS_CODE){try{Cookies.set('CASHBACK_OPEN_OFFER',a.ID,{expires:new Date(Date.now()+1800000)});Cookies.set('CASHBACK_SCROLL_TOP',window.scrollY,{expires:new Date(Date.now()+1800000)})}catch(e){}var u=new URL(location.href);u.hash='';u.searchParams.delete('ncc');u.searchParams.delete('pr');u.searchParams.set('ncc','1');location.href=u.toString();return}return f(a)};clearInterval(i)}},5)})();
 gdebenz.ru,gdebenz.org##.marketly
 5-tv.ru##div.cont:has(> div[id^="adfox_"])
@@ -10533,8 +10538,6 @@ passion.ru##.sideColumn[style*="width:300px"]
 ||static.fastpic.org/js/fppop.js
 ||fastpic.org/px/provider.js
 ||fastpic.org/view/$script
-fastpic.org#%#//scriptlet('trusted-suppress-native-method', 'EventTarget.prototype.dispatchEvent', '{"ctrlKey":true,"metaKey":true}', 'prevent')
-fastpic.org#%#//scriptlet('trusted-suppress-native-method', 'EventTarget.prototype.dispatchEvent', '{"cancelable":true,"button":0}', 'prevent')
 fastpic.org##nav > div:not(:has(*))
 fastpic.org##.overlay-banner-container
 fastpic.org#%#//scriptlet('prevent-window-open')

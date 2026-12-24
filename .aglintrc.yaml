@@ -13,6 +13,9 @@ rules:
       # For example, adding '||example.com^' will NOT exclude
       # '||example.com^$script'; it will exclude only '||example.com^'.
       excludedRuleTexts:
+        # Adserver, but blocking this breaks mobile apps
+        - '||media.cld.navitime.jp^'
+        - '||static.media.cld.navitime.jp^'
         # Breaks apps
         - '||api.statsig.com^'
         # Breaks DuckDuckGo redirect when their Extension is installed - https://github.com/AdguardTeam/AdguardFilters/issues/161751
@@ -88,6 +91,8 @@ rules:
       #
       # See example: https://regex101.com/r/L7CsOZ/1
       excludedRegExpPatterns:
+        # https://github.com/AdguardTeam/AdguardFilters/issues/249859
+        - \|\|(cdn\.)?adwell\.app\^
         # https://github.com/AdguardTeam/AdguardFilters/issues/247648
         - \|\|sy\.ameb(am?e?|lo).(jp|com)\^
         # https://community.openai.com/t/repeated-upgrade-to-pro-notification-on-a-plus-account/1403542/4
