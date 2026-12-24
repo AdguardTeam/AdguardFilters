@@ -58,37 +58,4 @@ Limitations:
 7. Compare each finding with the policy scope and exclusions.
 8. Record each finding, then use the `writing-filter-rules` skill.
 
-## Examples by step
-
-### Step 3: Analytics, telemetry, pixels, and user data
-
-`SpywareFilter/sections/mobile.txt`
-
-- `||dp-collect.elementagames.com^` (#249600, silverpalace.elementagames.com)
-- `||telemetry.api.swiftkey.com^`
-- `||pixel.magentamarketing.com^`
-- `||datacollector-*.dt.hicloud.com^`
-
-### Step 4: URL tracking parameters
-
-- `$removeparam=gclid` in `TrackParamFilter/sections/general_url.txt`
-
-### Step 5: Cookies, local storage, and session storage
-
-`SpywareFilter/sections/specific.txt`
-
-- `metacritic.com,gamespot.com#%#//scriptlet('set-local-storage-item', 'ppid', '$remove$')`
-- `newsnow.com#%#//scriptlet('set-session-storage-item', 'nfPageCount', '$remove$')`
-
-`SpywareFilter/sections/cookies_specific.txt`
-
-- `||clarity.ms^$cookie=MUID`
-
-### Step 6: Analytics SDKs and tracker endpoints
-
-- `||app.polymetric.io/pm-analytics.js` in `SpywareFilter/sections/specific.txt`
-- `||ntracker-collector.naver.com^` in `SpywareFilter/sections/mobile.txt`
-- First-party endpoints in `SpywareFilter/sections/specific.txt`
-  (#250239):
-  - `||api.alphasquare.co.kr/insight/v1/posts/increase-view-count`
-  - `||api.alphasquare.co.kr/unleash/proxy/client/metrics`
+## Examples

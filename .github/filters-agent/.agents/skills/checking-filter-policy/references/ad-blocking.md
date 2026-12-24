@@ -54,39 +54,4 @@ Limitations:
 7. Compare each finding with the policy scope and its limitations.
 8. Record each finding, then use the `writing-filter-rules` skill.
 
-## Examples by step
-
-### Step 4: Ad requests, settings, scripts, and first-party hosts
-
-`BaseFilter/sections/adservers.txt`
-
-- `||taboola-display.com^`
-
-`BaseFilter/sections/adservers_firstparty.txt`
-
-- `||ads-configs-cdn.openweb.com^`
-- `||prebid-server.newsbreak.com^`
-
-`BaseFilter/sections/general_url.txt`
-
-- `.net/ads.js?api_key=*000&header=*&p=*&file=`
-
-`BaseFilter/sections/antiadblock.txt`
-
-- Shared rule `! 'tie.ad_blocker_detector' (tie-popup-adblock)` with the domain from #243463 (wzielonej.pl)
-
-### Step 5: Page elements that match the requests
-
-- `##ins.adsbygoogle[data-ad-slot]` in `BaseFilter/sections/general_elemhide.txt`
-
-### Step 6: Click behavior and ad formats
-
-`BaseFilter/sections/specific.txt`
-
-- `startseite.to#%#//scriptlet('remove-attr', 'onclick', 'body[onclick]')` (#245402)
-
-`BaseFilter/sections/general_url.txt`
-
-- `/page/bouncy.php?&bpae=*&redirectType=js&inIframe=$all`
-- `?subPublisher=popunder:$all`
-- `/sdk/v1/dd.interstitial.ts.js`
+## Examples

@@ -56,31 +56,4 @@ Annoyances filters.
 8. Compare each finding with the policy scope and limitations.
 9. Record each finding, then use the `writing-filter-rules` skill.
 
-## Examples by step
-
-### Step 3: Consent platforms, popups, banners, and widgets
-
-- `||cookiebot.com^$third-party` in `AnnoyancesFilter/Cookies/sections/cookies_general.txt`
-- `||popup.wisepops.com^$third-party` in `AnnoyancesFilter/Popups/sections/popups_general.txt`
-- `||br.app.link^$third-party` in `AnnoyancesFilter/MobileApp/sections/mobile-app_general.txt`
-- `||widget.manychat.com^$third-party` in `AnnoyancesFilter/Widgets/sections/widgets.txt`
-
-### Step 4: Cookies, session storage, and local storage flags
-
-`AnnoyancesFilter/Cookies/sections/cookies_specific.txt`
-
-- `inotech.eu#%#//scriptlet('trusted-click-element', '.cmp button[data-cmp="essential"]', '!cookie:inotech_consent')`
-- `kupi.delimobil.ru#%#//scriptlet('set-local-storage-item', 'hideCookie', '1')`
-
-`AnnoyancesFilter/Widgets/sections/widgets.txt`
-
-- `bingebox.to#%#//scriptlet('set-session-storage-item', 'bingebox-donation-banner-dismissed', '1')`
-
-### Step 6: Reported elements and leftovers
-
-- `evarkadasi.com##.relative > div.mx-auto:has(> section div.flex > span[data-testid="store-badge-ios"])` in `AnnoyancesFilter/MobileApp/sections/mobile-app_specific.txt` (#249325, evarkadasi.com)
-- `prothomalo.com##.story-content > div:has(> span + a[href^="https://www.google.com/preferences/source?q="])` in `AnnoyancesFilter/Popups/sections/subscriptions_specific.txt` (#246399, prothomalo.com)
-
-### Step 7: Chat and AI-chat widgets
-
-- `alphasquare.co.kr##.ai-chat-launcher` and `||alphasquare.co.kr/assets/AiChat*$script` in `AnnoyancesFilter/Widgets/sections/widgets.txt` (#250239, alphasquare.co.kr)
+## Examples

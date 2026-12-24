@@ -40,34 +40,4 @@ Limitations:
 6. Compare each finding with the policy limitations.
 7. Record each finding, then use the `writing-filter-rules` skill.
 
-## Examples by step
-
-### Step 3: Social SDK, embed, and widget requests
-
-`SocialFilter/sections/social_trackers.txt`
-
-- `||platform.twitter.com/widgets/tweet_button$third-party`
-- `||facebook.com/plugins/$domain=~facebook.com`
-- `||api.twitter.com/*/count.json$third-party`
-
-### Step 4: Script resources and iframes for social and chat SDKs
-
-`SocialFilter/sections/social_trackers.txt`
-
-- `||platform.twitter.com/js/button.$third-party`
-- `||tgwidget.com^$third-party`
-
-`SocialFilter/sections/specific.txt`
-
-- `aniworld.to##iframe[src^="https://platform.twitter.com/widgets/tweet_button.html"]`
-- `animesuperhero.com##.p-body-sidebar > div.block:has(> div.block-container > div.block-body > iframe[src^="https://discordapp.com/widget"])`
-
-### Step 5: Widget selectors and the scripts that create them
-
-`SocialFilter/sections/specific.txt`
-
-- `toseicorp.co.jp##.m-link-share` (#249991)
-
-`SocialFilter/sections/social_trackers.txt`
-
-- `||platform.twitter.com/widgets/follow_button$third-party`
+## Examples
