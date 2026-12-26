@@ -4,12 +4,16 @@ on:
   issues:
     types: [closed]
 
+# The script only edits the labels and assignees of the issue that triggered the run.
+permissions:
+  issues: write
+
 jobs:
   remove_label:
     if: ${{ github.repository == 'AdguardTeam/AdguardFilters' }}
     runs-on: ubuntu-slim
     steps:
-      - uses: actions/github-script@v9
+      - uses: actions/github-script@v9.0.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           script: |
