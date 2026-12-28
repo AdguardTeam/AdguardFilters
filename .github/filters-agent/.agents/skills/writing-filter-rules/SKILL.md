@@ -87,9 +87,8 @@ Do not compose, guess, or report an untested rule as verified.
    category: Ad blocking, Privacy, Social widgets, Annoyances, Security, Other,
    or Language-specific. Keep one rule covering related domains with the same
    expression as a single rule. Within each category, group related rules by
-   site, banner or CMP, or component. Do not include filter-list names or file
-   placement. State what each rule does, its evidence, the baseline and result,
-   and any caveats.
+   site, banner or CMP, or component. State what each rule does, its evidence,
+   the baseline and result, and any caveats.
 
 ## External references
 
