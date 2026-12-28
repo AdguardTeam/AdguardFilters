@@ -217,7 +217,7 @@ files guide the change but do not compile into filter lists.
 
 ### Testing
 
-- This repository has no automated test framework or test directory.
+- This repository has no conventional unit or integration test suite.
 - A filter rule is verified only when the reported problem appears without the
   rule and disappears with it.
 - Record the observed evidence, such as screenshots or captured requests, with
