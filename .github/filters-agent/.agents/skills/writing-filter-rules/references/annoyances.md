@@ -1,151 +1,126 @@
 # Annoyance rules
 
-How to compose rules for cookie notices, popups, subscription prompts, push
+This file describes rules for cookie notices, popups, subscription prompts, push
 notifications, mobile app banners, widgets, self-promotion, and page tweaks.
 
 ## Cookie notices and CMPs
 
-- Check whether the consent script or request can be blocked cleanly with a
-  network rule. A network rule is the preferred fix when it removes the notice
-  without breaking the site.
-- If a request cannot be blocked safely, hide the banner and its backdrop with a
-  plain element hiding rule and a scoped selector:
-  `site.example##.cookie-banner` or a selector matching the consent container.
-  Hide the smallest container that includes the overlay and backdrop.
-- If a known consent platform (CMP) such as iubenda, OneTrust, Cookiebot, or a
-  shop platform has a shared platform rule pattern, reuse its selector or
-  script-blocking approach instead of inventing a site rule.
-- If the banner locks scrolling, restore scrolling with a CSS rule:
-  `site.example#$#html { overflow: auto !important; }` (add `body` only if
-  needed).
-- If hiding leaves the page unusable or consent is required for content,
-  neutralize the banner with a narrow scriptlet. Set the exact consent cookie or
-  storage key with `set-cookie`, `trusted-set-cookie`, `set-local-storage-item`,
-  or `trusted-set-local-storage-item`, or click the decline or necessary
-  control with `trusted-click-element`. Some CMPs store URL-encoded JSON or
-  timestamp placeholders (`$now$`, `$currentISODate$`); copy the observed value
-  format instead of guessing. Prefer declining non-essential cookies when the
-  site supports it.
-- If the consent script itself causes the notice and hiding leaves side effects,
-  block its first-party path (`||site.example/js/consent.js`) or the shared CMP
-  script. If blocking breaks required functionality, add a narrow allowlist
-  exception for that CMP script.
-- When a consent manager replaces a required widget script with `text/plain`, a
-  scoped `$replace` rule can change only that widget to `text/javascript`. Verify
-  the widget loads and consent is still respected.
-- Group domains that share the same banner markup or selector in one rule.
-- Do not hide only the visual banner while leaving a full-screen blocking
-  overlay.
-- Check login, preferences, embedded content, and forms. Consent changes must
-  not break the site or revert after a reload.
+- Prefer a network rule that cleanly removes the consent script or request.
+  Otherwise hide the banner, backdrop, and overlay with the smallest scoped
+  plain selector, such as `site.example##.cookie-banner`.
+- Reuse a known consent platform (CMP) pattern such as iubenda, OneTrust,
+  Cookiebot, or a shop platform.
+- Restore locked scrolling with
+  `site.example#$#html { overflow: auto !important; }`. Add `body` only if
+  needed.
+- If hiding makes the page unusable or content requires consent, use a narrow
+  scriptlet. Set the exact consent cookie or storage key with `set-cookie`,
+  `trusted-set-cookie`, `set-local-storage-item`, or
+  `trusted-set-local-storage-item`. Click the decline or necessary control with
+  `trusted-click-element`. Copy the observed URL-encoded JSON or timestamp
+  placeholder format (`$now$`, `$currentISODate$`). Prefer declining
+  non-essential cookies.
+- If the consent script causes the notice and hiding has side effects, block
+  the consent script. Use its first-party path (`||site.example/js/consent.js`)
+  or the shared CMP script instead. Add a narrow allowlist exception if
+  blocking breaks functionality.
+- If a consent manager replaces a required widget script with `text/plain`, use
+  a scoped `$replace` rule. Change only that widget to `text/javascript`. Verify
+  that the widget loads and consent is respected.
+- Group domains sharing banner markup or a selector in one rule. Do not hide
+  only the visual banner while a full-screen overlay remains.
+- Check login, preferences, embedded content, and forms. Changes must not break
+  the site or revert after reload.
 
-- Good: `site.example##div[data-testid="cookie-consent"]`
-- Bad: `site.example##[class*="cookie"]` matches unrelated content.
-- Good: `site.example#$#html { overflow: auto !important; }`
-- Bad: `#$#html { overflow: auto !important; }` is unscoped and affects every
-  site.
+- Use `site.example##div[data-testid="cookie-consent"]`.
+- Do not use `site.example##[class*="cookie"]`, which matches unrelated content.
+- Use `site.example#$#html { overflow: auto !important; }`.
+- Do not use `#$#html { overflow: auto !important; }` because it is unscoped.
 
 ## Popups, newsletters, and subscriptions
 
-- Hide the popup container and close overlays and backdrops. Remove scroll locks
-  with a scoped CSS rule. Check that the page still scrolls and works after the
-  popup is hidden.
-- For newsletter blocks and "follow us" prompts, hide the smallest block that
-  contains only the prompt. If a link is hidden but an empty box remains, use
-  `:has()` to hide the wrapper rather than hiding the whole article.
-- Known newsletter and Google News or Follow patterns often have reusable
-  selectors. Check the page and reuse the narrowest matching pattern instead of
-  a broad generic selector.
-- For prompts built around a link, hide the smallest wrapper with `:has()`
-  matching stable link targets or form actions: Google preferred-source links
+- Hide the popup container, overlays, and backdrops. Remove scroll locks with
+  scoped CSS. Verify that the page still scrolls.
+- For newsletter and "follow us" prompts, hide the smallest block that holds only
+  the prompt. If a link is hidden and an empty box remains, hide the wrapper with
+  `:has()` instead of the whole article.
+- Reuse the narrowest existing selector for known newsletter, Google News, or
+  Follow patterns. Do not use a broad generic selector.
+- Hide the smallest wrapper with `:has()` for prompts built around a link. Match
+  stable link targets or form actions such as Google preferred-source
   (`a[href^="https://www.google.com/preferences/source?q="]`), FeedBurner
-  newsletter forms (`form[action="https://feedburner.google.com/fb/a/mailverify"]`),
-  or community invite links such as WhatsApp and Discord. This removes the text
-  and icon left behind when only the link is hidden.
-- Known popup and subscription scripts can be blocked by URL, scoped to the site
-  or shared in general popup rules:
-  `||cdn.shopify.com/*/popupboost-*/popup-boost.js^`,
+  (`form[action="https://feedburner.google.com/fb/a/mailverify"]`), WhatsApp,
+  and Discord invites. This removes text and icons left when only the link hides.
+- Block known popup and subscription scripts by URL, site-scoped or in shared
+  popup rules, such as `||cdn.shopify.com/*/popupboost-*/popup-boost.js^` and
   `||static-forms.klaviyo.com^$domain=site.example`.
-- Push notification prompts: hide only the prompt UI. Do not break notification
-  features on sites where notifications are part of the workflow, such as mail
-  or work tools. Known push-notification script hosts can be blocked in shared
-  general rules (`||nf.cybar.xyz^`).
-- Avoid hiding comments, share dialogs opened by the user, login or registration
-  forms, or real page content.
+- Hide only the prompt UI for push notification prompts. Do not break
+  notifications that are part of mail or work-tool workflows. Block shared push
+  script hosts such as `||nf.cybar.xyz^`.
+- Avoid hiding comments, user-opened share dialogs, login or registration forms,
+  and real content.
 
-- Good: `site.example##.newsletter-modal`
-- Bad: `site.example##.modal` hides unrelated dialogs.
-- Good: `site.example##.article-body > div:has(> a[href*="newsletter"])`
-- Bad: `site.example##article` hides content.
+- Use `site.example##.newsletter-modal`.
+- Do not use `site.example##.modal` because it hides unrelated dialogs.
+- Use `site.example##.article-body > div:has(> a[href*="newsletter"])`.
+- Do not use `site.example##article` because it hides content.
 
 ## Mobile app banners
 
-- Hide the app-install banner, smart app banner, or floating app CTA with a
-  site-scoped selector.
-- Target the promotional banner, not normal navigation links, menus, or footer
-  links that are part of the site navigation. Store badges and app links are
-  stable hooks: match links such as
-  `a[href^="https://play.google.com/store/apps/details?"]` or images such as
-  `img[src$="/images/play-color-24.svg"]`, and hide the wrapper with `:has()`.
-- Smart app banners reserve page offset while shown. Pair the hide rule with CSS
-  that resets the reserved margin, for example
+- Hide app-install banners, smart app banners, or floating app CTAs with a
+  site-scoped selector. Target the promo, not navigation links, menus, or footer
+  links. Match stable hooks such as
+  `a[href^="https://play.google.com/store/apps/details?"]` or
+  `img[src$="/images/play-color-24.svg"]`. Hide the wrapper with `:has()`.
+- Smart app banners reserve page offset. Reset the margin, for example with
   `site.example#$#html.smartbanner-show { margin-top: 0 !important; }`.
-- If a banner reappears because dismissal is stored client-side, set the
-  dismissed storage key with a narrow scriptlet (`set-local-storage-item` or
-  `trusted-set-local-storage-item`).
-- If the banner blocks content or scroll, hide its wrapper and restore scroll if
-  needed. Test scrolling after hiding.
-- After hiding a banner, topline, sticky header, or floating CTA, check the
-  layout on desktop and mobile for reserved space, leftover offsets or margins,
-  shifted content, and sticky elements overlapping the page.
-- Check the mobile viewport and verify the page content is reachable.
+- If client-side dismissal fails and the banner reappears, set the dismissed
+  storage key with `set-local-storage-item` or
+  `trusted-set-local-storage-item`.
+- If the banner blocks content or scroll, hide its wrapper and restore scroll.
+  Test scrolling after you hide it.
+- After you hide a banner, topline, sticky header, or floating CTA, check
+  desktop and mobile layout. Inspect reserved space, offsets, shifts, and
+  overlapping sticky elements. Verify that mobile content is reachable.
 
-- Good: `site.example##aside[data-testid="app-promo"]`
-- Bad: `site.example##aside` hides all sidebars.
+- Use `site.example##aside[data-testid="app-promo"]`.
+- Do not use `site.example##aside` because it hides all sidebars.
 
 ## Widgets
 
-- Hide third-party recommendation widgets, chat and marketing widgets, weather
-  and currency widgets, feedback widgets, and similar clutter with a site-scoped
-  selector targeting the widget container. When the widget script host is
-  identifiable, block it by URL first (`||intaker.azureedge.net/widget/chat.min.js`)
-  and hide the container if a placeholder remains.
-- Do not hide comments, live chat streams that are the content, social login, or
-  core page features.
-- If a widget injects an iframe or shadow DOM, hide the host container. Use
-  `hide-in-shadow-dom` only when the host cannot be targeted or the widget lives
-  inside shadow DOM.
-- Reuse shared widget selectors when the same widget is used across sites, but
-  keep the rule scoped when possible.
+- Hide recommendation, chat and marketing, weather and currency, feedback, and
+  similar third-party widgets with a site-scoped container selector. If the
+  script host is identifiable, block it by URL first, for example
+  `||intaker.azureedge.net/widget/chat.min.js`. Hide any placeholder.
+- Do not hide comments, live chat streams that are the content, social login,
+  or core page features.
+- For iframe or shadow DOM widgets, hide the host container. Use
+  `hide-in-shadow-dom` only when you cannot target the host or when the widget
+  is inside shadow DOM.
+- Reuse shared widget selectors across sites. Keep the rule scoped when possible.
 
-- Good: `site.example##.taboola-widget`
-- Bad: `site.example##div[id*="widget"]` is too broad.
+- Use `site.example##.taboola-widget`.
+- Do not use `site.example##div[id*="widget"]` because it is too broad.
 
 ## Self-promotion, tweaks, and other annoyances
 
-- Self-promotion (the site's own products and services, not third-party ads) may
-  be hidden when the user asks for it or when it is clearly intrusive. Target
-  the specific promo block, not the site's navigation. Prefer campaign, author,
-  or test attributes over whole sections: `div[data-cora-campaign-id]`,
-  `div[data-testid="ccr-holiday-offer"]`,
-  `article:is([data-author-name="..."]])`, or wrappers containing
-  `:has(> a[rel~="sponsored"])`.
+- Hide self-promotion when the user asks or when it is clearly intrusive.
+  Target the specific promo block, not navigation. Prefer campaign, author, or
+  test attributes over whole sections: `div[data-cora-campaign-id]`,
+  `div[data-testid="ccr-holiday-offer"]`, `article:is([data-author-name="..."]])`,
+  or wrappers containing `:has(> a[rel~="sponsored"])`.
 - For page tweaks, use scoped CSS or a narrow scriptlet instead of broad
-  JavaScript. Restore context menu or text selection with a targeted rule, or
-  speed up a countdown timer only when the user asks.
-- Do not bypass paywalls or content access controls.
-- Verify the tweak works on the page and does not re-enable ads or trackers.
+  JavaScript. Restore context menu or text selection with a targeted rule.
+  Shorten a countdown timer only when the user asks. Do not bypass paywalls or
+  content access controls. Verify that the tweak works and does not re-enable
+  ads or trackers.
 
 ## Quality checklist
 
-- The rule targets the annoyance's own container, not surrounding content.
-- The overlay and any scroll lock are both gone. Scrolling works and the page
-  can be used. Consent cookies or storage keys persist across reload and
-  required embedded content still loads.
-- Hiding banners, toplines, sticky bars, or CTAs leaves no blank reserved space,
-  offset, shift, or covered content on desktop and mobile.
-- Existing shared or platform rules were considered before writing a new
-  selector.
-- Mobile view and another page type remain usable.
-- No content, comments, or core features are hidden by accident.
-- No test rules remain in user rules after verification.
+- Target the annoyance's own container, not surrounding content.
+- Verify that the overlay and scroll lock are gone, scrolling works, and consent
+  state persists across reload. Verify that required embedded content loads.
+- Verify that hiding banners, toplines, or CTAs leaves no blank space, offsets,
+  shifts, or covered content on desktop and mobile.
+- Reuse existing platform rules when possible. Verify that mobile and other page
+  types remain usable, with no content or core features hidden by accident.
