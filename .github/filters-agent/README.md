@@ -100,12 +100,13 @@ The file has three parts:
   agent too. Leave the `application: adguard-extension` line and the link titles as they are: the
   agent finds each document by the word `syntax`, `policy` or `contributing` in its title.
 - `## Filter policy` says which reports get no rule and which go to a maintainer.
-- `## Maintainer rules` sends the agent to the `writing-filter-rules` and `checking-filter-policy`
-  skills, and `## Searching the rules` names the agent's search tool.
+- `## Maintainer rules` sends the agent to the `writing-filter-rules`, `checking-filter-policy`, and
+  `placing-filter-rules` skills, and `## Searching the rules` names the agent's search tool.
 
-To add a maintainer rule, edit the `writing-filter-rules` skill. Put the rule in
-`writing-filter-rules/references/` and add a row for a new file to the table in `SKILL.md`. Say when
-the rule applies and what to write or not write. Use a real issue as an example.
+To add a maintainer rule about rule quality, edit the `writing-filter-rules` skill. To add a rule
+about placement, edit the `placing-filter-rules` skill. Put the rule in that skill's `references/`
+and add a row for a new file to the table in its `SKILL.md`. Say when the rule applies and what to
+write or not write. Use a real issue as an example.
 
 To add a rule about checking the site against the filter policy, edit the `checking-filter-policy`
 skill and its `references/` in the same way.
@@ -142,9 +143,10 @@ description: <When this skill applies, in one sentence.>
 - A skill with a broken header is skipped, and the log of the run has a warning.
 - FiltersAgent reads only `.github/filters-agent/` because the root `AGENTS.md` and `.agents/skills/`
   belong to this repository's maintainers and their own agents.
-- `writing-filter-rules` and `checking-filter-policy` are shared. Their rule and workflow text lives
-  only at `.github/filters-agent/.agents/skills/<name>/`. The skill at `.agents/skills/<name>/` is a
-  maintainer wrapper that adds prerequisites and points to that shared text.
+- `writing-filter-rules`, `placing-filter-rules`, and `checking-filter-policy` are shared. Their rule
+  and workflow text lives only at `.github/filters-agent/.agents/skills/<name>/`. The skill at
+  `.agents/skills/<name>/` is a maintainer wrapper that adds prerequisites and points to that shared
+  text.
 
 More in [Skills][skills].
 
