@@ -67,7 +67,8 @@ AdguardFilters/
 ├── UsefulAdsFilter/         # unblocks useful search ads and self-promotions
 ├── MailTrackingFilter/      # email tracking pixels
 ├── .github/
-│   ├── workflows/           # AGLint, markdownlint, issue automation
+│   ├── workflows/           # AGLint, markdownlint, issue automation, domain checker
+│   ├── filters-agent/       # FiltersAgent guide and instructions
 │   └── ISSUE_TEMPLATE/      # GitHub issue forms
 ├── CONTRIBUTING.md          # contribution workflow and rule placement
 ├── README.md                # project landing page
