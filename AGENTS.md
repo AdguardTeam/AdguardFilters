@@ -237,7 +237,9 @@ files guide the change but do not compile into filter lists.
   they solve the problem.
 - **Reputable sources only** — use well-established, actively maintained
   packages such as AdGuard's own `@adguard/aglint`.
-- **Avoid unpopular libraries** — do not add niche or obscure packages.
+- **Prefer established libraries** — avoid obscure or unmaintained packages.
+  Prefer packages with an established user base, active maintenance, and a
+  reliable source.
 - **Minimize dependency count** — justify every addition; each one adds attack
   surface and maintenance burden.
 - **Use the latest stable version** — check the registry when adding a
