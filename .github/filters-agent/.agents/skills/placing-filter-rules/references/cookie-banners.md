@@ -13,22 +13,18 @@ down.
 ## Find the platform's rules
 
 Search for its script host as a URL pattern. Write it as the rules write it
-(`||cs.iubenda.com^`). Search for the banner's selector too. A selector search
-matches the rule's selector exactly, so write it as the rule writes it. You
-cannot search a cookie or storage key.
+(`||cs.iubenda.com^`). Search for the banner's selector too. Write it as the
+rule writes it.
 
 When the platform's script is first-party, or its class names change on every
-load, read the file outline. The outline lists the sections and the groups
-marked `! START:`, such as `! START: iubenda CMP`.
-
-A comment that names a platform without that marker, for example
-`! real_cookie_banner`, is not in the outline. Read the `Cookies - Popular rules`
-section window by window to find it.
+load, find the platform's group in the file, such as `! START: iubenda CMP`.
+Other platform comments name the platform without a `! START:` marker, for
+example `! real_cookie_banner`. Read the `Cookies - Popular rules` section to
+find them.
 
 Do not conclude that no shared rule exists because a host search returned
-nothing. Read the lines around a rule you found the same way. The other rules of
-the platform are next to it, with comments that say which rule fits which
-banner.
+nothing. Read the lines around each rule you find. The other rules of the
+platform are next to it, with comments that say which rule fits which banner.
 
 ## Extend the platform's rule
 
