@@ -72,6 +72,8 @@ AdguardFilters/
 ├── CONTRIBUTING.md          # contribution workflow and rule placement
 ├── README.md                # project landing page
 ├── package.json             # npm scripts and dev dependencies
+├── config.yml               # rotating domains checker configuration
+├── watchers.yml             # rotating domains checker watched sites
 ├── .aglintrc.yaml           # AGLint configuration
 └── .markdownlint.json       # markdownlint configuration
 ```
@@ -133,14 +135,14 @@ markdownlint on `.md` files. Install hooks with `npm install`.
   - `npm run aglint` to check filter `.txt` files
   - `npm run markdownlint` to check Markdown files
 
-- There is no unit test suite. You MUST verify each filter rule in a browser or
-  through DNS, as the report requires.
+- There is no unit or integration test suite. You MUST verify each filter rule
+  in a browser or through DNS, as described in [Testing](#testing).
 
 - You MUST follow the contribution workflow and rule placement rules in
   `CONTRIBUTING.md`.
 
-- You MUST update `README.md`, `CONTRIBUTING.md`, and affected documentation
-  when a change affects what they describe.
+- Update `README.md`, `CONTRIBUTING.md`, or other documentation only when the
+  change makes their current descriptions inaccurate or incomplete.
 
 - When making changes to the project structure, ensure the Project Structure
   section in `AGENTS.md` is updated and remains valid.
@@ -244,6 +246,8 @@ files guide the change but do not compile into filter lists.
   surface and maintenance burden.
 - **Use the latest stable version** — check the registry when adding a
   dependency instead of using a remembered version.
+- Do not update existing dependencies unless explicitly requested or required
+  to complete the task. Avoid unrelated dependency updates.
 - Keep `package-lock.json` in sync with `package.json`, and use `npm ci` in CI.
 
 **Rationale**: fewer, well-vetted dependencies reduce security, supply-chain,
@@ -252,11 +256,12 @@ and maintenance costs.
 ### Configuration & Documentation
 
 - Configuration lives in `package.json` (scripts), `.aglintrc.yaml`,
-  `.markdownlint.json`, `.aglintignore`, `.markdownlintignore`, and
-  `config.yml` (rotating domains checker).
+  `.markdownlint.json`, `.aglintignore`, `.markdownlintignore`, `config.yml`,
+  and `watchers.yml` (rotating domains checker).
 - CI workflows read the `SLACK_WEBHOOK_URL` secret for lint failure
   notifications. Do not hardcode secrets or tokens in the repository.
-- Update the affected document in the same change: `README.md`,
+- Update the affected document in the same change only when the change makes
+  its current description inaccurate or incomplete: `README.md`,
   `CONTRIBUTING.md`, or other affected documentation.
 - Do not restate policy from the Knowledge Base or `CONTRIBUTING.md`; link to it
   instead.
