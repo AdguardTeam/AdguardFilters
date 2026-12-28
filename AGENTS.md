@@ -130,7 +130,7 @@ markdownlint on `.md` files. Install hooks with `npm install`.
 
   Use the following commands:
   - `npm run lint` to run both linters
-  - `npm run aglint` to check filter files
+  - `npm run aglint` to check filter `.txt` files
   - `npm run markdownlint` to check Markdown files
 
 - There is no unit test suite. You MUST verify each filter rule in a browser or
