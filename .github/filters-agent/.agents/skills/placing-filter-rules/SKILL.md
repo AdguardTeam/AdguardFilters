@@ -23,7 +23,7 @@ search the repository for the place it describes.
   decided, even if the rule text is written.
 - Do not use it to decide what the rule should be: use the `writing-filter-rules`
   skill.
-- Do not use it to test a rule: use the `verifying-filter-rules` skill.
+- Do not use it to test a rule: follow the run's verification guidance.
 - Do not use it to check the site for other problems: use the
   `checking-filter-policy` skill.
 
@@ -57,18 +57,17 @@ Use the repository search tool to find:
   `||cdn.vendor.com^`.
 - Rules for a selector: the selector exactly as the rule writes it, such as
   `##.banner-class`.
-- The outline of a file: its sections and groups, with indented headings.
-  Groups marked `! START:` are in the outline. A comment without that marker is
-  not.
-- Comments naming a vendor.
 
 Search in this order, and stop at the first hit that the policy says to use:
 
 1. The site's own rules.
 2. A shared rule for the same script host.
 3. A shared rule for the same selector or scriptlet.
-4. A comment or `! START:` group naming the vendor.
+4. A `! START:` group or a comment naming the vendor.
 5. Rules of the same kind, to find the file for a new rule.
+
+Check `! START:` groups and vendor comments by reading the relevant section and
+the lines around existing rules.
 
 For selectors, also try the variants: `##`, `#?#`, `#$#`, `#%#`, with and
 without the leading tag or `body`.
@@ -103,7 +102,7 @@ Edit the file only if the user asks. Never commit.
 
 | Mistake | Fix |
 | --- | --- |
-| Concluding no shared rule exists after one host search | Search the selector, the vendor name, and the file outline |
+| Concluding no shared rule exists after one host search | Search the selector, the vendor name, and the file's sections |
 | Searching with a selector written differently from the rule | Try shorter fragments, such as the class name alone |
 | Reading only the matching line | Read the lines around it |
 | Placing a rule under the outer section header | Put the rule in the inner block for its platform and shape |
