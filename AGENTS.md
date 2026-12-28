@@ -181,7 +181,7 @@ changes in the filter sections and in the guidance that describes them.
 - **Explicit Boundaries** — rules stay in the filter and section that owns them.
 - **Data Flow Clarity** — a report or policy check becomes a rule in a source section.
 - **Minimize Coupling, Maximize Cohesion** — shared rules are extended in place; site rules stay specific.
-- **Make Invalid States Impossible** — AGLint validates rule syntax and configuration.
+- **Automated Quality Gates** — AGLint and markdownlint enforce static checks through pre-commit hooks and CI.
 - **Observability Built-in** — CI lint workflows report filter and Markdown errors.
 - **Keep It Boring** — prefer existing sections, shared rules, and simple rules.
 
