@@ -107,7 +107,7 @@ notifications, mobile app banners, widgets, self-promotion, and page tweaks.
 - Hide self-promotion when the user asks or when it is clearly intrusive.
   Target the specific promo block, not navigation. Prefer campaign, author, or
   test attributes over whole sections: `div[data-cora-campaign-id]`,
-  `div[data-testid="ccr-holiday-offer"]`, `article:is([data-author-name="..."]])`,
+  `div[data-testid="ccr-holiday-offer"]`, `article:is([data-author-name="..."])`,
   or wrappers containing `:has(> a[rel~="sponsored"])`.
 - For page tweaks, use scoped CSS or a narrow scriptlet instead of broad
   JavaScript. Restore context menu or text selection with a targeted rule.
