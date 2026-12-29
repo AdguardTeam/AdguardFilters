@@ -66,9 +66,12 @@ AdguardFilters/
 ├── ExperimentalFilter/      # rules under test
 ├── UsefulAdsFilter/         # unblocks useful search ads and self-promotions
 ├── MailTrackingFilter/      # email tracking pixels
+├── .agents/                 # maintainer skills and docs
+│   ├── skills/              # filter maintenance skills
+│   └── docs/                # browser and policy guidance
 ├── .github/
 │   ├── workflows/           # AGLint, markdownlint, issue automation, domain checker
-│   ├── filters-agent/       # FiltersAgent guide and instructions
+│   ├── filters-agent/       # FiltersAgent guide and shared skills
 │   └── ISSUE_TEMPLATE/      # GitHub issue forms
 ├── CONTRIBUTING.md          # contribution workflow and rule placement
 ├── README.md                # project landing page
@@ -141,6 +144,8 @@ markdownlint on `.md` files. Install hooks with `npm install`.
 
 - You MUST follow the contribution workflow and rule placement rules in
   `CONTRIBUTING.md`.
+
+- For filter maintenance tasks, use the matching skill in `.agents/skills/`.
 
 - Update `README.md`, `CONTRIBUTING.md`, or other documentation only when the
   change makes their current descriptions inaccurate or incomplete.
@@ -259,6 +264,12 @@ and maintenance costs.
 - Configuration lives in `package.json` (scripts), `.aglintrc.yaml`,
   `.markdownlint.json`, `.aglintignore`, `.markdownlintignore`, `config.yml`,
   and `watchers.yml` (rotating domains checker).
+- Keep maintainer skills in `.agents/skills/`; keep the shared
+  `writing-filter-rules`, `placing-filter-rules`, and `checking-filter-policy`
+  skills in `.github/filters-agent/.agents/skills/`.
+- In Claude Code, run the command in
+  `.agents/skills/setup-maintainer-skills/SKILL.md` once to link
+  `.agents/skills/` into `.claude/skills/`.
 - CI workflows read the `SLACK_WEBHOOK_URL` secret for lint failure
   notifications. Do not hardcode secrets or tokens in the repository.
 - Update the affected document in the same change only when the change makes
