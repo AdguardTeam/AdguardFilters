@@ -132,16 +132,32 @@ After you have installed the necessary tools, you need to set up the repository.
   +||ads.com^$domain=example.com|example.org|test.com
   ```
 
-- Use `^` as a scope limiter when a rule should stop at a separator or the end of the URL.
-  It matches any character except a letter, digit, `_`, `-`, `.`, or `%`, as well as
-  the end of the address.
+- Use `^` as a scope limiter when a rule should stop at a separator or the end
+  of the address. It matches any character except a letter, digit, `_`, `-`, `.`,
+  or `%`, as well as the end of the address.
+
+  Add it when the rule must not match longer paths that continue with a letter or
+  digit:
 
   ```diff
-  - ||example.com/api/vitals
-  + ||example.com/api/vitals^
+  - ||example.com/w3v
+  + ||example.com/w3v^
   ```
 
-  In general, domain-blocking rules end with `^` by convention:
+  Omit it when the rule should also match longer paths, for example URLs with
+  random suffixes:
+
+  ```adblock
+  ||example.com/api/vitals
+  ```
+
+  This rule matches both `example.com/api/vitals` and
+  `example.com/api/vitals53542`, whereas `||example.com/api/vitals^` matches only
+  `example.com/api/vitals`.
+
+  The same applies to domains. `||example.co^` matches only `example.co`, while
+  `||example.co` also matches `example.com` and `example.com.tr`. When blocking
+  a domain and nothing longer, end the rule with `^` by convention:
 
   ```diff
   - ||example.com
