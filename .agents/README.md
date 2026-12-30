@@ -12,10 +12,11 @@ Skills for the own coding agents of filter maintainers. The skills cover these t
 These skills are proof-of-concepts. Their purpose is to learn what maintainers need from AI tools.
 Try the skills on real issues and report what breaks.
 
-The skills are general-purpose. Any maintainer's coding agent can use them. `writing-filter-rules`
-and `checking-filter-policy` are shared with FiltersAgent, the bot that investigates new reports.
-The shared rule and workflow text lives in `.github/filters-agent/.agents/skills/<name>/`. The
-`.agents/skills/<name>/` skill adds the maintainer prerequisites and points to the shared text.
+The skills are general-purpose. Any maintainer's coding agent can use them. `writing-filter-rules`,
+`placing-filter-rules`, and `checking-filter-policy` are shared with FiltersAgent, the bot that
+investigates new reports. The shared rule and workflow text lives in
+`.github/filters-agent/.agents/skills/<name>/`. The `.agents/skills/<name>/` skill adds the
+maintainer prerequisites and points to the shared text.
 
 The other skills are only for maintainers.
 
@@ -44,8 +45,8 @@ an index of Knowledge Base pages for agents.
 [FiltersAgent]: https://github.com/AdguardTeam/FiltersAgent
 
 The setup of FiltersAgent is in [`.github/filters-agent/`](../.github/filters-agent) of this
-repository. The shared `writing-filter-rules` and `checking-filter-policy` skills live in that
-folder. Maintainers reach them through the wrappers in `.agents/skills/`.
+repository. The shared `writing-filter-rules`, `placing-filter-rules`, and `checking-filter-policy`
+skills live in that folder. Maintainers reach them through the wrappers in `.agents/skills/`.
 
 ### Vocabulary
 
@@ -90,7 +91,7 @@ On Windows, enable Developer Mode before you create the links.
 | `setup-maintainer-skills`    | Setup command: create links and check tools and blocker                   |
 | `reproducing-filter-reports` | Establish whether the reported problem happens and record evidence        |
 | `checking-filter-policy`     | Check the site for other problems under the filter policy                 |
-| `writing-filter-rules`       | Rule choice: shared rules, popups, cookies, subscriptions, scriptlets     |
+| `writing-filter-rules`       | Write, test, and categorize quality filter rules                          |
 | `placing-filter-rules`       | Find the file, line, shared rule, or DNS file where a rule belongs        |
 | `verifying-filter-rules`     | Test a rule and report what is still visible or broken                    |
 | `pruning-filter-rules`       | Check old rules, delete or rewrite outdated ones, leave reviews           |
@@ -180,8 +181,8 @@ Android, AdGuard Mini for Mac, AdGuard Mini for Android, and AdGuard CLI are not
   `verifying-filter-rules`.
 - Keep `ask-filters` and `setup-maintainer-skills` user-invoked with `disable-model-invocation: true`
   and `argument-hint` in their frontmatter.
-- Stay within the FiltersAgent loader limits for the shared skills (`writing-filter-rules` and
-  `checking-filter-policy`):
+- Stay within the FiltersAgent loader limits for the shared skills (`writing-filter-rules`,
+  `placing-filter-rules`, and `checking-filter-policy`):
   - No scripts.
   - Other files only by relative path inside the skill folder.
   - `name` of lowercase letters, digits and hyphens, at most 64 characters.

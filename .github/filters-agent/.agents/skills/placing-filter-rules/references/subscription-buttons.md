@@ -7,7 +7,7 @@ block. These buttons and blocks often have an existing rule in
 1. Start with the `! SECTION: Subscriptions - Popular rules` section.
 2. Search the button's link as a selector, or the block as its class or
    attribute. Write it as the rule writes it.
-3. Read the window around the match. Then add the reported domain to the rule
+3. Read the lines around the match. Then add the reported domain to the rule
    that fits.
 4. When no existing rule fits, write a rule for the reported site in the same
    file, in the `! SECTION: Subscriptions - Regular rules` section.
