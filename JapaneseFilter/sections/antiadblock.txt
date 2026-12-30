@@ -8,6 +8,40 @@
 ! Bad: ||ad.doubleclick.net^ (should be in adservers.txt)
 !
 !
+! https://github.com/AdguardTeam/AdguardFilters/issues/249482
+! https://github.com/AdguardTeam/AdguardFilters/issues/250232
+||matomeantena.com^$image,media,xmlhttprequest
+||nullpoantenna.com^$image,media,xmlhttprequest
+@@||matomeantena.com/apple-touch-icon.png|$image,~third-party
+@@||matomeantena.com/assets/matomeantena/img/parts/*.png|$image,~third-party
+@@||matomeantena.com/caches/img/capture/*.jpg?v=$image,~third-party
+@@||matomeantena.com/caches/img/favicon/*.png|$image,~third-party
+@@||matomeantena.com/caches/img/p/matomeantena/*/*.gif|$image,~third-party
+@@||matomeantena.com/favicon.png|$image,~third-party
+@@||matomeantena.com/favicon.ico|$image,~third-party
+@@||nullpoantenna.com/apple-touch-icon.png|$image,~third-party
+@@||nullpoantenna.com/assets/nullpoantenna/img/parts/*.png|$image,~third-party
+@@||nullpoantenna.com/caches/img/capture/*.jpg?v=$image,~third-party
+@@||nullpoantenna.com/caches/img/favicon/*.png|$image,~third-party
+@@||nullpoantenna.com/caches/img/p/nullpoantenna/*/*.gif|$image,~third-party
+@@||nullpoantenna.com/favicon.ico|$image,~third-party
+@@||nullpoantenna.com/favicon.png|$image,~third-party
+@@||go.septaent.com/favicon.ico?$xmlhttprequest,domain=matomeantena.com|nullpoantenna.com
+||nullpoantenna.com/w/$script
+||nullpoantenna.com/*.json|$xmlhttprequest
+||matomeantena.com/w/$script
+||matomeantena.com/*.json|$xmlhttprequest
+matomeantena.com,nullpoantenna.com#%#//scriptlet('prevent-addEventListener', '', 'offsetHeight')
+matomeantena.com,nullpoantenna.com#%#//scriptlet('abort-current-inline-script', 'document.createElement', '/(adu|wipe)\.js/')
+matomeantena.com,nullpoantenna.com#?#body *:not([data-count-query],[data-discover],[data-icons],[data-path],[data-updates],[data-visit-link]):matches-attr("/^data-/")
+matomeantena.com,nullpoantenna.com##.bnr-box
+matomeantena.com,nullpoantenna.com##a[rel*="sponsored"]
+matomeantena.com,nullpoantenna.com##a[referrerpolicy]
+matomeantena.com,nullpoantenna.com##li[data-text-view]
+matomeantena.com,nullpoantenna.com##video
+matomeantena.com,nullpoantenna.com##[data-view-url]
+!+ PLATFORM(ios, ext_safari)
+/\.com\/[0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z][0-9a-z]+\.jpg/$image,~third-party,domain=matomeantena.com|nullpoantenna.com
 ! AdMax 広告ブロック検知スクリプト v1.0.0
 ||adm.shinobi.jp/abd.js$script,xmlhttprequest,redirect=noopjs
 ! https://github.com/AdguardTeam/AdguardFilters/issues/247367
