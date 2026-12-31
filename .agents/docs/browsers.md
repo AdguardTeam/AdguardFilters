@@ -119,7 +119,7 @@ The screenshot tools do not show the inspector highlight of the browser. Draw th
 
 If the image is wrong, wait longer and take the screenshot again. This occurred in Safari.
 
-This script is a function body for Safari `evaluate_javascript`:
+This script is a function body for drawing highlight:
 
 ```js
 const selector = '.banner';
