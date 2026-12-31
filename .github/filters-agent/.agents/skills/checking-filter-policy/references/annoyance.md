@@ -29,6 +29,8 @@ Annoyances filters.
   and widget scripts.
 - Inspect cookies, session storage, and local storage for consent, session, and
   popup flags. Clear site data to see one-time notices again.
+- Read the visible text of each page. Translate it if the page is in another
+  language. Find subscribe, follow, and favorite prompts by their meaning.
 - Inspect page elements: cookie notices, popups, subscription blocks, app
   banners, chat and recommendation widgets, and empty boxes.
 - Inspect header buttons, floating launchers, menu entries, and lazy-loaded

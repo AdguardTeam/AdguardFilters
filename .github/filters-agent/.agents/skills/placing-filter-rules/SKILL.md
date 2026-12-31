@@ -107,3 +107,4 @@ Edit the file only if the user asks. Never commit.
 | Reading only the matching line | Read the lines around it |
 | Placing a rule under the outer section header | Put the rule in the inner block for its platform and shape |
 | Putting a new rule under a comment for other rules | Keep that comment with its rules. Start a new block |
+| Putting an app-install popup in the Popups filter | Use the Mobile App Banners filter. A specific category has priority |
