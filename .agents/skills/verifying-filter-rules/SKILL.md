@@ -49,6 +49,8 @@ Check these first. If one is missing, tell the user what is needed and STOP.
 5. Check what hiding can break: scrolling, clicking, video playback, and the
    main content. For an anti-adblock popup, the content is unlocked, scrolling
    works, and the popup does not return.
+   When a rule moves or hides a fixed header, open each menu and drawer. Check
+   its position and height, then close it.
 6. Reload once more and open a second page of the site. A popup must not
    return.
 7. Remove the user rule and confirm the problem returns. If it does not, the
@@ -97,3 +99,4 @@ Never commit, push, comment, label, or close anything.
 | Testing with the old cookie still set | Clear site data first |
 | Calling it verified while an empty box remains | That is partial |
 | Testing only the first page load | Reload and open a second page |
+| Moving a fixed header without opening the menus | Open each menu and check for gaps |
