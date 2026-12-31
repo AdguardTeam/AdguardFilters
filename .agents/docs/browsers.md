@@ -59,6 +59,43 @@ performance.getEntriesByType('resource').map((r) => r.name)
 Save the full page structure with `get_page_content` and `savePath` when you
 need it.
 
+## Chrome for Testing without a browser server
+
+Use this route when no browser server can load the rules. It worked with
+AdGuard Browser Extension 5.6.4.25 MV3 in headless Chrome for Testing. It does
+not test Firefox or the MV2 extension.
+
+You need Node.js 22 or newer, Chrome for Testing, and an unpacked extension
+build. If one is missing, ask the user for it.
+
+1. Start Chrome for Testing with these flags. Use a new temporary profile and a
+   free port.
+
+   ```bash
+   "$BROWSER_BIN" --headless=new --remote-debugging-port="$PORT" \
+     --user-data-dir="$PROFILE" --load-extension="$EXT_DIR" \
+     --disable-extensions-except="$EXT_DIR" --no-first-run \
+     --use-mock-keychain --password-store=basic about:blank
+   ```
+
+2. Find the service worker that ends with `/pages/background.js` in
+   `http://127.0.0.1:$PORT/json/list`. Its host is the extension ID.
+3. Open `chrome-extension://<id>/pages/fullscreen-user-rules.html` through the
+   Chrome DevTools Protocol.
+4. Send each message from that page with `chrome.runtime.sendMessage`:
+
+   | Task | Message |
+   | --- | --- |
+   | Enable a filter | `{ handlerName: 'app', type: 'addAndEnableFilter', data: { filterId: 2 } }` |
+   | Save user rules | `{ handlerName: 'app', type: 'saveUserRules', data: { value: rules } }` |
+   | Read user rules | `{ handlerName: 'app', type: 'getUserRules' }` |
+
+5. Read the user rules back. A save returns nothing when it succeeds.
+6. If an AdGuard app filters the Mac, block `*local.adguard.org*` with
+   `Network.setBlockedURLs`. The app can still filter network requests, so
+   report it.
+7. Stop the browser and delete the temporary profile.
+
 ## Confirm the blocker is active
 
 Open <https://adguard.com/en/test.html> before testing. It shows whether an
