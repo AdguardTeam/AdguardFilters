@@ -85,6 +85,9 @@ Follow it with:
 - **Observed by**: `agent` or `maintainer`.
 - **Not checked**: platforms and pages you did not try.
 
+For pull request screenshots, read the `reproducing-filter-reports` skill,
+section `Screenshots for a pull request`.
+
 Never commit, push, comment, label, or close anything.
 
 ## Common mistakes

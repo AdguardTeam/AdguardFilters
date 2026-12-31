@@ -109,6 +109,34 @@ Follow it with:
 - **Observed by**: `agent` or `maintainer`, for each piece of evidence.
 - **Differences** from the reporter's setup.
 
+### Screenshots for a pull request
+
+- Attach screenshots from your own reproduction. Do not reuse the reporter's
+  screenshots.
+- Put the screenshots in a table with a `Before` column and an `After` column.
+- Use one row for each page state. Keep the same page and window size in both
+  columns.
+- Take both columns in the same browser with the same blocker. When you change
+  the browser, take the `Before` screenshots again.
+- Take each `After` screenshot with the rules applied in AdGuard. To apply them,
+  follow the `verifying-filter-rules` skill.
+- Add rows for the functions that the rules can break, such as a scrolled page.
+- When a popup or menu dims the page, add a row that shows no dimming after it
+  closes.
+- Highlight each element in the `Before` screenshot. Label it with its selector
+  and size. To draw it, read `.agents/docs/browsers.md`, section
+  `Highlight an element in a screenshot`.
+- Do not repeat the selector in the pull request text.
+- Upload the files with `gh pr edit <number> --attach <file>`. A file that the
+  body references stays in its table cell.
+
+```markdown
+| Before | After |
+| --- | --- |
+| ![Side ads](./before-home.png) | ![No side ads](./after-home.png) |
+| ![Page scrolled](./before-scrolled.png) | ![Page scrolls](./after-scrolled.png) |
+```
+
 ## Common mistakes
 
 | Mistake | Fix |
@@ -116,3 +144,4 @@ Follow it with:
 | Pausing for every report | Pause only for a broken site or unclear cause; a visible missed item is reproduced |
 | Calling it "not reproduced" when the page never loaded | That is "indeterminate" |
 | Reporting a maintainer's observation as your own | Mark it `maintainer` |
+| Putting the reporter's screenshot in the pull request | Attach your own screenshot with the element highlighted |

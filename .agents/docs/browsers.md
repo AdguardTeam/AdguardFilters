@@ -69,3 +69,32 @@ Requests to `local.adguard.org` mean an AdGuard app is filtering the browser.
 When testing the Extension, ask the user to pause the app first; otherwise the
 result shows what the app does. When testing an AdGuard app, turn the Extension
 off; otherwise the result shows what the Extension does.
+
+## Highlight an element in a screenshot
+
+The screenshot tools do not show the inspector highlight of the browser. Draw the highlight with a script.
+
+1. Add an overlay to `document.body` at the position of the element.
+2. Add a label with the selector and the size of the element.
+3. Wait for the page to paint the overlay.
+4. Take the screenshot.
+5. Open the image. Check that the highlight is visible and the page is not blank.
+
+If the image is wrong, wait longer and take the screenshot again. This occurred in Safari.
+
+This script is a function body for Safari `evaluate_javascript`:
+
+```js
+const selector = '.banner';
+const rect = document.querySelector(selector).getBoundingClientRect();
+const position = `position:absolute;z-index:2147483647;pointer-events:none;left:${rect.left + scrollX}px;`;
+const box = document.createElement('div');
+box.style.cssText = `${position}top:${rect.top + scrollY}px;width:${rect.width}px;height:${rect.height}px;`
+    + 'background:rgba(111,168,220,.45);outline:3px solid #1a73e8';
+const label = document.createElement('div');
+label.textContent = `${selector} ${Math.round(rect.width)} x ${Math.round(rect.height)}`;
+label.style.cssText = `${position}top:${Math.max(rect.top + scrollY - 28, 0)}px;`
+    + 'background:#202124;color:#fff;font:14px monospace;padding:4px 8px';
+document.body.append(box, label);
+await new Promise((resolve) => setTimeout(resolve, 1000));
+```
